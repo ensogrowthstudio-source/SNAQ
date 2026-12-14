@@ -299,19 +299,31 @@ sync(); syncCta(); syncApp();
   clock(); setInterval(clock,20000);
 })();
 
-/* ---------- „Cum se face un smash": pasul activ dupa pozitia la scroll ---------- */
+/* ---------- „Cum se face un smash": widget care ruleaza singur cat e in ecran; apasarea unui pas il arata ---------- */
 (function(){
-  var sec=document.getElementById('cum'); if(!sec||!sec.classList.contains('cumx')||!('IntersectionObserver' in window)) return;
+  var sec=document.getElementById('cum'); if(!sec||!sec.classList.contains('cumx')) return;
   var steps=[].slice.call(sec.querySelectorAll('.cumx__step')); if(!steps.length) return;
-  sec.classList.add('is-live'); sec.setAttribute('data-step','1'); steps[0].classList.add('is-on');
-  function pick(){
-    var mid=window.innerHeight*(window.innerWidth<900?.69:.5), best=0, bd=1e9;
-    steps.forEach(function(s,i){ var r=s.getBoundingClientRect(), c=r.top+r.height/2, d=Math.abs(c-mid); if(d<bd){bd=d;best=i} });
-    var n=String(best+1);
-    if(sec.getAttribute('data-step')!==n){ sec.setAttribute('data-step',n); steps.forEach(function(s,i){ s.classList.toggle('is-on',i===best) }) }
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DUR=[2600,2800,2800,4600], cur=0, timer=null, doneT=null, vis=false, holdUntil=0;
+  function show(n){
+    cur=n; clearTimeout(doneT); sec.classList.remove('is-done');
+    sec.setAttribute('data-step',String(n+1)); sec.style.setProperty('--dur',DUR[n]+'ms');
+    steps.forEach(function(s,i){ s.classList.toggle('is-on',i===n); var b=s.querySelector('.cumx__btn'); if(b) b.setAttribute('aria-current',i===n?'step':'false') });
+    if(n===3) doneT=setTimeout(function(){ sec.classList.add('is-done') },reduce?0:1050);
   }
-  var on=false, tick=false;
-  function onScroll(){ if(!on||tick) return; tick=true; requestAnimationFrame(function(){ tick=false; pick() }) }
-  new IntersectionObserver(function(es){ es.forEach(function(e){ on=e.isIntersecting; if(on) pick() }) },{rootMargin:'20% 0px 20% 0px'}).observe(sec);
-  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll,{passive:true});
+  function next(){
+    clearTimeout(timer); if(!vis||reduce) return;
+    var wait=Math.max(DUR[cur],holdUntil-Date.now());
+    timer=setTimeout(function(){
+      if(cur===3){ sec.classList.add('is-reset'); setTimeout(function(){ show(0); sec.classList.remove('is-reset'); next() },340) }
+      else { show(cur+1); next() }
+    },wait);
+  }
+  function play(){ if(reduce) return; sec.classList.add('is-playing'); next() }
+  function stop(){ clearTimeout(timer); sec.classList.remove('is-playing') }
+  steps.forEach(function(s,i){ var b=s.querySelector('.cumx__btn'); if(b) b.addEventListener('click',function(){ stop(); show(i); holdUntil=Date.now()+7000; if(vis&&!reduce){ timer=setTimeout(function(){ holdUntil=0; play() },7000) } }) });
+  if(reduce||!('IntersectionObserver' in window)){ show(3); return }
+  show(0);
+  new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.isIntersecting&&e.intersectionRatio>=.35; if(v===vis) return; vis=v; if(vis){ show(0); play() } else stop() }) },{threshold:[0,.35,.6]}).observe(sec.querySelector('.cumx__stage'));
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else if(vis) play() });
 })();
