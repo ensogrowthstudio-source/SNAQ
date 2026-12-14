@@ -1,0 +1,212 @@
+{
+  "source": "assets/gen/double-bacon/exploded.png",
+  "src_size": [
+    1696,
+    2528
+  ],
+  "aspect": 0.6709,
+  "method": "rembg-u2net",
+  "order": "0 = sus (chifla), crescator in jos; coordonate = fractiuni din imaginea sursa (centru)",
+  "layers": [
+    {
+      "index": 0,
+      "file": "layer_00.webp",
+      "src_box": [
+        449,
+        369,
+        1247,
+        681
+      ],
+      "w_px": 798,
+      "h_px": 312,
+      "bytes": 35696,
+      "exploded": {
+        "cx": 0.5,
+        "cy": 0.2077,
+        "w": 0.4705,
+        "h": 0.1234
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.3944,
+        "w": 0.4705,
+        "h": 0.1234
+      }
+    },
+    {
+      "index": 1,
+      "file": "layer_01.webp",
+      "src_box": [
+        466,
+        720,
+        1230,
+        860
+      ],
+      "w_px": 764,
+      "h_px": 140,
+      "bytes": 10990,
+      "exploded": {
+        "cx": 0.5,
+        "cy": 0.3125,
+        "w": 0.4505,
+        "h": 0.0554
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.4498,
+        "w": 0.4505,
+        "h": 0.0554
+      }
+    },
+    {
+      "index": 2,
+      "file": "layer_02.webp",
+      "src_box": [
+        510,
+        879,
+        1185,
+        1012
+      ],
+      "w_px": 675,
+      "h_px": 133,
+      "bytes": 13384,
+      "exploded": {
+        "cx": 0.4997,
+        "cy": 0.374,
+        "w": 0.398,
+        "h": 0.0526
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.4833,
+        "w": 0.398,
+        "h": 0.0526
+      }
+    },
+    {
+      "index": 3,
+      "file": "layer_03.webp",
+      "src_box": [
+        455,
+        1040,
+        1241,
+        1211
+      ],
+      "w_px": 786,
+      "h_px": 171,
+      "bytes": 29904,
+      "exploded": {
+        "cx": 0.5,
+        "cy": 0.4452,
+        "w": 0.4634,
+        "h": 0.0676
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.5205,
+        "w": 0.4634,
+        "h": 0.0676
+      }
+    },
+    {
+      "index": 4,
+      "file": "layer_04.webp",
+      "src_box": [
+        430,
+        1232,
+        1293,
+        1465
+      ],
+      "w_px": 863,
+      "h_px": 233,
+      "bytes": 42868,
+      "exploded": {
+        "cx": 0.508,
+        "cy": 0.5334,
+        "w": 0.5088,
+        "h": 0.0922
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.5701,
+        "w": 0.5088,
+        "h": 0.0922
+      }
+    },
+    {
+      "index": 5,
+      "file": "layer_05.webp",
+      "src_box": [
+        454,
+        1473,
+        1242,
+        1648
+      ],
+      "w_px": 788,
+      "h_px": 175,
+      "bytes": 10188,
+      "exploded": {
+        "cx": 0.5,
+        "cy": 0.6173,
+        "w": 0.4646,
+        "h": 0.0692
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.6201,
+        "w": 0.4646,
+        "h": 0.0692
+      }
+    },
+    {
+      "index": 6,
+      "file": "layer_06.webp",
+      "src_box": [
+        414,
+        1668,
+        1284,
+        1879
+      ],
+      "w_px": 870,
+      "h_px": 211,
+      "bytes": 54812,
+      "exploded": {
+        "cx": 0.5006,
+        "cy": 0.7015,
+        "w": 0.513,
+        "h": 0.0835
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.6674,
+        "w": 0.513,
+        "h": 0.0835
+      }
+    },
+    {
+      "index": 7,
+      "file": "layer_07.webp",
+      "src_box": [
+        456,
+        1912,
+        1246,
+        2143
+      ],
+      "w_px": 790,
+      "h_px": 231,
+      "bytes": 35296,
+      "exploded": {
+        "cx": 0.5018,
+        "cy": 0.802,
+        "w": 0.4658,
+        "h": 0.0914
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.7216,
+        "w": 0.4658,
+        "h": 0.0914
+      }
+    }
+  ]
+}

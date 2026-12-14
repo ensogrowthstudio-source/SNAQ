@@ -1,0 +1,187 @@
+{
+  "source": "assets/placeholder/g1_v1.png",
+  "src_size": [
+    1856,
+    2304
+  ],
+  "aspect": 0.8056,
+  "method": "rembg-u2net",
+  "order": "0 = sus (chifla), crescator in jos; coordonate = fractiuni din imaginea sursa (centru)",
+  "layers": [
+    {
+      "index": 0,
+      "file": "layer_00.webp",
+      "src_box": [
+        479,
+        126,
+        1376,
+        530
+      ],
+      "w_px": 897,
+      "h_px": 404,
+      "bytes": 59706,
+      "exploded": {
+        "cx": 0.4997,
+        "cy": 0.1424,
+        "w": 0.4833,
+        "h": 0.1753
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.353,
+        "w": 0.4833,
+        "h": 0.1753
+      }
+    },
+    {
+      "index": 1,
+      "file": "layer_01.webp",
+      "src_box": [
+        487,
+        569,
+        1370,
+        842
+      ],
+      "w_px": 883,
+      "h_px": 273,
+      "bytes": 21352,
+      "exploded": {
+        "cx": 0.5003,
+        "cy": 0.3062,
+        "w": 0.4758,
+        "h": 0.1185
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.4441,
+        "w": 0.4758,
+        "h": 0.1185
+      }
+    },
+    {
+      "index": 2,
+      "file": "layer_02.webp",
+      "src_box": [
+        406,
+        847,
+        1447,
+        1166
+      ],
+      "w_px": 900,
+      "h_px": 276,
+      "bytes": 77404,
+      "exploded": {
+        "cx": 0.4992,
+        "cy": 0.4368,
+        "w": 0.5609,
+        "h": 0.1385
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.5238,
+        "w": 0.5609,
+        "h": 0.1385
+      }
+    },
+    {
+      "index": 3,
+      "file": "layer_03.webp",
+      "src_box": [
+        421,
+        1172,
+        1458,
+        1482
+      ],
+      "w_px": 900,
+      "h_px": 269,
+      "bytes": 43608,
+      "exploded": {
+        "cx": 0.5062,
+        "cy": 0.576,
+        "w": 0.5587,
+        "h": 0.1345
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.6084,
+        "w": 0.5587,
+        "h": 0.1345
+      }
+    },
+    {
+      "index": 4,
+      "file": "layer_04.webp",
+      "src_box": [
+        496,
+        1485,
+        1359,
+        1722
+      ],
+      "w_px": 863,
+      "h_px": 237,
+      "bytes": 23072,
+      "exploded": {
+        "cx": 0.4997,
+        "cy": 0.696,
+        "w": 0.465,
+        "h": 0.1029
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.682,
+        "w": 0.465,
+        "h": 0.1029
+      }
+    },
+    {
+      "index": 5,
+      "file": "layer_05.webp",
+      "src_box": [
+        555,
+        1745,
+        1298,
+        1918
+      ],
+      "w_px": 743,
+      "h_px": 173,
+      "bytes": 8948,
+      "exploded": {
+        "cx": 0.4992,
+        "cy": 0.7949,
+        "w": 0.4003,
+        "h": 0.0751
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.7372,
+        "w": 0.4003,
+        "h": 0.0751
+      }
+    },
+    {
+      "index": 6,
+      "file": "layer_06.webp",
+      "src_box": [
+        498,
+        1960,
+        1358,
+        2171
+      ],
+      "w_px": 860,
+      "h_px": 211,
+      "bytes": 38120,
+      "exploded": {
+        "cx": 0.5,
+        "cy": 0.8965,
+        "w": 0.4634,
+        "h": 0.0916
+      },
+      "assembled": {
+        "cx": 0.5,
+        "cy": 0.7888,
+        "w": 0.4634,
+        "h": 0.0916
+      }
+    }
+  ]
+}

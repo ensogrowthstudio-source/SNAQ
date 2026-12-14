@@ -1,0 +1,224 @@
+{
+  "generated": "2026-11-25",
+  "note": "Concept images, to be replaced with SNAQ photos.",
+  "model_requested": "nano_banana_pro (jobs_wait reports nano_banana_2 as the model name)",
+  "total_jobs": 12,
+  "total_credits": 0,
+  "uploaded_refs": {
+    "double-bacon": "69292957-598d-46ff-88e8-5b19c9da6256",
+    "double-el-chapo": "04f49706-5acf-4fa9-9af3-36dc2d824906",
+    "italian-beef-roll": "ea616114-24a3-4b31-ab64-1bdef7f7813b"
+  },
+  "items": [
+    {
+      "slug": "double-bacon",
+      "type": "hero",
+      "path": "double-bacon/hero.png",
+      "job_id": "9f5fdf5f-884b-464b-a1e6-bec5febdff19",
+      "prompt": "Commercial food photography hero, one thin smash patty, 2 bacon slices, cheddar, pickles, onion, Dijon + spicy sauce, brioche no sesame, bg #0D0B09, warm key light upper left, rim light, steam, 3/4 low angle (4:5, 2k, nano_banana_pro)",
+      "references": [
+        {
+          "media_id": "69292957-598d-46ff-88e8-5b19c9da6256",
+          "file": "assets/ref/ref_double-bacon.jpg",
+          "role": "image_references"
+        }
+      ],
+      "status": "ok",
+      "qc_note": "1 patty, 2 bacon, cheddar, pickles, Dijon+spicy, no sesame/text, bg uniform. Note: onions come out as caramelized + diced raw (copied from ref), not crispy fried.",
+      "credits": 0
+    },
+    {
+      "slug": "double-bacon",
+      "type": "exploded",
+      "path": "double-bacon/exploded.png",
+      "job_id": "35654bdc-c056-46ea-b77c-83505fdbe1df",
+      "prompt": "Exploded side view, 8 floating layers top to bottom: bun, Dijon+spicy sauce, pickles, crispy onions, 2 bacon, cheddar, 1 patty, bottom bun (2:3, 2k)",
+      "references": [
+        {
+          "media_id": "69292957-598d-46ff-88e8-5b19c9da6256",
+          "file": "assets/ref/ref_double-bacon.jpg",
+          "role": "image_references"
+        }
+      ],
+      "status": "ok",
+      "qc_note": "8 layer bands, all separated by empty rows. Gaps (px, 2528 high): 40,20,28,21,7,21,34. Narrowest cut is bacon/cheddar (7 px), gaps are not equal. Margins OK, nothing clipped.",
+      "credits": 0
+    },
+    {
+      "slug": "double-bacon",
+      "type": "loop",
+      "path": "double-bacon/loop.mp4",
+      "job_id": "d904ac74-f4ae-4c3e-aa09-3a3879417209",
+      "prompt": "locked-off static camera, almost imperceptible slow push-in under 3 percent, gentle steam rising, warm light glints on the cheese, the product stays exactly in place and keeps its exact shape, nothing drips or falls, no morphing, no hands, dark background stays uniform",
+      "references": [
+        {
+          "job_id": "9f5fdf5f-884b-464b-a1e6-bec5febdff19",
+          "role": "start_image"
+        }
+      ],
+      "status": "ok",
+      "qc_note": "834x1112 (3:4), 5.04 s, no audio. Shape stable, no drip, steam OK. Push-in is about 12-15%, stronger than requested; it is not a seamless loop (last frame != first).",
+      "credits": 0,
+      "model": "seedance_2_5",
+      "duration": 5,
+      "resolution": "720p"
+    },
+    {
+      "slug": "double-bacon",
+      "type": "loop",
+      "path": "double-bacon/loop_rej1.mp4",
+      "job_id": "326c11df-6ba5-4ad2-8502-ea2ac44550aa",
+      "prompt": "locked-off camera, very slow subtle push-in, gentle steam rising, cheese glistening under warm light, the product does not move or change shape, no morphing, no hands, dark background stays uniform",
+      "references": [
+        {
+          "job_id": "9f5fdf5f-884b-464b-a1e6-bec5febdff19",
+          "role": "start_image"
+        }
+      ],
+      "status": "rejected",
+      "qc_note": "Cheese drip falling below the bottom bun at the end, stronger push-in.",
+      "credits": 0,
+      "model": "seedance_2_5"
+    },
+    {
+      "slug": "double-el-chapo",
+      "type": "hero",
+      "path": "double-el-chapo/hero.png",
+      "job_id": "7e4d12c0-f1d8-462d-9868-e9f667f22e02",
+      "prompt": "Commercial food photography hero, two thin smash patties with cheddar, raw chopped onion, caramelized onion, crispy fried onion strings, pickles, andalouse sauce, brioche no sesame, no lettuce (4:5, 2k)",
+      "references": [
+        {
+          "media_id": "04f49706-5acf-4fa9-9af3-36dc2d824906",
+          "file": "assets/ref/ref_double-el-chapo.jpg",
+          "role": "image_references"
+        }
+      ],
+      "status": "ok",
+      "qc_note": "2 patties, cheddar, 3 types of onion, pickles, andalouse, no lettuce (present in the ref, removed), no sesame/text, bg uniform.",
+      "credits": 0
+    },
+    {
+      "slug": "double-el-chapo",
+      "type": "exploded",
+      "path": "double-el-chapo/exploded.png",
+      "job_id": "62baa12f-baa6-49d9-bab4-05966923a575",
+      "prompt": "Exploded side view, 11 requested floating objects: bun, andalouse, pickles, crispy onion, caramelized onion, raw onion, cheddar, patty, cheddar, patty, bottom bun (2:3, 2k). Neutral wording after an nsfw false positive.",
+      "references": [
+        {
+          "media_id": "04f49706-5acf-4fa9-9af3-36dc2d824906",
+          "file": "assets/ref/ref_double-el-chapo.jpg",
+          "role": "image_references"
+        }
+      ],
+      "status": "ok",
+      "qc_note": "9 layer bands: the 2 cheese slices touch the tips of their patties, so cheese+patty form one cuttable band each (2 patties confirmed). Gaps (px): 49,39,13,12,18,28,28,40. Narrowest cut 12 px. Nothing clipped.",
+      "credits": 0
+    },
+    {
+      "slug": "double-el-chapo",
+      "type": "exploded",
+      "path": "double-el-chapo/exploded_rej1.png",
+      "job_id": "27690d56-8898-412c-926e-e6a4d2ae260e",
+      "prompt": "First prompt (8 layers, strict side view)",
+      "references": [
+        {
+          "media_id": "04f49706-5acf-4fa9-9af3-36dc2d824906",
+          "file": "assets/ref/ref_double-el-chapo.jpg",
+          "role": "image_references"
+        }
+      ],
+      "status": "rejected",
+      "qc_note": "Only 5 bands, gaps 1-14 px; sauce glued to the top bun, cheese glued to patties, patties stacked touching.",
+      "credits": 0
+    },
+    {
+      "slug": "double-el-chapo",
+      "type": "exploded",
+      "path": "(no file)",
+      "job_id": "52fbd17c-27da-4016-89e7-8dd1f69cdcb4",
+      "prompt": "Second prompt (11 objects, words like thin smash/lacy crust/ribbon)",
+      "references": [
+        {
+          "media_id": "04f49706-5acf-4fa9-9af3-36dc2d824906",
+          "file": "assets/ref/ref_double-el-chapo.jpg",
+          "role": "image_references"
+        }
+      ],
+      "status": "rejected",
+      "qc_note": "Status nsfw (false positive), no result. Reworded neutrally in the next attempt.",
+      "credits": 0
+    },
+    {
+      "slug": "double-el-chapo",
+      "type": "loop",
+      "path": "double-el-chapo/loop.mp4",
+      "job_id": "5102206d-be25-415f-8170-ef59e6b2bf26",
+      "prompt": "locked-off static camera, almost imperceptible slow push-in under 3 percent, gentle steam rising, warm light glints on the cheese, the product stays exactly in place and keeps its exact shape, nothing drips or falls, no morphing, no hands, dark background stays uniform",
+      "references": [
+        {
+          "job_id": "7e4d12c0-f1d8-462d-9868-e9f667f22e02",
+          "role": "start_image"
+        }
+      ],
+      "status": "ok",
+      "qc_note": "834x1112 (3:4), 5.04 s, no audio. Stable, steam OK, no morphing; push-in about 10%. Not a seamless loop.",
+      "credits": 0,
+      "model": "seedance_2_5",
+      "duration": 5,
+      "resolution": "720p"
+    },
+    {
+      "slug": "italian-beef-roll",
+      "type": "hero",
+      "path": "italian-beef-roll/hero.png",
+      "job_id": "1b7387b9-f010-4191-a4e0-fb9199ec921c",
+      "prompt": "Commercial food photography hero, grilled flatbread wrap cut in half, halves stacked like the ref, beef, iceberg, fries, parmesan, arugula, tomato, confit tomato, pesto, truffle sauce (4:5, 2k)",
+      "references": [
+        {
+          "media_id": "ea616114-24a3-4b31-ab64-1bdef7f7813b",
+          "file": "assets/ref/ref_italian-beef-roll.jpg",
+          "role": "image_references"
+        }
+      ],
+      "status": "ok",
+      "qc_note": "All listed ingredients visible, two stacked halves, bg uniform at the top, faint floor reflection under the product at the bottom, no text.",
+      "credits": 0
+    },
+    {
+      "slug": "italian-beef-roll",
+      "type": "exploded",
+      "path": "italian-beef-roll/exploded.png",
+      "job_id": "21d0cb64-beab-4e43-80dc-213a1840c9ed",
+      "prompt": "Exploded side view, 9 horizontal layers: flatbread, pesto+truffle sauce, parmesan, arugula, tomatoes+confit, 2 patties, fries, iceberg, flatbread (2:3, 2k)",
+      "references": [
+        {
+          "media_id": "ea616114-24a3-4b31-ab64-1bdef7f7813b",
+          "file": "assets/ref/ref_italian-beef-roll.jpg",
+          "role": "image_references"
+        }
+      ],
+      "status": "ok",
+      "qc_note": "9 layer bands, gaps (px): 66,58,41,44,43,41,46,61, all clean and even. Nothing clipped.",
+      "credits": 0
+    },
+    {
+      "slug": "italian-beef-roll",
+      "type": "loop",
+      "path": "italian-beef-roll/loop.mp4",
+      "job_id": "549bd546-88b9-4f3e-982a-2377e7c70807",
+      "prompt": "locked-off static camera, almost imperceptible slow push-in under 3 percent, gentle steam rising, warm light glints on the sauces, the product stays exactly in place and keeps its exact shape, nothing drips or falls, no morphing, no hands, dark background stays uniform",
+      "references": [
+        {
+          "job_id": "1b7387b9-f010-4191-a4e0-fb9199ec921c",
+          "role": "start_image"
+        }
+      ],
+      "status": "ok",
+      "qc_note": "834x1112 (3:4), 5.04 s, no audio. Shape stable, steam OK. But the push-in is about 25-30% and the product starts to crop at the left/right edges in the last 1-2 s. Use only the first ~3 s or scale it down in CSS.",
+      "credits": 0,
+      "model": "seedance_2_5",
+      "duration": 5,
+      "resolution": "720p"
+    }
+  ]
+}

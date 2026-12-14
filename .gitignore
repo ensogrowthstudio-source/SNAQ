@@ -1,3 +1,9 @@
 node_modules/
+__pycache__/
 .DS_Store
 *.png.bak
+source/build/dist/
+source/build/snaq-demo-v5.html
+source/ux/v5.html
+source/qa/walk/
+source/qa/shots*/
