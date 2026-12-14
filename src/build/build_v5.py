@@ -376,14 +376,30 @@ def build_v2(d):
     l = sub1(l, "</body>", f"<script>\n{read(B / 'snippets/v2.js')}\n</script>\n</body>", 1, "v2.js")
     # --- hero: un singur rand mic (h1 semantic, vizual mic) in loc de banda + H1 mare
     l = rx(l, r'<div class="hero__intro">\s*<p class="hero__eyebrow">.*?</p>\s*<h1 class="hero__h1">Smash burgers din București</h1>\s*</div>',
-           '<div class="hero__intro">\n    <h1 class="hero__h1">Smash burgers · București</h1>\n    <p class="hero__offer">Promoțiile de acum · <b>-20% pe Glovo</b></p>\n  </div>', 1, label="hero intro")
-    l = sub1(l, '<p class="hero__deliv">Livrare prin Glovo, Wolt sau Bolt</p>', '<p class="hero__deliv">Glovo, Wolt, Bolt sau direct de la noi</p>', 1, "deliv")
-    # --- sheet Comanda: trei moduri (doar prezentare)
-    l = rx(l, r'(<h2 id="order-title">)Unde comanzi\?(</h2>\s*<p>)Pe aplicația pe care o ai deja\.(</p>\s*<div class="plats">.*?</div>)(\n  </div>\n</div>)',
-           lambda m: m.group(1) + 'Comandă' + m.group(2) + 'Pe aplicația pe care o ai deja' + m.group(3) + '\n    <p class="odirect__lbl">Sau direct de la noi</p>\n    <div class="omode-wrap" data-omode>\n' + order_ui(False) + '\n    </div>' + m.group(4), 1, label="sheet")
-    # --- sectiunea Comanda: fundal deschis, aceleasi trei moduri
-    l = rx(l, r'(<p class="lead">Comandă pe aplicația pe care o ai deja\.</p>\s*<div class="plats" data-reveal>.*?</div>)(\n  </div>\n</section>)',
-           lambda m: m.group(1) + '\n    <p class="odirect__lbl">Sau direct de la noi</p>\n    <div class="omode-wrap" data-omode data-reveal>\n' + order_ui(False) + '\n    </div>' + m.group(2), 1, label="sectiunea comanda")
+           '<div class="hero__intro">\n    <h1 class="hero__h1">Smash burgers · București</h1>\n  </div>', 1, label="hero intro")
+    l = sub1(l, '<p class="hero__deliv">Livrare prin Glovo, Wolt sau Bolt</p>', '<p class="hero__deliv"><span>Ridici din locație sau îți livrăm</span><span aria-hidden="true">·</span><button type="button" class="linkbtn" data-open="order">sau pe Glovo, Wolt, Bolt</button></p>', 1, "deliv")
+    # --- sheet platforme: ramane „cea existenta"; -25% Prime devine rand mic sub Glovo; in loc de radio-uri „direct" = trimitere la meniu
+    def _sheet(m):
+        plats = re.sub(r'(data-platform="glovo".*?</a>)', lambda g: g.group(1) + '\n      <span class="plat-sub">-25% cu Glovo Prime</span>', m.group(3), count=1, flags=re.S)
+        return (m.group(1) + 'Comandă pe platforme' + m.group(2) + 'Pe aplicația pe care o ai deja' + plats +
+                '\n    <p class="odirect__lbl">Sau direct de la noi</p>\n    <p class="order-sheet__sub">Ridici din locație sau îți livrăm.</p>\n    <a class="btn btn--y odirect__go" href="#meniu" data-close-link>Alege din meniu</a>' + m.group(4))
+    l = rx(l, r'(<h2 id="order-title">)Unde comanzi\?(</h2>\s*<p>)Pe aplicația pe care o ai deja\.(</p>\s*<div class="plats">.*?</div>)(\n  </div>\n</div>)', _sheet, 1, label="sheet")
+    # --- sectiunea Comanda: direct (meniu -> tava) + platforme + rand „aplicatie"
+    def _final(m):
+        plats = re.search(r'<div class="plats" data-reveal>.*?</div>', m.group(1), flags=re.S).group(0)
+        direct = (
+            '<p class="lead">Alegi din meniu, pui în tavă și trimiți comanda.</p>\n'
+            '    <div class="direct" data-reveal>\n'
+            f'      <div class="direct__r">{SVG_I(MODES[0][3])}<span><span class="direct__t">Ridici din locație</span><span class="direct__d">{MODES[0][2]}</span></span></div>\n'
+            f'      <div class="direct__r">{SVG_I(MODES[1][3])}<span><span class="direct__t">Livrăm noi</span><span class="direct__d">{MODES[1][2]}</span></span></div>\n'
+            '      <div class="direct__go"><a class="btn btn--y" href="#meniu">Alege din meniu</a><button class="btn btn--o" type="button" data-tava-open>Vezi tava</button></div>\n'
+            '    </div>\n'
+            '    <p class="odirect__lbl">Sau pe aplicația pe care o ai deja</p>\n    ' + plats + '\n'
+            '    <div class="app-row" data-app-row hidden><p class="app-row__t"><b>SNAQ ca aplicație:</b> comanzi mai repede și primești notificări.</p>'
+            '<button class="btn btn--o" type="button" data-app-install hidden>Instalează aplicația</button>'
+            '<p class="app-row__ios" data-app-ios hidden>Apasă <svg class="shareico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M7 11H6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg> Partajează, apoi «Adaugă pe ecranul principal».</p></div>')
+        return direct + m.group(2)
+    l = rx(l, r'(<p class="lead">Comandă pe aplicația pe care o ai deja\.</p>\s*<div class="plats" data-reveal>.*?</div>)(\n  </div>\n</section>)', _final, 1, label="sectiunea comanda")
     # --- meniu: nota noua, fara eticheta de reducere, fara „Prețuri de pe Wolt"
     l = sub1(l, '<p class="eyebrow">Prețuri de pe Wolt</p>', "", 1, "eyebrow meniu")
     l = sub1(l, '<p class="menu__note">De confirmat cu SNAQ. Pe Glovo și Bolt pot diferi; reducerea de -20% e doar pe Glovo.</p>',
@@ -396,6 +412,85 @@ def build_v2(d):
     l = sub1(l, "<b>Ți-e foame?</b>", '<span class="dock__t">Ți-e foame?</span>', 1, "dock")
     # --- footer: fara link spre alta varianta; fara „promotia" in nota
     l = sub1(l, '    <a class="foot__alt" href="../index.html" data-variant-link>Vezi varianta pe închis</a>\n', "", 1, "footer link")
+    # ------------------------------------------------------------------ TAVA + CHECKOUT + PWA (runda 3)
+    SV_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
+    SV_MINUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>'
+    SV_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+    SV_TRAY = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 30h38l-3 9a2 2 0 0 1-2 1.5H10A2 2 0 0 1 8 39z"/><path d="M13 30c0-8 4.8-13 11-13s11 5 11 13"/><path d="M24 12v5"/></svg>'
+    SV_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'
+    SV_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+    # --- hero: pret de lista (fara Glovo redus/taiat, fara Prime), chip de oferta apasabil, CTA „Adauga in tava"
+    prices = iter([p["price"] for p in products])
+    l = rx(l, r'<p class="prod__price" data-price="[\d,]+"><span class="now">[\d,]+ <small>lei</small></span> <s class="was" aria-label="preț întreg">[\d,]+ lei</s></p>',
+           lambda m: (lambda pr: f'<p class="prod__price" data-price="{fm(pr).replace(",00","")}"><span class="now">{fm(pr).replace(",00","")} <small>lei</small></span></p>')(next(prices)), len(products), label="pret hero")
+    l = sub1(l, '<span class="prod__prime">-25% cu Glovo Prime</span>\n        ', "", len(products), "prime scos")
+    l = sub1(l, '<span class="badge">-20% pe Glovo</span>', f'<button class="badge-btn" type="button" data-open="order" aria-haspopup="dialog" aria-label="-20% pe Glovo. Vezi platformele de livrare"><span class="badge">-20% pe Glovo {SV_CHEV}</span></button>', len(products), "badge chip")
+    l = rx(l, r'<button class="hero__cta" type="button" data-open="order">Comandă acum <svg.*?</svg></button>',
+           f'<button class="hero__cta" type="button" data-add-active>{SV_PLUS}<span>Adaugă în tavă · <span class="cta__p" data-cta-price>{products[0]["price"]}</span> lei</span></button>', 1, label="cta hero")
+    # --- „Comanda" spre meniu (dock, bara de sus, panou, sectiunea Localul): linkuri normale, fara sheet
+    l = sub1(l, '<button class="btn btn--y top__order" type="button" data-open="order">Comandă</button>', '<a class="btn btn--y top__order" href="#meniu">Comandă</a>', 1, "top order")
+    l = sub1(l, '<button class="btn btn--y" type="button" data-open="order">Comandă</button>\n</div>', '<a class="btn btn--y" href="#meniu">Comandă</a>\n</div>', 1, "dock comanda")
+    l = sub1(l, '<button class="btn btn--y" type="button" data-open="order">Comandă acum</button>', '<a class="btn btn--y" href="#meniu">Comandă acum</a>', 1, "local comanda")
+    l = sub1(l, '<button class="btn btn--y menu-panel__cta" type="button" data-open="order" data-from-menu>Comandă</button>', '<a class="btn btn--y menu-panel__cta" href="#meniu" data-close-link>Comandă</a>', 1, "panou comanda")
+    # --- meniu: „+" / stepper pe fiecare produs
+    import unicodedata
+    def slug_of(n):
+        n = unicodedata.normalize("NFKD", n).encode("ascii", "ignore").decode().lower()
+        return re.sub(r"[^a-z0-9]+", "-", n).strip("-")
+    items = []
+    for c in P["menu"]:
+        for name, price in c["items"]:
+            pr = float(str(price).replace(",", "."))
+            it = {"id": slug_of(name), "cat": c["cat"], "name": name, "price": pr}
+            if name in promo: it["thumb"] = f"../img/{promo[name]['slug']}/thumb-128.webp"
+            items.append(it)
+    assert len({i["id"] for i in items}) == len(items), "id-uri duplicate in meniu"
+    assert all(promo[n]["slug"] == slug_of(n) for n in promo), "slug produs != id meniu"
+    byname = {i["name"]: i for i in items}
+    def madd(m):
+        name = html.unescape(m.group(1)); it = byname[name]; n = E(name)
+        return m.group(0) + f'<div class="madd" data-id="{it["id"]}" data-n="{n}"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: {n}"></button></div>'
+    l = rx(l, r'<li class="mrow"><span class="mrow__n">([^<]+)(?:<span class="tag">[^<]*</span>)?</span><span class="mrow__p">[^<]*<small>lei</small></span>', madd, len(items), label="madd")
+    # --- script de stare A2: modalele se pot comanda din tava.js (API) + eveniment generic
+    l = sub1(l, "document.dispatchEvent(new CustomEvent(el.id==='order'?'order:open':'menu:open',{bubbles:true}));",
+             "document.dispatchEvent(new CustomEvent(el.id==='order'?'order:open':'menu:open',{bubbles:true}));document.dispatchEvent(new CustomEvent('modal:open',{detail:{id:el.id}}));", 1, "modal open evt")
+    l = sub1(l, "document.dispatchEvent(new CustomEvent(el.id==='order'?'order:close':'menu:close',{bubbles:true}));",
+             "document.dispatchEvent(new CustomEvent(el.id==='order'?'order:close':'menu:close',{bubbles:true}));document.dispatchEvent(new CustomEvent('modal:close',{detail:{id:el.id}}));", 1, "modal close evt")
+    l = sub1(l, "window.SNAQHero={go:go,", "window.SNAQModal={open:openModal,close:closeModal,get current(){return modalOpen}};\nwindow.SNAQHero={go:go,", 1, "SNAQModal")
+    # --- head: PWA
+    l = sub1(l, '<meta name="color-scheme" content="light">', '<meta name="color-scheme" content="light">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="SNAQ">\n<meta name="apple-mobile-web-app-status-bar-style" content="default">', 1, "pwa head")
+    # --- „Comanda din nou" (sub hero) + bara Tava + fereastra Tava (shell; continutul il randeaza tava.js leneș) + live region
+    l = sub1(l, '</section>\n<div class="order-sheet" id="order"', '</section>\n<section class="reorder" id="reorder" aria-label="Comanda ta anterioară" hidden><div class="reorder__in"><p class="reorder__t">Comandă din nou</p><p class="reorder__l" data-reorder-list></p><button class="btn btn--o reorder__go" type="button" data-reorder>Pune în tavă</button></div></section>\n<div class="order-sheet" id="order"', 1, "reorder")
+    shell = (
+        f'<div class="tbar" id="tbar" aria-hidden="true" inert><button class="tbar__open" type="button" data-tava-open aria-haspopup="dialog"><span class="tbar__ico" aria-hidden="true">{SV_TRAY}</span>'
+        '<span class="tbar__txt"><b>Tava</b> · <span data-bar-n>0 produse</span> · <b><span data-bar-t>0</span> lei</b></span><span class="tbar__cta">Vezi tava</span></button></div>\n'
+        '<div class="sr-only" id="tava-live" role="status" aria-live="polite"></div>\n'
+        '<div class="tava" id="tava" role="dialog" aria-modal="true" aria-labelledby="tava-title" hidden>\n  <div class="tava__bg" data-close></div>\n  <div class="tava__panel">\n'
+        f'    <div class="tava__head"><button class="tava__back" type="button" hidden aria-label="Înapoi">{SV_BACK}</button><h2 id="tava-title" tabindex="-1" data-autofocus>Tava</h2><button class="x tava__x" type="button" data-close aria-label="Închide tava">{SV_X}</button></div>\n'
+        '    <ol class="steps3" aria-label="Pașii comenzii" hidden><li class="steps3__i is-on"><span class="steps3__n">1</span><span class="steps3__l">Tava</span></li><li class="steps3__i"><span class="steps3__n">2</span><span class="steps3__l">Cum primești</span></li><li class="steps3__i"><span class="steps3__n">3</span><span class="steps3__l">Trimite</span></li><li class="steps3__bar" aria-hidden="true"><i class="steps3__fill"></i></li></ol>\n'
+        '    <div class="tava__body"><div class="tava__stage"></div></div>\n    <div class="tava__foot"></div>\n    <p class="tava__live" role="status" aria-live="polite"></p>\n  </div>\n</div>\n')
+    # config + date pentru asamblare (SNAQ_CFG: o singura sursa pentru numar, prag, push)
+    O = P["meta"]["order"]
+    cfg = ("window.SNAQ_CFG={\n"
+           f"/* {O['whatsapp_number_note']} */\nwhatsapp_number:{json.dumps(O['whatsapp_number'])},\n"
+           f"free_delivery_min:{O['free_delivery_min']},\npickup_address:{json.dumps(O['pickup_address'], ensure_ascii=False)},\n"
+           f"/* {O['push_backend_note']} */\npush_backend:{json.dumps(O['push_backend'])},\n"
+           f"upsell_ids:{json.dumps(O['upsell_ids'])},\nlinks:{json.dumps(P['meta']['links'])},\n"
+           f"items:{json.dumps(items, ensure_ascii=False, separators=(',', ':'))}\n}};\n")
+    asm = {}
+    for p_ in products:
+        sl = p_["slug"]; lj = json.loads((MO / "layers" / sl / "layers.json").read_text())
+        L_ = lj["layers"]; K = 0.84   # spatiu intre straturi comprimat (K<1) ca burgerul sa para asamblat, nu plutind
+        cyc = sum(a["assembled"]["cy"] for a in L_) / len(L_)
+        cy_ = [cyc + (a["assembled"]["cy"] - cyc) * K for a in L_]
+        x0 = min(a["assembled"]["cx"] - a["assembled"]["w"] / 2 for a in L_); x1 = max(a["assembled"]["cx"] + a["assembled"]["w"] / 2 for a in L_)
+        y0 = min(c - a["assembled"]["h"] / 2 for c, a in zip(cy_, L_)); y1 = max(c + a["assembled"]["h"] / 2 for c, a in zip(cy_, L_))
+        bw, bh = x1 - x0, y1 - y0
+        asm[sl] = {"ar": round(bw * lj["aspect"] / bh, 4), "layers": [
+            {"f": f"layer_{a['index']:02d}-s.webp", "l": round((a["assembled"]["cx"] - a["assembled"]["w"] / 2 - x0) / bw * 100, 2),
+             "t": round((c - a["assembled"]["h"] / 2 - y0) / bh * 100, 2), "w": round(a["assembled"]["w"] / bw * 100, 2)} for c, a in zip(cy_, L_)]}
+    cfg += "window.SNAQ_ASM=" + json.dumps(asm, separators=(",", ":")) + ";\n"
+    l = sub1(l, f"<script>\n{read(B / 'snippets/v2.js')}\n</script>\n</body>", shell + f"<script>\n{cfg}</script>\n<script>\n{read(B / 'snippets/v2.js')}\n</script>\n</body>", 1, "shell + cfg")
     # --- verificari finale
     vis = re.sub(r"<(style|script)\b.*?</\1>", "", l, flags=re.S)
     return l
@@ -418,6 +513,31 @@ print(f"alb/index.html {len(light_html)/1024:.0f} KB (imagini din ../img/, fara 
 (DIST / "v2").mkdir()
 v2_html = build_v2(light_html)
 (DIST / "v2" / "index.html").write_text(v2_html, encoding="utf-8")
+# --- v2: PWA (manifest, iconite, service worker) + modulul leneș tava.js
+import hashlib
+from PIL import Image as _PI, ImageDraw as _ID
+(DIST / "v2" / "icons").mkdir()
+_logo = _PI.open(ROOT / "src/site/src/img/logo.png").convert("RGB")
+_YEL = (248, 176, 24)
+def _circle(size):
+    im = _logo.resize((size, size), _PI.LANCZOS).convert("RGBA"); m = _PI.new("L", (size * 4, size * 4), 0)
+    _ID.Draw(m).ellipse((0, 0, size * 4 - 1, size * 4 - 1), fill=255); im.putalpha(m.resize((size, size), _PI.LANCZOS)); return im
+def _on_yellow(size, frac):
+    bg = _PI.new("RGB", (size, size), _YEL); d = round(size * frac); c = _circle(d); bg.paste(c, ((size - d) // 2, (size - d) // 2), c); return bg
+_circle(192).save(DIST / "v2/icons/icon-192.png", optimize=True)
+_circle(512).save(DIST / "v2/icons/icon-512.png", optimize=True)
+_on_yellow(512, .62).save(DIST / "v2/icons/icon-maskable-512.png", optimize=True)   # logo in zona sigura (cerc de 80%), fundal galben plin
+_on_yellow(180, .78).save(DIST / "v2/icons/apple-touch-icon.png", optimize=True)      # iOS: opac, fara transparenta
+(DIST / "v2" / "manifest.webmanifest").write_text(json.dumps({
+    "id": "./", "name": "SNAQ", "short_name": "SNAQ", "description": "Smashed burgers în București. Alegi, pui în tavă, trimiți comanda.",
+    "lang": "ro", "dir": "ltr", "display": "standalone", "start_url": "./", "scope": "./",
+    "theme_color": "#FBF8F2", "background_color": "#FBF8F2", "categories": ["food"],
+    "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+              {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+              {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}, ensure_ascii=False, indent=2), encoding="utf-8")
+shutil.copy(B / "snippets/tava.js", DIST / "v2/tava.js")
+_ver = hashlib.sha1((v2_html + read(B / "snippets/tava.js") + read(B / "snippets/sw.js")).encode()).hexdigest()[:10]
+(DIST / "v2" / "sw.js").write_text(read(B / "snippets/sw.js").replace("__VERSION__", _ver), encoding="utf-8")
 print(f"v2/index.html {len(v2_html)/1024:.0f} KB (imagini din ../img/, fara video)")
 size = lambda p: sum(f.stat().st_size for f in Path(p).rglob("*") if f.is_file())
 print(f"html {len(t)/1024:.0f} KB | dist img {size(DIST/'img')/1024:.0f} KB | media {size(DIST/'media')/1024:.0f} KB")

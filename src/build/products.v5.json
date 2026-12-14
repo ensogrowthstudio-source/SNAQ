@@ -11,7 +11,19 @@
       "wolt": "",
       "bolt": ""
     },
-    "prime_line": "-25% cu Glovo Prime"
+    "prime_line": "-25% cu Glovo Prime",
+    "order": {
+      "whatsapp_number": "",
+      "whatsapp_number_note": "se completează cu numărul SNAQ (format internațional fără +, ex. 407XXXXXXXX); gol = wa.me/?text=… (WhatsApp cere alegerea destinatarului)",
+      "free_delivery_min": 200,
+      "pickup_address": "Strada Jiului 5, București",
+      "push_backend": false,
+      "push_backend_note": "notificările de stare reale cer un serviciu de push (ex. OneSignal) legat de sistemul de comenzi; fără el, notificarea din demo e doar locală",
+      "upsell_ids": [
+        "naked-fries",
+        "cheesy-garlic-fries"
+      ]
+    }
   },
   "products": [
     {
