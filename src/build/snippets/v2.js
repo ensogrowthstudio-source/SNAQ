@@ -253,16 +253,16 @@ sync(); syncCta(); syncApp();
   var sec=document.getElementById('aplicatie'); if(!sec) return;
   var stack=sec.querySelector('[data-nstack]'), hint=sec.querySelector('[data-appx-hint]'), btn=sec.querySelector('[data-appx-install]');
   var MSG=[
-    ['acum','Ofertă în locație, doar azi','Treci pe la noi și o prinzi.'],
+    ['acum','Ofertă în locație, doar azi','Treci pe la noi și o prinzi. Valabilă doar la tejghea.'],
     ['acum','Comanda ta e gata','Te așteptăm pe Strada Jiului 5.'],
-    ['acum','Ofertă nouă în locație','Deschide aplicația să vezi ce am pregătit.']
+    ['acum','Ofertă nouă în locație','Deschide aplicația să vezi ce am pregătit azi.']
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function card(m,pos){
     var d=document.createElement('div'); d.className='ntf'; d.setAttribute('data-pos',pos);
     var img=document.createElement('img'); img.src='icons/icon-192.png'; img.alt=''; img.width=34; img.height=34; img.decoding='async';
     var w=document.createElement('div'), h=document.createElement('p'), t=document.createElement('span'), b=document.createElement('p');
-    h.className='ntf__h'; h.textContent=m[1]; t.textContent=m[0]; h.appendChild(t); b.className='ntf__b'; b.textContent=m[2];
+    h.className='ntf__h'; var tt=document.createElement('b'); tt.textContent=m[1]; h.appendChild(tt); t.textContent=m[0]; h.appendChild(t); b.className='ntf__b'; b.textContent=m[2];
     h.style.margin='0'; w.appendChild(h); w.appendChild(b); d.appendChild(img); d.appendChild(w); return d;
   }
   var i=0, timer=null, started=false;
@@ -291,4 +291,10 @@ sync(); syncCta(); syncApp();
     hint.textContent='Deschide meniul browserului și alege «Instalează aplicația» sau «Adaugă pe ecranul principal».';
   });
   sync(); window.addEventListener('appinstalled',sync);
+  /* ora si data reale pe ecranul de blocare */
+  var Z=['duminică','luni','marți','miercuri','joi','vineri','sâmbătă'], L=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+  function clock(){ var d=new Date(), t=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+    [].forEach.call(sec.querySelectorAll('[data-ptime],[data-ptime-s]'),function(e){e.textContent=t});
+    var e=sec.querySelector('[data-pdate]'); if(e) e.textContent=Z[d.getDay()]+', '+d.getDate()+' '+L[d.getMonth()]; }
+  clock(); setInterval(clock,20000);
 })();

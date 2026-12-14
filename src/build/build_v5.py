@@ -376,12 +376,15 @@ APP_SECTION = '''<section class="appx" id="aplicatie" aria-labelledby="appx-h">
     <div class="appx__stage" aria-hidden="true">
       <div class="appx__glow"></div>
       <div class="phone">
-        <div class="phone__notch"></div>
+        <i class="phone__btn phone__btn--l1"></i><i class="phone__btn phone__btn--l2"></i><i class="phone__btn phone__btn--r"></i>
         <div class="phone__screen">
-          <p class="phone__time">12:30</p>
-          <p class="phone__date">SNAQ · Strada Jiului 5</p>
+          <img class="phone__wall" src="../img/double-bacon/hero-600.webp" alt="" width="600" height="745" loading="lazy" decoding="async">
+          <div class="phone__status"><span data-ptime-s>12:30</span><span class="phone__island"></span><span class="phone__sys"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx=".7"/><rect x="5" y="5.5" width="3" height="6.5" rx=".7"/><rect x="10" y="3" width="3" height="9" rx=".7"/><rect x="15" y="0" width="3" height="12" rx=".7"/></svg><svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0"/><path d="M4 7.2a6 6 0 0 1 8 0"/><circle cx="8" cy="10.2" r=".9" fill="currentColor" stroke="none"/></svg><span class="phone__bat"><i></i></span></span></div>
+          <p class="phone__date" data-pdate>luni, 14 decembrie</p>
+          <p class="phone__time" data-ptime>12:30</p>
           <div class="phone__stack" data-nstack></div>
-          <div class="phone__dock"><span class="phone__app"><img src="icons/icon-192.png" alt="" width="44" height="44" loading="lazy" decoding="async"><i>1</i></span></div>
+          <div class="phone__quick"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l-1 5v3l-1 1.5V20a1 1 0 0 1-2 0v-7.5L10 11V8L9 3z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.2"/></svg></span></div>
+          <div class="phone__home"></div>
         </div>
       </div>
     </div>

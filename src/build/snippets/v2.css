@@ -533,4 +533,45 @@ a.tava__go{text-decoration:none}
   .appx.is-ring .appx__eye svg,.appx.is-ring .phone__app{animation:none}
 }
 .ntf__h span{white-space:nowrap;flex:none}
-@media(max-width:899px){.phone{width:min(68vw,270px);aspect-ratio:9/16.4}.appx__stage{min-height:0}.phone__time{font-size:2.75rem}.phone__screen{padding-top:52px}}
+
+
+/* --- telefon realist (runda 2): ecran de blocare cu ora reala, notificari tip sticla --- */
+.phone{width:min(72vw,292px);aspect-ratio:9/19.2;border-radius:50px;padding:10px;background:linear-gradient(145deg,#5A5248 0%,#2A251F 18%,#17130F 50%,#2A251F 82%,#4A433A 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14),inset 0 0 0 4px #0B0907,0 50px 90px -30px rgba(0,0,0,.85),0 18px 30px -18px rgba(0,0,0,.6)}
+.phone__btn{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#3A342C,#6A6156)}
+.phone__btn--l1{left:-3px;top:19%;height:5%}.phone__btn--l2{left:-3px;top:27%;height:9%}.phone__btn--r{right:-3px;top:25%;height:12%;background:linear-gradient(270deg,#3A342C,#6A6156)}
+.phone__notch,.phone__dock,.phone__app{display:none}
+.phone__screen{border-radius:41px;padding:0 10px 8px;background:radial-gradient(90% 55% at 50% 62%,#5B3A14 0%,#2B1B0C 48%,#120D08 100%);display:flex;flex-direction:column;align-items:center;isolation:isolate}
+.phone__wall{position:absolute;left:50%;top:50%;width:118%;height:auto;transform:translate(-50%,-44%);z-index:-1;filter:none;opacity:.96}
+.phone__screen::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,7,4,.72) 0%,rgba(10,7,4,.18) 34%,rgba(10,7,4,.1) 52%,rgba(10,7,4,.62) 100%)}
+.phone__status{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:13px 14px 0;font:700 .75rem/1 var(--text);color:#fff}
+.phone__island{width:78px;height:23px;border-radius:13px;background:#000}
+.phone__sys{display:flex;justify-content:flex-end;align-items:center;gap:5px;color:#fff}
+.phone__sys svg{height:10px;width:auto;fill:currentColor}
+.phone__bat{display:block;width:22px;height:11px;border-radius:3.5px;border:1px solid rgba(255,255,255,.55);padding:1px;position:relative}
+.phone__bat i{display:block;width:78%;height:100%;border-radius:2px;background:#fff}
+.phone__bat::after{content:"";position:absolute;right:-3px;top:3px;width:1.5px;height:4px;border-radius:1px;background:rgba(255,255,255,.55)}
+.phone__date{margin:26px 0 0;font:700 .8125rem/1 var(--text);color:rgba(255,255,255,.86);letter-spacing:.01em}
+.phone__time{margin:2px 0 0;font:700 4.25rem/1 var(--text);letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.phone__stack{position:relative;width:100%;margin:0;flex:1}
+.ntf{top:auto;bottom:0;grid-template-columns:36px minmax(0,1fr);gap:9px;align-items:center;padding:10px 12px 10px 10px;min-height:62px;border-radius:20px;background:rgba(245,240,232,.78);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 22px -12px rgba(0,0,0,.6),inset 0 0 0 .5px rgba(255,255,255,.5);transition:transform .7s cubic-bezier(.2,1.15,.3,1),opacity .45s ease}
+.ntf img{width:36px;height:36px;border-radius:9px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.ntf__h{font:700 .78125rem/1.25 var(--text);color:#0E0B08;align-items:baseline}
+.ntf__h span{font:400 .6875rem/1 var(--text);color:rgba(20,16,10,.6)}
+.ntf__b{margin:1px 0 0;font:400 .75rem/1.3 var(--text);color:#17120C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ntf[data-pos="in"]{transform:translateY(calc(-100% - 8px + 34px)) scale(.9);opacity:0}
+.ntf[data-pos="0"]{transform:translateY(calc(-100% - 8px)) scale(1);opacity:1}
+.ntf[data-pos="1"]{transform:translateY(0) scale(1);opacity:1}
+.ntf[data-pos="2"]{transform:translateY(46%) scale(.93);opacity:0}
+.phone__quick{width:100%;display:flex;justify-content:space-between;padding:14px 22px 0}
+.phone__quick span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(30,24,16,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff}
+.phone__quick svg{width:18px;height:18px}
+.phone__home{width:36%;height:4px;border-radius:3px;background:rgba(255,255,255,.9);margin-top:12px}
+@media(max-width:899px){.appx__stage{min-height:0}.phone__time{font-size:3.75rem}}
+@media(min-width:900px){.phone{width:312px}}
+
+.ntf{height:76px;min-height:0;align-items:center}
+.ntf__h{white-space:nowrap}.ntf__h{overflow:hidden}
+.ntf__b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:.71875rem;line-height:1.28}
+.phone__wall{transform:translate(-50%,-58%)}
+
+.ntf__h{overflow:visible}.ntf__h b{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
