@@ -253,9 +253,9 @@ sync(); syncCta(); syncApp();
   var sec=document.getElementById('aplicatie'); if(!sec) return;
   var stack=sec.querySelector('[data-nstack]'), hint=sec.querySelector('[data-appx-hint]'), btn=sec.querySelector('[data-appx-install]');
   var MSG=[
-    ['acum','Ofertă în locație, doar azi','Treci pe la noi și o prinzi. Valabilă doar la tejghea.'],
+    ['acum','Ofertă doar azi','O prinzi doar în locație, pe Strada Jiului 5.'],
     ['acum','Comanda ta e gata','Te așteptăm pe Strada Jiului 5.'],
-    ['acum','Ofertă nouă în locație','Deschide aplicația să vezi ce am pregătit azi.']
+    ['acum','Ofertă nouă la SNAQ','Valabilă în locație. Deschide să vezi ce am pregătit.']
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function card(m,pos){
