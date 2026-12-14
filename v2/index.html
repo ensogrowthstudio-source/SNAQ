@@ -7,6 +7,12 @@
 <meta name="description" content="Smashed burgers în București. Alegi burgerul, vezi ce are în el și comanzi: pe Glovo, Wolt sau Bolt, cu ridicare din locație sau livrat de noi.">
 <meta name="theme-color" content="#FBF8F2">
 <meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SNAQ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <script>document.documentElement.classList.add('mx-pre')</script>
 <link rel="preload" as="image" type="image/avif" imagesrcset="../img/double-bacon/hero-600.avif 600w, ../img/double-bacon/hero-1000.avif 1000w" imagesizes="(min-width:900px) 52vw, 100vw" fetchpriority="high">
@@ -993,6 +999,271 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
   .prod__info>.prod__explode{justify-self:start}
 }
 
+/* ======================================================================
+   TAVA + CHECKOUT + PWA (runda 3). Tot în registrul sobru: Archivo, galben doar pe acțiunea principală și pe progres.
+   Animăm doar transform/opacity (excepție: bifa desenată = stroke-dashoffset). */
+.madd [hidden],.tbar [hidden],.tava [hidden],.reorder[hidden],.app-row[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:root{--err:#B3261E}
+
+/* ----- hero: chip-ul de ofertă (țintă 44px) + CTA ----- */
+.prod__info>.badge-btn{grid-area:badge;justify-self:start;align-self:center;display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 -8px -6px;padding:8px 6px;border-radius:10px}
+.badge-btn .badge{pointer-events:none;gap:5px}
+.badge-btn .badge svg{width:11px;height:11px}
+.hero__deliv{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 4px}
+.linkbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;background:none;border:0;color:var(--ink);font:400 .8125rem/1.3 var(--text);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer}
+.linkbtn:active{opacity:.6}
+@media(min-width:900px){.hero__deliv{justify-content:flex-start}}
+.hero__cta .cta__p{font-variant-numeric:tabular-nums}
+html.has-tava .hero{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+@media(min-width:900px){html.has-tava .hero{padding-bottom:0}}
+
+/* ----- „+" / stepper în meniu ----- */
+.mrow{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+.madd{display:flex;justify-content:flex-end;min-width:44px}
+.madd__plus{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer}
+.madd__plus{position:relative}
+.madd__plus::before,.madd__plus::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;border-radius:1px;background:currentColor}
+.madd__plus::after{transform:rotate(90deg)}
+.madd__plus:active{background:var(--y);border-color:var(--y);transform:scale(.94)}
+.stp{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:22px;background:var(--card)}
+.stp button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--ink);background:transparent;border:0;cursor:pointer}
+.stp button svg{width:16px;height:16px}
+.stp button:active{background:var(--surface);transform:scale(.92)}
+.stp output{min-width:1.9em;text-align:center;font:700 1rem/1 var(--text);font-variant-numeric:tabular-nums}
+.madd .stp{border-color:var(--ink)}
+.tfly{position:fixed;left:0;top:0;z-index:130;width:56px;height:56px;border-radius:50%;object-fit:cover;pointer-events:none;will-change:transform,opacity;box-shadow:0 6px 18px rgba(21,17,12,.22)}
+
+/* ----- bara de jos „Tava" ----- */
+.tbar{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:8px var(--pad) max(8px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(112%)}
+.tbar.is-shown{transform:none}
+.tbar:not(.is-shown){visibility:hidden}
+.tbar__open{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer}
+.tbar__ico{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface)}
+.tbar__ico svg{width:26px;height:26px}
+.tbar__txt{flex:1;min-width:0;font:400 .9375rem/1.25 var(--text);font-variant-numeric:tabular-nums}
+.tbar__txt b{font-weight:700}
+.tbar__cta{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--y);color:var(--on-y);font:700 .9375rem/1 var(--text)}
+.tbar__open:active .tbar__cta{transform:scale(.97)}
+.tbar__open:focus-visible{outline-offset:2px}
+.dock.tava-on{display:none}
+@media(prefers-reduced-motion:no-preference){.tbar{transition:transform .28s cubic-bezier(.22,1,.36,1),visibility 0s}.tbar:not(.is-shown){transition:transform .28s cubic-bezier(.22,1,.36,1),visibility 0s .28s}}
+@media(min-width:900px){
+  .tbar{left:auto;right:var(--pad);bottom:20px;width:min(440px,calc(100% - 2 * var(--pad)));padding:8px 10px 8px 12px;border:1px solid var(--line-strong);border-radius:18px;box-shadow:0 10px 30px rgba(21,17,12,.12)}
+  .tbar{transform:translateY(160%)}
+  .tbar.is-shown{transform:none}
+}
+
+/* ----- „Comandă din nou" ----- */
+.reorder{border-top:1px solid var(--line);background:var(--bg)}
+.reorder__in{max-width:1180px;margin:0 auto;padding:18px var(--pad);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center}
+.reorder__t{font:700 .9375rem/1.3 var(--text)}
+.reorder__l{grid-column:1;font:400 .875rem/1.4 var(--text);color:var(--mute);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.reorder__go{grid-column:2;grid-row:1/3;min-height:44px;padding:0 18px;border-radius:12px;white-space:nowrap}
+
+/* ----- secțiunea Comandă: direct + aplicație ----- */
+.direct{margin-top:26px;max-width:560px;display:grid;gap:10px}
+.direct__r{display:grid;grid-template-columns:24px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:12px;min-height:64px}
+.direct__r svg{width:24px;height:24px}
+.direct__t{display:block;font:700 1rem/1.3 var(--text)}
+.direct__d{display:block;font:400 .875rem/1.35 var(--text);color:var(--mute)}
+.direct__go{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.direct__go .btn{min-height:52px;border-radius:12px}
+.app-row{margin-top:30px;max-width:560px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding-top:18px;border-top:1px solid var(--line)}
+.app-row__t{flex:1 1 240px;font:400 .875rem/1.45 var(--text);color:var(--mute)}
+.app-row__t b{font-weight:700;color:var(--ink)}
+.app-row .btn{min-height:44px;border-radius:12px;padding:0 16px;font-size:.875rem}
+.app-row__ios{flex-basis:100%;font:400 .875rem/1.5 var(--text);color:var(--ink)}
+.shareico{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin:0 2px}
+.plat-sub{display:block;margin:-4px 2px 4px;font:700 .8125rem/1.2 var(--text);color:var(--mute)}
+.odirect__go{width:100%;min-height:52px;border-radius:12px;margin-top:6px}
+
+/* ----- fereastra Tava ----- */
+.tava{position:fixed;inset:0;z-index:100;display:grid;align-items:end}
+.tava__bg{position:absolute;inset:0;background:rgba(var(--shadow-ink),.5);opacity:0}
+.tava.is-open .tava__bg{opacity:1}
+.tava__panel{position:relative;display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;height:min(92dvh,860px);max-height:calc(100dvh - 16px - var(--kb,0px));margin-bottom:var(--kb,0px);background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;transform:translateY(40px);opacity:0;overflow:hidden}
+.tava.is-open .tava__panel{transform:none;opacity:1}
+.tava.has-kb .tava__panel{height:auto;max-height:calc(100dvh - 12px - var(--kb,0px))}
+.tava__head{flex:none;display:flex;align-items:center;gap:4px;min-height:60px;padding:6px 8px 6px 8px}
+.tava__back{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:var(--ink)}
+.tava__back svg{width:22px;height:22px}
+.tava__head h2{flex:1;min-width:0;padding:0 4px 0 12px;font:700 1.1875rem/1.25 var(--text);text-transform:none;letter-spacing:0;outline:none}
+.tava__back:not([hidden])+h2{padding-left:0}
+.tava__x{position:static;flex:none;width:44px;height:44px}
+.tava__x svg{width:22px;height:22px}
+.steps3{flex:none;position:relative;display:flex;justify-content:space-between;gap:6px;list-style:none;margin:0;padding:2px var(--pad) 12px}
+.steps3__i{display:flex;flex:0 1 auto;align-items:center;gap:7px;min-width:0;font:400 .8125rem/1.2 var(--text);color:var(--mute)}
+.steps3__n{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);font:700 .75rem/1 var(--text)}
+.steps3__n svg{width:12px;height:12px}
+.steps3__l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps3__i.is-on{color:var(--ink);font-weight:700}
+.steps3__i.is-on .steps3__n{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps3__i.is-done .steps3__n{background:var(--y);border-color:var(--y);color:var(--on-y)}
+.steps3__bar{position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:2px;background:var(--line);border-radius:1px;overflow:hidden}
+.steps3__fill{position:absolute;inset:0;background:var(--y);transform-origin:left;transform:scaleX(.33)}
+.tava__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px var(--pad) 20px;border-top:1px solid var(--line)}
+.tava__stage{display:grid}
+.pane{grid-area:1/1;min-width:0}
+.tava__foot{flex:none;padding:12px var(--pad) max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.tava__go{width:100%;min-height:54px;border-radius:12px;font-size:1rem}
+.tava__live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:no-preference){
+  .tava__bg{transition:opacity .22s ease-out}
+  .tava__panel{transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease-out}
+}
+@media(min-width:900px){
+  .tava{align-items:stretch;justify-items:end}
+  .tava__panel{width:460px;max-width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0;border:0;border-left:1px solid var(--line);transform:translateX(32px)}
+  .tava.is-open .tava__panel{transform:none}
+}
+
+/* ----- coșul ----- */
+.empty{display:grid;justify-items:center;text-align:center;padding:48px 12px 24px}
+.empty__ico{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--surface);color:var(--ink)}
+.empty__ico svg{width:46px;height:46px}
+.empty__t{margin-top:18px;font:700 1.125rem/1.3 var(--text)}
+.empty__d{margin-top:4px;color:var(--mute);font-size:.9375rem;max-width:28ch}
+.tl{list-style:none;margin:0;padding:0}
+.tl__row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;grid-template-areas:"img main price" "img stp stp";column-gap:12px;row-gap:8px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.tl__row--noimg{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main price" "stp stp"}
+.tl__img{grid-area:img;align-self:start;width:52px;height:52px;border-radius:12px;overflow:hidden;background:var(--surface)}
+.tl__img img{width:100%;height:100%;object-fit:cover}
+.tl__main{grid-area:main;min-width:0}
+.tl__n{font:700 1rem/1.3 var(--text)}
+.tl__u{font:400 .8125rem/1.3 var(--text);color:var(--mute)}
+.tl__p{grid-area:price;font:700 1rem/1.3 var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;align-self:start}
+.tl__row .stp{grid-area:stp;justify-self:start}
+.tl__tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font:400 1rem/1.3 var(--text)}
+.tl__tot b{font:700 1.375rem/1.2 var(--text);font-variant-numeric:tabular-nums}
+.fine{font:400 .8125rem/1.45 var(--text);color:var(--mute)}
+.pane .fine{margin-top:6px}
+.alt{margin-top:6px}
+.ship{margin-top:18px;padding:14px 14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ship__top{display:flex;align-items:center;gap:10px}
+.ship__ck{position:relative;flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line-strong);color:var(--ink)}
+.ship__ck svg{width:15px;height:15px}
+.ship__pulse{position:absolute;inset:-2px;border-radius:50%;background:var(--y);opacity:0;pointer-events:none}
+.ship.is-done .ship__ck{background:var(--y);border-color:var(--y);color:var(--on-y)}
+.ship__t{font:400 .9375rem/1.35 var(--text)}
+.ship__t b{font-weight:700;font-variant-numeric:tabular-nums}
+.ship__track{position:relative;height:6px;margin-top:12px;border-radius:3px;background:var(--surface);overflow:hidden}
+.ship__fill{position:absolute;inset:0;border-radius:3px;background:var(--y);transform-origin:left;transform:scaleX(0)}
+.ship:not(.is-done) .ship__path{stroke-dasharray:30;stroke-dashoffset:30}
+.ups{margin-top:16px}
+.ups__t{font:700 .9375rem/1.3 var(--text)}
+.ups__row{display:grid;gap:8px;margin-top:8px}
+.ups__it{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:12px;align-items:center;padding:4px 4px 4px 14px;border:1px solid var(--line);border-radius:12px;min-height:52px}
+.ups__n{font:400 .9375rem/1.3 var(--text);min-width:0}
+.ups__p{font:700 .875rem/1 var(--text);font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+.ups__add{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer}
+.ups__add svg{width:18px;height:18px}
+.ups__add:active{background:var(--y);border-color:var(--y);transform:scale(.92)}
+
+/* ----- pasul 2 ----- */
+.pane .omodes{margin-top:8px}
+.omode__d{font-size:.8125rem}
+.hint{margin-top:14px;font:400 .875rem/1.4 var(--text);color:var(--mute)}
+.frm{margin-top:18px;display:grid;gap:14px}
+.fld label,.when legend,.note__box label{display:block;margin-bottom:6px;font:700 .875rem/1.3 var(--text);color:var(--ink)}
+.fld input,.note__box textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:12px;background:var(--bg);color:var(--ink);font:400 1rem/1.3 var(--text);-webkit-appearance:none;appearance:none}
+.note__box textarea{min-height:88px;resize:vertical}
+.fld input:focus,.note__box textarea:focus{outline:2px solid var(--ink);outline-offset:1px;box-shadow:none;border-color:var(--ink)}
+.fld input[aria-invalid="true"]{border-color:var(--err);border-width:1.5px}
+.err{margin-top:6px;font:400 .875rem/1.4 var(--text);color:var(--err)}
+.when{border:0;margin:0;padding:0;min-width:0}
+.when legend{padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:400 .9375rem/1 var(--text);cursor:pointer}
+.chip[aria-checked="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg);font-weight:700}
+.chip:active{transform:scale(.97)}
+.note__btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 2px;background:none;border:0;color:var(--ink);font:700 .875rem/1 var(--text);cursor:pointer}
+.note__btn svg{width:16px;height:16px;transition:transform .18s}
+.note__btn[aria-expanded="true"] svg{transform:rotate(45deg)}
+.note__box{margin-top:4px}
+.pay{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--surface);font:400 .9375rem/1.3 var(--text)}
+.pay svg{width:22px;height:22px;flex:none}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font:400 .9375rem/1.3 var(--text)}
+.chk input{position:absolute;opacity:0;width:44px;height:44px;margin:0;cursor:pointer}
+.chk__box{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line-strong);background:var(--bg);color:transparent}
+.chk__box svg{width:15px;height:15px}
+.chk input:checked+.chk__box{background:var(--y);border-color:var(--y);color:var(--on-y)}
+.chk input:focus-visible+.chk__box{outline:3px solid var(--ink);outline-offset:3px}
+.fine--chk{margin-top:-8px!important;padding-left:36px}
+.how__msg{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--err);color:var(--err);font:400 .9375rem/1.4 var(--text)}
+.gate{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.gate__t{font:700 1rem/1.35 var(--text)}
+.gate__d{margin-top:4px;font:400 .9375rem/1.4 var(--text);color:var(--mute)}
+.gate__d b{color:var(--ink);font-variant-numeric:tabular-nums}
+.gate__add{width:100%;min-height:48px;margin-top:12px;border-radius:12px}
+.gate__or{margin:14px 0 8px;font:400 .875rem/1.3 var(--text);color:var(--mute);text-align:center}
+.plats--tava{margin-top:0;gap:8px}
+.plats--tava .plat{min-height:52px;font-size:1rem;font-family:var(--text);font-weight:700;text-transform:none;letter-spacing:0;border-radius:12px}
+.plats--tava .plat:not([href]),.plats--tava .plat[href=""]{opacity:.55}
+
+/* ----- pasul 3 ----- */
+.sum{padding:14px 0;border-bottom:1px solid var(--line)}
+.sum__h{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;margin:-8px 0 0}
+.sum__h h3{font:700 1rem/1.3 var(--text)}
+.sum__l{list-style:none;margin:0;padding:0}
+.sum__l li{display:flex;justify-content:space-between;gap:16px;padding:4px 0;font:400 .9375rem/1.4 var(--text)}
+.sum__l b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sum__t{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font:400 1rem/1.3 var(--text)}
+.sum__t b{font:700 1.25rem/1.2 var(--text);font-variant-numeric:tabular-nums}
+.sum__p{font:400 .9375rem/1.45 var(--text);overflow-wrap:anywhere}
+.sum__p--m{color:var(--mute);font-size:.875rem}
+.prev__lbl{margin-top:18px;font:700 .8125rem/1.3 var(--text);color:var(--mute)}
+.prev{margin:6px 0 0;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font:400 .875rem/1.55 var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.demo{margin-top:12px;font:400 .8125rem/1.4 var(--text);color:var(--mute)}
+a.tava__go{text-decoration:none}
+
+/* ----- confirmare + „Comandă trimisă" ----- */
+.cf{display:grid;justify-items:center;text-align:center;padding:36px 4px 8px}
+.cf__ico{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--surface)}
+.cf__ico svg{width:34px;height:34px}
+.cf__t{text-wrap:balance;margin-top:18px;font:700 1.25rem/1.3 var(--text)}
+.cf__d{margin-top:4px;font:400 1rem/1.4 var(--text);color:var(--mute)}
+.cf__acts{display:grid;justify-items:center;margin-top:20px}
+.cf__m{min-height:1.4em;margin-top:4px;font:400 .875rem/1.4 var(--text);color:var(--mute)}
+.done{display:grid;justify-items:stretch;padding-top:6px}
+.asm{position:relative;height:210px;margin:0 auto;width:min(260px,70%);overflow:hidden;display:grid;place-items:end center}
+.asm__stack{position:relative;height:168px;margin-bottom:14px;transform-origin:50% 100%;will-change:transform}
+.asm__l{position:absolute;display:block;height:auto;will-change:transform,opacity}
+.asm__ck{position:absolute;right:6%;top:6px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--y);color:var(--on-y);opacity:0}
+.asm__ck svg{width:24px;height:24px}
+.done__t{text-align:center;margin-top:8px;font:700 1.375rem/1.25 var(--text);outline:none}
+.done__d{text-align:center;margin:4px 0 14px;color:var(--mute);font-size:.9375rem}
+.done__l{padding-top:4px;border-top:1px solid var(--line)}
+.ncard{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ncard__ico svg{width:28px;height:28px}
+.ncard__t{font:700 .9375rem/1.3 var(--text)}
+.ncard__d,.ncard__i{margin-top:2px;font:400 .875rem/1.45 var(--text);color:var(--mute)}
+.ncard__i{color:var(--ink)}
+.ncard__b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ncard__b .btn{min-height:44px;border-radius:12px;font-size:.875rem;padding:0 14px}
+.ncard__m{min-height:1.2em;margin-top:6px;font:400 .8125rem/1.4 var(--text);color:var(--ink)}
+@media(max-height:700px){.asm{height:170px}.asm__stack{height:132px}}
+
+/* ----- sheet-ul platformelor ----- */
+.order-sheet__panel .odirect__lbl{margin-top:20px}
+.order-sheet__panel .plat-sub{color:var(--mute)}
+
+/* ----- corecturi după QA vizual ----- */
+.tbar__txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:400px){
+  .tbar__open{gap:8px}
+  .tbar__ico{width:38px;height:38px}
+  .tbar__ico svg{width:23px;height:23px}
+  .tbar__txt{font-size:.875rem}
+  .tbar__cta{padding:0 14px;font-size:.875rem}
+}
+@media(max-width:480px){.hero__deliv>span[aria-hidden]{display:none}.hero__deliv{flex-direction:column;gap:0}}
+.mrow__n{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.plats--tava{grid-template-columns:repeat(3,minmax(0,1fr))}
+.plats--tava .plat{background:transparent;color:var(--ink);border:1px solid var(--line-strong);min-height:48px;font-size:.9375rem}
+.plats--tava .plat:active{background:var(--y);border-color:var(--y)}
+.plats--tava .plat:not([href]),.plats--tava .plat[href=""]{opacity:1}
+
 </style>
 </head>
 <body>
@@ -1003,7 +1274,7 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
   <nav class="top__nav" aria-label="Secțiuni">
     <a href="#hero">Promoții</a><a href="#meniu">Meniu</a><a href="#cum">Cum facem</a><a href="#local">Localul</a>
   </nav>
-  <button class="btn btn--y top__order" type="button" data-open="order">Comandă</button>
+  <a class="btn btn--y top__order" href="#meniu">Comandă</a>
   <button class="top__burger" type="button" id="burger" data-open="menu-panel" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-panel" aria-label="Meniu"><i></i></button>
 </header>
 
@@ -1011,7 +1282,6 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
 <section id="hero" class="hero" data-active="0" aria-label="Promoțiile perioadei">
   <div class="hero__intro">
     <h1 class="hero__h1">Smash burgers · București</h1>
-    <p class="hero__offer">Promoțiile de acum · <b>-20% pe Glovo</b></p>
   </div>
   <div class="hero__tabs" role="tablist" aria-label="Promoțiile perioadei">
     <button role="tab" class="hero__tab" id="tab-0" data-i="0" aria-selected="true" aria-controls="panel-0" tabindex="0"><span class="tab__thumb"><img src="../img/double-bacon/thumb-128.webp" width="64" height="64" alt="" loading="lazy" fetchpriority="low" decoding="async"></span><span class="tab__name"><span class="w">Double</span> <span class="w">Bacon</span></span></button>
@@ -1046,13 +1316,12 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
         </ul>
       </div>
       <div class="prod__info">
-        <span class="badge">-20% pe Glovo</span>
+        <button class="badge-btn" type="button" data-open="order" aria-haspopup="dialog" aria-label="-20% pe Glovo. Vezi platformele de livrare"><span class="badge">-20% pe Glovo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
         <div class="prod__pager"><button class="pg" type="button" data-step="-1" aria-label="Burgerul anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pg__n" aria-hidden="true"><b>1</b> / 3</span><button class="pg" type="button" data-step="1" aria-label="Burgerul următor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <h2 class="prod__name">Double Bacon</h2>
         <p class="prod__desc">O carne Black Angus strivită pe plită, două felii de bacon și cheddar, în chiflă unsă cu unt.</p>
-        <p class="prod__price" data-price="41,80"><span class="now">41,80 <small>lei</small></span> <s class="was" aria-label="preț întreg">52,00 lei</s></p>
+        <p class="prod__price" data-price="52"><span class="now">52 <small>lei</small></span></p>
         <button class="prod__explode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ce are?</button>
-        <span class="prod__prime">-25% cu Glovo Prime</span>
         <p class="sr">Ingrediente: chiflă pufoasă unsă cu unt, 1 carne vită Black Angus smash, 2 felii bacon, cheddar, sos Dijon, sos Spicy, castraveți murați, ceapă prăjită, sare, piper.</p>
       </div>
     </article>
@@ -1084,13 +1353,12 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
         </ul>
       </div>
       <div class="prod__info">
-        <span class="badge">-20% pe Glovo</span>
+        <button class="badge-btn" type="button" data-open="order" aria-haspopup="dialog" aria-label="-20% pe Glovo. Vezi platformele de livrare"><span class="badge">-20% pe Glovo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
         <div class="prod__pager"><button class="pg" type="button" data-step="-1" aria-label="Burgerul anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pg__n" aria-hidden="true"><b>2</b> / 3</span><button class="pg" type="button" data-step="1" aria-label="Burgerul următor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <h2 class="prod__name">Double El Chapo</h2>
         <p class="prod__desc">Două cărni Black Angus strivite, cheddar și trei feluri de ceapă, cu sos andalouse.</p>
-        <p class="prod__price" data-price="48,20"><span class="now">48,20 <small>lei</small></span> <s class="was" aria-label="preț întreg">60,00 lei</s></p>
+        <p class="prod__price" data-price="60"><span class="now">60 <small>lei</small></span></p>
         <button class="prod__explode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ce are?</button>
-        <span class="prod__prime">-25% cu Glovo Prime</span>
         <p class="sr">Ingrediente: chiflă pufoasă unsă cu unt, 2 cărni vită Black Angus smash, ceapă, ceapă prăjită, ceapă caramelizată, cheddar, castraveți murați, sos andalouse, sare, piper.</p>
       </div>
     </article>
@@ -1122,38 +1390,36 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
         </ul>
       </div>
       <div class="prod__info">
-        <span class="badge">-20% pe Glovo</span>
+        <button class="badge-btn" type="button" data-open="order" aria-haspopup="dialog" aria-label="-20% pe Glovo. Vezi platformele de livrare"><span class="badge">-20% pe Glovo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
         <div class="prod__pager"><button class="pg" type="button" data-step="-1" aria-label="Burgerul anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="pg__n" aria-hidden="true"><b>3</b> / 3</span><button class="pg" type="button" data-step="1" aria-label="Burgerul următor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
         <h2 class="prod__name">Italian Beef Roll</h2>
         <p class="prod__desc">Două chiftele Black Angus zdrobite, parmesan, rucola și sos de trufe negre, rulate în lipie crocantă.</p>
-        <p class="prod__price" data-price="52,20"><span class="now">52,20 <small>lei</small></span> <s class="was" aria-label="preț întreg">65,00 lei</s></p>
+        <p class="prod__price" data-price="60"><span class="now">60 <small>lei</small></span></p>
         <button class="prod__explode" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ce are?</button>
-        <span class="prod__prime">-25% cu Glovo Prime</span>
         <p class="sr">Ingrediente: lipie crocantă, 2 chiftele vită Black Angus zdrobite, salată iceberg, cartofi prăjiți, parmesan, rucola, roșii, oregano, roșii confiate, sos pesto, sos de trufe negre.</p>
       </div>
     </article>
   </div>
-  <button class="hero__cta" type="button" data-open="order">Comandă acum <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <p class="hero__deliv">Glovo, Wolt, Bolt sau direct de la noi</p>
+  <button class="hero__cta" type="button" data-add-active><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adaugă în tavă · <span class="cta__p" data-cta-price>52</span> lei</span></button>
+  <p class="hero__deliv"><span>Ridici din locație sau îți livrăm</span><span aria-hidden="true">·</span><button type="button" class="linkbtn" data-open="order">sau pe Glovo, Wolt, Bolt</button></p>
   <p class="sr" id="hero-live" aria-live="polite" aria-atomic="true"></p>
 </section>
+<section class="reorder" id="reorder" aria-label="Comanda ta anterioară" hidden><div class="reorder__in"><p class="reorder__t">Comandă din nou</p><p class="reorder__l" data-reorder-list></p><button class="btn btn--o reorder__go" type="button" data-reorder>Pune în tavă</button></div></section>
 <div class="order-sheet" id="order" role="dialog" aria-modal="true" aria-labelledby="order-title" hidden>
   <div class="order-sheet__bg" data-close></div>
   <div class="order-sheet__panel">
     <button class="x" type="button" data-close aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <h2 id="order-title">Comandă</h2>
+    <h2 id="order-title">Comandă pe platforme</h2>
     <p>Pe aplicația pe care o ai deja</p>
     <div class="plats">
       <a class="plat" data-platform="glovo" href="https://kaspi.glovoapp.com/ro/ro/bucharest/stores/snaq-buc" data-href="https://kaspi.glovoapp.com/ro/ro/bucharest/stores/snaq-buc" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo"><span>Glovo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <span class="plat-sub">-25% cu Glovo Prime</span>
       <a class="plat" data-platform="wolt" href="" data-href="" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt"><span>Wolt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="plat" data-platform="bolt" href="" data-href="" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt"><span>Bolt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
     <p class="odirect__lbl">Sau direct de la noi</p>
-    <div class="omode-wrap" data-omode>
-<div class="omodes" role="radiogroup" aria-label="Cum primești comanda"><button type="button" class="omode" role="radio" aria-checked="false" tabindex="0" data-mode="pickup"><svg class="omode__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="omode__txt"><span class="omode__t">Ridici din locație</span><span class="omode__d">Strada Jiului 5, București</span></span><span class="omode__dot" aria-hidden="true"></span></button><button type="button" class="omode" role="radio" aria-checked="false" tabindex="-1" data-mode="own"><svg class="omode__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5h11V16H3z"/><path d="M14 10.5h3.8L21 13.7V16h-7"/><circle cx="7" cy="17.6" r="1.6"/><circle cx="17" cy="17.6" r="1.6"/></svg><span class="omode__txt"><span class="omode__t">Livrăm noi</span><span class="omode__d">Pentru comenzi de peste 200 lei</span></span><span class="omode__dot" aria-hidden="true"></span></button></div>
-<button class="btn btn--y omode__go" type="button" data-omode-go>Continuă</button>
-<p class="omode__msg" role="status" aria-live="polite"></p>
-    </div>
+    <p class="order-sheet__sub">Ridici din locație sau îți livrăm.</p>
+    <a class="btn btn--y odirect__go" href="#meniu" data-close-link>Alege din meniu</a>
   </div>
 </div>
 
@@ -1199,73 +1465,73 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
     </div>
     <div class="mlist" role="tabpanel" id="mlist-0" aria-labelledby="mtab-0">
       <ul class="mlist__ul">
-        <li class="mrow"><span class="mrow__n">Classic</span><span class="mrow__p">43<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">SnaqBurger</span><span class="mrow__p">47<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Special</span><span class="mrow__p">50<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">El Chapo</span><span class="mrow__p">48<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Chicken Smash</span><span class="mrow__p">40<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Double Bacon<span class="tag">-20% pe Glovo</span></span><span class="mrow__p">52<small>lei</small></span>
+        <li class="mrow"><span class="mrow__n">Classic</span><span class="mrow__p">43<small>lei</small></span><div class="madd" data-id="classic" data-n="Classic"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Classic"></button></div></li>
+        <li class="mrow"><span class="mrow__n">SnaqBurger</span><span class="mrow__p">47<small>lei</small></span><div class="madd" data-id="snaqburger" data-n="SnaqBurger"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: SnaqBurger"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Special</span><span class="mrow__p">50<small>lei</small></span><div class="madd" data-id="special" data-n="Special"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Special"></button></div></li>
+        <li class="mrow"><span class="mrow__n">El Chapo</span><span class="mrow__p">48<small>lei</small></span><div class="madd" data-id="el-chapo" data-n="El Chapo"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: El Chapo"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Chicken Smash</span><span class="mrow__p">40<small>lei</small></span><div class="madd" data-id="chicken-smash" data-n="Chicken Smash"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Chicken Smash"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Double Bacon<span class="tag">-20% pe Glovo</span></span><span class="mrow__p">52<small>lei</small></span><div class="madd" data-id="double-bacon" data-n="Double Bacon"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Double Bacon"></button></div>
           <p class="mrow__i">Chiflă unsă cu unt, 1 carne Black Angus smash, 2 felii de bacon, cheddar, sos Dijon, sos Spicy, castraveți murați, ceapă prăjită.</p></li>
-        <li class="mrow"><span class="mrow__n">Egg&amp;Bacon</span><span class="mrow__p">52<small>lei</small></span></li>
+        <li class="mrow"><span class="mrow__n">Egg&amp;Bacon</span><span class="mrow__p">52<small>lei</small></span><div class="madd" data-id="egg-bacon" data-n="Egg&amp;Bacon"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Egg&amp;Bacon"></button></div></li>
       </ul>
     </div>
     <div class="mlist" role="tabpanel" id="mlist-1" aria-labelledby="mtab-1" hidden>
       <ul class="mlist__ul">
-        <li class="mrow"><span class="mrow__n">Double Classic</span><span class="mrow__p">56<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Double SnaqBurger</span><span class="mrow__p">60<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Double Special</span><span class="mrow__p">63<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Double El Chapo<span class="tag">-20% pe Glovo</span></span><span class="mrow__p">60<small>lei</small></span>
+        <li class="mrow"><span class="mrow__n">Double Classic</span><span class="mrow__p">56<small>lei</small></span><div class="madd" data-id="double-classic" data-n="Double Classic"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Double Classic"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Double SnaqBurger</span><span class="mrow__p">60<small>lei</small></span><div class="madd" data-id="double-snaqburger" data-n="Double SnaqBurger"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Double SnaqBurger"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Double Special</span><span class="mrow__p">63<small>lei</small></span><div class="madd" data-id="double-special" data-n="Double Special"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Double Special"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Double El Chapo<span class="tag">-20% pe Glovo</span></span><span class="mrow__p">60<small>lei</small></span><div class="madd" data-id="double-el-chapo" data-n="Double El Chapo"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Double El Chapo"></button></div>
           <p class="mrow__i">Chiflă unsă cu unt, 2 cărni Black Angus smash, ceapă, ceapă prăjită, ceapă caramelizată, cheddar, castraveți murați, sos andalouse.</p></li>
-        <li class="mrow"><span class="mrow__n">Double Chicken Smash</span><span class="mrow__p">50<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Big Double Bacon</span><span class="mrow__p">64<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Double Egg&amp;Bacon</span><span class="mrow__p">64<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Triple Smash</span><span class="mrow__p">70,90<small>lei</small></span></li>
+        <li class="mrow"><span class="mrow__n">Double Chicken Smash</span><span class="mrow__p">50<small>lei</small></span><div class="madd" data-id="double-chicken-smash" data-n="Double Chicken Smash"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Double Chicken Smash"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Big Double Bacon</span><span class="mrow__p">64<small>lei</small></span><div class="madd" data-id="big-double-bacon" data-n="Big Double Bacon"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Big Double Bacon"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Double Egg&amp;Bacon</span><span class="mrow__p">64<small>lei</small></span><div class="madd" data-id="double-egg-bacon" data-n="Double Egg&amp;Bacon"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Double Egg&amp;Bacon"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Triple Smash</span><span class="mrow__p">70,90<small>lei</small></span><div class="madd" data-id="triple-smash" data-n="Triple Smash"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Triple Smash"></button></div></li>
       </ul>
     </div>
     <div class="mlist" role="tabpanel" id="mlist-2" aria-labelledby="mtab-2" hidden>
       <ul class="mlist__ul">
-        <li class="mrow"><span class="mrow__n">Smashed Chicken Roll</span><span class="mrow__p">49<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Smashed Beef Roll</span><span class="mrow__p">56<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Italian Beef Roll<span class="tag">-20% pe Glovo</span></span><span class="mrow__p">60<small>lei</small></span>
+        <li class="mrow"><span class="mrow__n">Smashed Chicken Roll</span><span class="mrow__p">49<small>lei</small></span><div class="madd" data-id="smashed-chicken-roll" data-n="Smashed Chicken Roll"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Smashed Chicken Roll"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Smashed Beef Roll</span><span class="mrow__p">56<small>lei</small></span><div class="madd" data-id="smashed-beef-roll" data-n="Smashed Beef Roll"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Smashed Beef Roll"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Italian Beef Roll<span class="tag">-20% pe Glovo</span></span><span class="mrow__p">60<small>lei</small></span><div class="madd" data-id="italian-beef-roll" data-n="Italian Beef Roll"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Italian Beef Roll"></button></div>
           <p class="mrow__i">Lipie crocantă, 2 chiftele Black Angus zdrobite, salată iceberg, cartofi prăjiți, parmesan, rucola, roșii, oregano, roșii confiate, sos pesto, sos de trufe negre.</p></li>
-        <li class="mrow"><span class="mrow__n">Beef Cheesy Roll</span><span class="mrow__p">59<small>lei</small></span></li>
+        <li class="mrow"><span class="mrow__n">Beef Cheesy Roll</span><span class="mrow__p">59<small>lei</small></span><div class="madd" data-id="beef-cheesy-roll" data-n="Beef Cheesy Roll"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Beef Cheesy Roll"></button></div></li>
       </ul>
     </div>
     <div class="mlist" role="tabpanel" id="mlist-3" aria-labelledby="mtab-3" hidden>
       <ul class="mlist__ul">
-        <li class="mrow"><span class="mrow__n">Naked Fries</span><span class="mrow__p">22<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Cheesy Garlic Fries</span><span class="mrow__p">36<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Paysan Fries</span><span class="mrow__p">36<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Mexicanos Fries</span><span class="mrow__p">36<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Crispy Bacon Fries</span><span class="mrow__p">42<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">El Chapo Fries</span><span class="mrow__p">64<small>lei</small></span></li>
+        <li class="mrow"><span class="mrow__n">Naked Fries</span><span class="mrow__p">22<small>lei</small></span><div class="madd" data-id="naked-fries" data-n="Naked Fries"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Naked Fries"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Cheesy Garlic Fries</span><span class="mrow__p">36<small>lei</small></span><div class="madd" data-id="cheesy-garlic-fries" data-n="Cheesy Garlic Fries"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Cheesy Garlic Fries"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Paysan Fries</span><span class="mrow__p">36<small>lei</small></span><div class="madd" data-id="paysan-fries" data-n="Paysan Fries"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Paysan Fries"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Mexicanos Fries</span><span class="mrow__p">36<small>lei</small></span><div class="madd" data-id="mexicanos-fries" data-n="Mexicanos Fries"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Mexicanos Fries"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Crispy Bacon Fries</span><span class="mrow__p">42<small>lei</small></span><div class="madd" data-id="crispy-bacon-fries" data-n="Crispy Bacon Fries"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Crispy Bacon Fries"></button></div></li>
+        <li class="mrow"><span class="mrow__n">El Chapo Fries</span><span class="mrow__p">64<small>lei</small></span><div class="madd" data-id="el-chapo-fries" data-n="El Chapo Fries"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: El Chapo Fries"></button></div></li>
       </ul>
     </div>
     <div class="mlist" role="tabpanel" id="mlist-4" aria-labelledby="mtab-4" hidden>
       <ul class="mlist__ul">
-        <li class="mrow"><span class="mrow__n">Salata Greceasca</span><span class="mrow__p">36<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Salata Chicken Parmesan</span><span class="mrow__p">46<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Lettuce</span><span class="mrow__p">22<small>lei</small></span></li>
+        <li class="mrow"><span class="mrow__n">Salata Greceasca</span><span class="mrow__p">36<small>lei</small></span><div class="madd" data-id="salata-greceasca" data-n="Salata Greceasca"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Salata Greceasca"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Salata Chicken Parmesan</span><span class="mrow__p">46<small>lei</small></span><div class="madd" data-id="salata-chicken-parmesan" data-n="Salata Chicken Parmesan"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Salata Chicken Parmesan"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Lettuce</span><span class="mrow__p">22<small>lei</small></span><div class="madd" data-id="lettuce" data-n="Lettuce"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Lettuce"></button></div></li>
       </ul>
     </div>
     <div class="mlist" role="tabpanel" id="mlist-5" aria-labelledby="mtab-5" hidden>
       <ul class="mlist__ul">
-        <li class="mrow"><span class="mrow__n">Andalouse</span><span class="mrow__p">7<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Truffle Mayo</span><span class="mrow__p">7<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Pesto</span><span class="mrow__p">7<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Tzatziki</span><span class="mrow__p">7<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Ketchup</span><span class="mrow__p">7<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Mayo</span><span class="mrow__p">7<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Tartar</span><span class="mrow__p">7<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Mustard</span><span class="mrow__p">7<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Beconnaise</span><span class="mrow__p">7<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Spicy Ketchup</span><span class="mrow__p">7<small>lei</small></span></li>
+        <li class="mrow"><span class="mrow__n">Andalouse</span><span class="mrow__p">7<small>lei</small></span><div class="madd" data-id="andalouse" data-n="Andalouse"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Andalouse"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Truffle Mayo</span><span class="mrow__p">7<small>lei</small></span><div class="madd" data-id="truffle-mayo" data-n="Truffle Mayo"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Truffle Mayo"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Pesto</span><span class="mrow__p">7<small>lei</small></span><div class="madd" data-id="pesto" data-n="Pesto"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Pesto"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Tzatziki</span><span class="mrow__p">7<small>lei</small></span><div class="madd" data-id="tzatziki" data-n="Tzatziki"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Tzatziki"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Ketchup</span><span class="mrow__p">7<small>lei</small></span><div class="madd" data-id="ketchup" data-n="Ketchup"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Ketchup"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Mayo</span><span class="mrow__p">7<small>lei</small></span><div class="madd" data-id="mayo" data-n="Mayo"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Mayo"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Tartar</span><span class="mrow__p">7<small>lei</small></span><div class="madd" data-id="tartar" data-n="Tartar"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Tartar"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Mustard</span><span class="mrow__p">7<small>lei</small></span><div class="madd" data-id="mustard" data-n="Mustard"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Mustard"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Beconnaise</span><span class="mrow__p">7<small>lei</small></span><div class="madd" data-id="beconnaise" data-n="Beconnaise"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Beconnaise"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Spicy Ketchup</span><span class="mrow__p">7<small>lei</small></span><div class="madd" data-id="spicy-ketchup" data-n="Spicy Ketchup"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Spicy Ketchup"></button></div></li>
       </ul>
     </div>
     <div class="mlist" role="tabpanel" id="mlist-6" aria-labelledby="mtab-6" hidden>
       <ul class="mlist__ul">
-        <li class="mrow"><span class="mrow__n">Cheeseburger</span><span class="mrow__p">21<small>lei</small></span></li>
-        <li class="mrow"><span class="mrow__n">Snaq Dog</span><span class="mrow__p">21<small>lei</small></span></li>
+        <li class="mrow"><span class="mrow__n">Cheeseburger</span><span class="mrow__p">21<small>lei</small></span><div class="madd" data-id="cheeseburger" data-n="Cheeseburger"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Cheeseburger"></button></div></li>
+        <li class="mrow"><span class="mrow__n">Snaq Dog</span><span class="mrow__p">21<small>lei</small></span><div class="madd" data-id="snaq-dog" data-n="Snaq Dog"><button class="madd__plus" type="button" aria-label="Adaugă în tavă: Snaq Dog"></button></div></li>
       </ul>
     </div>
   </div>
@@ -1281,7 +1547,7 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
       <p class="local__adr">Strada Jiului 5, București</p>
       <div class="local__row">
         <a class="btn btn--o" href="https://www.google.com/maps/search/?api=1&amp;query=Strada+Jiului+5+Bucure%C8%99ti" target="_blank" rel="noopener">Deschide în Maps</a>
-        <button class="btn btn--y" type="button" data-open="order">Comandă acum</button>
+        <a class="btn btn--y" href="#meniu">Comandă acum</a>
       </div>
     </div>
   </div>
@@ -1290,18 +1556,19 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
 <section class="sec final" id="comanda" aria-labelledby="com-h">
   <div class="sec__in">
     <h2 class="h2" id="com-h" data-reveal>Comandă</h2>
-    <p class="lead">Comandă pe aplicația pe care o ai deja.</p>
+    <p class="lead">Alegi din meniu, pui în tavă și trimiți comanda.</p>
+    <div class="direct" data-reveal>
+      <div class="direct__r"><svg class="omode__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span><span class="direct__t">Ridici din locație</span><span class="direct__d">Strada Jiului 5, București</span></span></div>
+      <div class="direct__r"><svg class="omode__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5h11V16H3z"/><path d="M14 10.5h3.8L21 13.7V16h-7"/><circle cx="7" cy="17.6" r="1.6"/><circle cx="17" cy="17.6" r="1.6"/></svg><span><span class="direct__t">Livrăm noi</span><span class="direct__d">Pentru comenzi de peste 200 lei</span></span></div>
+      <div class="direct__go"><a class="btn btn--y" href="#meniu">Alege din meniu</a><button class="btn btn--o" type="button" data-tava-open>Vezi tava</button></div>
+    </div>
+    <p class="odirect__lbl">Sau pe aplicația pe care o ai deja</p>
     <div class="plats" data-reveal>
       <a class="plat" data-platform="glovo" href="https://kaspi.glovoapp.com/ro/ro/bucharest/stores/snaq-buc" data-href="https://kaspi.glovoapp.com/ro/ro/bucharest/stores/snaq-buc" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Glovo"><span>Glovo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="plat" data-platform="wolt" href="" data-href="" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Wolt"><span>Wolt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="plat" data-platform="bolt" href="" data-href="" target="_blank" rel="noopener noreferrer" aria-label="Comandă pe Bolt"><span>Bolt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <p class="odirect__lbl">Sau direct de la noi</p>
-    <div class="omode-wrap" data-omode data-reveal>
-<div class="omodes" role="radiogroup" aria-label="Cum primești comanda"><button type="button" class="omode" role="radio" aria-checked="false" tabindex="0" data-mode="pickup"><svg class="omode__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="omode__txt"><span class="omode__t">Ridici din locație</span><span class="omode__d">Strada Jiului 5, București</span></span><span class="omode__dot" aria-hidden="true"></span></button><button type="button" class="omode" role="radio" aria-checked="false" tabindex="-1" data-mode="own"><svg class="omode__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5h11V16H3z"/><path d="M14 10.5h3.8L21 13.7V16h-7"/><circle cx="7" cy="17.6" r="1.6"/><circle cx="17" cy="17.6" r="1.6"/></svg><span class="omode__txt"><span class="omode__t">Livrăm noi</span><span class="omode__d">Pentru comenzi de peste 200 lei</span></span><span class="omode__dot" aria-hidden="true"></span></button></div>
-<button class="btn btn--y omode__go" type="button" data-omode-go>Continuă</button>
-<p class="omode__msg" role="status" aria-live="polite"></p>
-    </div>
+    <div class="app-row" data-app-row hidden><p class="app-row__t"><b>SNAQ ca aplicație:</b> comanzi mai repede și primești notificări.</p><button class="btn btn--o" type="button" data-app-install hidden>Instalează aplicația</button><p class="app-row__ios" data-app-ios hidden>Apasă <svg class="shareico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M7 11H6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg> Partajează, apoi «Adaugă pe ecranul principal».</p></div>
   </div>
 </section>
 </main>
@@ -1316,7 +1583,7 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
 
 <div class="dock" id="dock" aria-hidden="true" inert>
   <span class="dock__t">Ți-e foame?</span>
-  <button class="btn btn--y" type="button" data-open="order">Comandă</button>
+  <a class="btn btn--y" href="#meniu">Comandă</a>
 </div>
 
 <div class="menu-panel" id="menu-panel" role="dialog" aria-modal="true" aria-label="Meniul paginii" hidden>
@@ -1334,7 +1601,7 @@ html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
     <nav class="menu-panel__links" aria-label="Secțiuni">
       <a href="#meniu" data-close-link><span>Meniul</span></a><a href="#cum" data-close-link><span>Cum facem</span></a><a href="#local" data-close-link><span>Localul</span></a><a href="#comanda" data-close-link><span>Comandă</span></a>
     </nav>
-    <button class="btn btn--y menu-panel__cta" type="button" data-open="order" data-from-menu>Comandă</button>
+    <a class="btn btn--y menu-panel__cta" href="#meniu" data-close-link>Comandă</a>
     <div class="menu-panel__foot">
       <p class="menu-panel__lbl">Comandă pe</p>
       <div class="plats plats--nav">
@@ -2228,7 +2495,7 @@ function openModal(el,from){
   var burger=$('#burger'); if(el.id==='menu-panel'&&burger) burger.setAttribute('aria-expanded','true');
   var f=el.querySelector('[data-autofocus]')||el.querySelector('.plat')||el.querySelector('a[href]')||el.querySelector('button');
   if(f) f.focus({preventScroll:true});
-  document.dispatchEvent(new CustomEvent(el.id==='order'?'order:open':'menu:open',{bubbles:true}));
+  document.dispatchEvent(new CustomEvent(el.id==='order'?'order:open':'menu:open',{bubbles:true}));document.dispatchEvent(new CustomEvent('modal:open',{detail:{id:el.id}}));
 }
 function closeModal(el,o){
   o=o||{}; if(modalOpen!==el) return;
@@ -2238,7 +2505,7 @@ function closeModal(el,o){
   inertOthers(el,false); lock(false);
   var burger=$('#burger'); if(el.id==='menu-panel'&&burger) burger.setAttribute('aria-expanded','false');
   if(o.restore!==false&&opener&&opener.focus){try{opener.focus({preventScroll:true})}catch(_){}}
-  document.dispatchEvent(new CustomEvent(el.id==='order'?'order:close':'menu:close',{bubbles:true}));
+  document.dispatchEvent(new CustomEvent(el.id==='order'?'order:close':'menu:close',{bubbles:true}));document.dispatchEvent(new CustomEvent('modal:close',{detail:{id:el.id}}));
 }
 document.addEventListener('click',function(e){
   var o=e.target.closest('[data-open]');
@@ -2296,6 +2563,7 @@ $$('.plat').forEach(function(a){
 })();
 
 /* ---------- API si pornire ---------- */
+window.SNAQModal={open:openModal,close:closeModal,get current(){return modalOpen}};
 window.SNAQHero={go:go,next:next,prev:prev,explode:setExploded,get active(){return active},get count(){return N},motionInited:false};
 function initMotion(){
   if(window.SNAQHero.motionInited) return;
@@ -2309,48 +2577,281 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 window.addEventListener('load',initMotion);
 })();
 </script>
+<div class="tbar" id="tbar" aria-hidden="true" inert><button class="tbar__open" type="button" data-tava-open aria-haspopup="dialog"><span class="tbar__ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 30h38l-3 9a2 2 0 0 1-2 1.5H10A2 2 0 0 1 8 39z"/><path d="M13 30c0-8 4.8-13 11-13s11 5 11 13"/><path d="M24 12v5"/></svg></span><span class="tbar__txt"><b>Tava</b> · <span data-bar-n>0 produse</span> · <b><span data-bar-t>0</span> lei</b></span><span class="tbar__cta">Vezi tava</span></button></div>
+<div class="sr-only" id="tava-live" role="status" aria-live="polite"></div>
+<div class="tava" id="tava" role="dialog" aria-modal="true" aria-labelledby="tava-title" hidden>
+  <div class="tava__bg" data-close></div>
+  <div class="tava__panel">
+    <div class="tava__head"><button class="tava__back" type="button" hidden aria-label="Înapoi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="tava-title" tabindex="-1" data-autofocus>Tava</h2><button class="x tava__x" type="button" data-close aria-label="Închide tava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ol class="steps3" aria-label="Pașii comenzii" hidden><li class="steps3__i is-on"><span class="steps3__n">1</span><span class="steps3__l">Tava</span></li><li class="steps3__i"><span class="steps3__n">2</span><span class="steps3__l">Cum primești</span></li><li class="steps3__i"><span class="steps3__n">3</span><span class="steps3__l">Trimite</span></li><li class="steps3__bar" aria-hidden="true"><i class="steps3__fill"></i></li></ol>
+    <div class="tava__body"><div class="tava__stage"></div></div>
+    <div class="tava__foot"></div>
+    <p class="tava__live" role="status" aria-live="polite"></p>
+  </div>
+</div>
 <script>
-/* v2 · cele trei moduri de comanda: doar prezentare. Radio (aria-checked), tastatura, „Continuă" -> mesaj inline.
-   Starea din sheet se goleste la fiecare deschidere (eveniment order:open din scriptul de stare). Fara alert(), fara navigare. */
+window.SNAQ_CFG={
+/* se completează cu numărul SNAQ (format internațional fără +, ex. 407XXXXXXXX); gol = wa.me/?text=… (WhatsApp cere alegerea destinatarului) */
+whatsapp_number:"",
+free_delivery_min:200,
+pickup_address:"Strada Jiului 5, București",
+/* notificările de stare reale cer un serviciu de push (ex. OneSignal) legat de sistemul de comenzi; fără el, notificarea din demo e doar locală */
+push_backend:false,
+upsell_ids:["naked-fries", "cheesy-garlic-fries"],
+links:{"glovo": "https://kaspi.glovoapp.com/ro/ro/bucharest/stores/snaq-buc", "wolt": "", "bolt": ""},
+items:[{"id":"classic","cat":"Burgeri","name":"Classic","price":43.0},{"id":"snaqburger","cat":"Burgeri","name":"SnaqBurger","price":47.0},{"id":"special","cat":"Burgeri","name":"Special","price":50.0},{"id":"el-chapo","cat":"Burgeri","name":"El Chapo","price":48.0},{"id":"chicken-smash","cat":"Burgeri","name":"Chicken Smash","price":40.0},{"id":"double-bacon","cat":"Burgeri","name":"Double Bacon","price":52.0,"thumb":"../img/double-bacon/thumb-128.webp"},{"id":"egg-bacon","cat":"Burgeri","name":"Egg&Bacon","price":52.0},{"id":"double-classic","cat":"Double","name":"Double Classic","price":56.0},{"id":"double-snaqburger","cat":"Double","name":"Double SnaqBurger","price":60.0},{"id":"double-special","cat":"Double","name":"Double Special","price":63.0},{"id":"double-el-chapo","cat":"Double","name":"Double El Chapo","price":60.0,"thumb":"../img/double-el-chapo/thumb-128.webp"},{"id":"double-chicken-smash","cat":"Double","name":"Double Chicken Smash","price":50.0},{"id":"big-double-bacon","cat":"Double","name":"Big Double Bacon","price":64.0},{"id":"double-egg-bacon","cat":"Double","name":"Double Egg&Bacon","price":64.0},{"id":"triple-smash","cat":"Double","name":"Triple Smash","price":70.9},{"id":"smashed-chicken-roll","cat":"Rolls","name":"Smashed Chicken Roll","price":49.0},{"id":"smashed-beef-roll","cat":"Rolls","name":"Smashed Beef Roll","price":56.0},{"id":"italian-beef-roll","cat":"Rolls","name":"Italian Beef Roll","price":60.0,"thumb":"../img/italian-beef-roll/thumb-128.webp"},{"id":"beef-cheesy-roll","cat":"Rolls","name":"Beef Cheesy Roll","price":59.0},{"id":"naked-fries","cat":"Cartofi","name":"Naked Fries","price":22.0},{"id":"cheesy-garlic-fries","cat":"Cartofi","name":"Cheesy Garlic Fries","price":36.0},{"id":"paysan-fries","cat":"Cartofi","name":"Paysan Fries","price":36.0},{"id":"mexicanos-fries","cat":"Cartofi","name":"Mexicanos Fries","price":36.0},{"id":"crispy-bacon-fries","cat":"Cartofi","name":"Crispy Bacon Fries","price":42.0},{"id":"el-chapo-fries","cat":"Cartofi","name":"El Chapo Fries","price":64.0},{"id":"salata-greceasca","cat":"Salate","name":"Salata Greceasca","price":36.0},{"id":"salata-chicken-parmesan","cat":"Salate","name":"Salata Chicken Parmesan","price":46.0},{"id":"lettuce","cat":"Salate","name":"Lettuce","price":22.0},{"id":"andalouse","cat":"Sosuri","name":"Andalouse","price":7.0},{"id":"truffle-mayo","cat":"Sosuri","name":"Truffle Mayo","price":7.0},{"id":"pesto","cat":"Sosuri","name":"Pesto","price":7.0},{"id":"tzatziki","cat":"Sosuri","name":"Tzatziki","price":7.0},{"id":"ketchup","cat":"Sosuri","name":"Ketchup","price":7.0},{"id":"mayo","cat":"Sosuri","name":"Mayo","price":7.0},{"id":"tartar","cat":"Sosuri","name":"Tartar","price":7.0},{"id":"mustard","cat":"Sosuri","name":"Mustard","price":7.0},{"id":"beconnaise","cat":"Sosuri","name":"Beconnaise","price":7.0},{"id":"spicy-ketchup","cat":"Sosuri","name":"Spicy Ketchup","price":7.0},{"id":"cheeseburger","cat":"Baby","name":"Cheeseburger","price":21.0},{"id":"snaq-dog","cat":"Baby","name":"Snaq Dog","price":21.0}]
+};
+window.SNAQ_ASM={"double-bacon":{"ar":0.9004,"layers":[{"f":"layer_00-s.webp","l":4.14,"t":0.0,"w":91.72},{"f":"layer_01-s.webp","l":6.09,"t":21.07,"w":87.82},{"f":"layer_02-s.webp","l":11.21,"t":28.8,"w":77.58},{"f":"layer_03-s.webp","l":4.83,"t":35.01,"w":90.33},{"f":"layer_04-s.webp","l":0.41,"t":42.69,"w":99.18},{"f":"layer_05-s.webp","l":4.72,"t":56.69,"w":90.57},{"f":"layer_06-s.webp","l":0.0,"t":65.21,"w":100.0},{"f":"layer_07-s.webp","l":4.6,"t":76.09,"w":90.8}]},"double-el-chapo":{"ar":0.6808,"layers":[{"f":"layer_00-s.webp","l":0.0,"t":0.0,"w":100.0},{"f":"layer_01-s.webp","l":0.26,"t":19.78,"w":99.47},{"f":"layer_02-s.webp","l":1.69,"t":22.07,"w":96.62},{"f":"layer_03-s.webp","l":6.72,"t":27.11,"w":86.55},{"f":"layer_04-s.webp","l":10.03,"t":36.62,"w":79.95},{"f":"layer_05-s.webp","l":13.33,"t":46.85,"w":73.34},{"f":"layer_06-s.webp","l":0.45,"t":48.17,"w":99.1},{"f":"layer_07-s.webp","l":0.39,"t":63.97,"w":99.21},{"f":"layer_08-s.webp","l":0.39,"t":82.57,"w":99.21}]},"italian-beef-roll":{"ar":1.3529,"layers":[{"f":"layer_00-s.webp","l":0.0,"t":0.0,"w":100.0},{"f":"layer_01-s.webp","l":1.73,"t":17.03,"w":96.53},{"f":"layer_02-s.webp","l":1.65,"t":20.86,"w":96.7},{"f":"layer_03-s.webp","l":1.56,"t":25.6,"w":96.87},{"f":"layer_04-s.webp","l":1.61,"t":37.91,"w":96.79},{"f":"layer_05-s.webp","l":1.43,"t":46.26,"w":97.13},{"f":"layer_06-s.webp","l":1.1,"t":57.13,"w":97.81},{"f":"layer_07-s.webp","l":1.39,"t":65.04,"w":97.22},{"f":"layer_08-s.webp","l":1.23,"t":77.25,"w":97.55}]}};
+</script>
+<script>
+/* v2 · Tava (coș) — nucleul mic, inline. Tot ce e greu (fereastra Tava, checkout, notificări) stă în tava.js, încărcat leneș
+   (la prima interacțiune sau la 5 s după load, în idle) ca să nu atingă prima zonă (LCP). Fără server: datele stau în localStorage. */
 (function(){
 'use strict';
-var MSG='Comanda online e în pregătire.', NONE='Alege mai întâi cum primești comanda.';
-function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
-function rows(w){return $$('.omode',w)}
-function setRoving(w){
-  var rs=rows(w), cur=rs.filter(function(r){return r.getAttribute('aria-checked')==='true'})[0]||rs[0];
-  rs.forEach(function(r){r.tabIndex=(r===cur)?0:-1});
+var CFG=window.SNAQ_CFG||{items:[]};
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var rmq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+var byId={}; CFG.items.forEach(function(it){byId[it.id]=it});
+var KEY='snaq.tava.v1', LAST='snaq.last.v1';
+
+/* ---------- stocare (try/catch: merge și fără localStorage) ---------- */
+var mem={};
+function rd(k){try{var v=window.localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return mem[k]||null}}
+function wr(k,v){try{window.localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}
+function del(k){try{window.localStorage.removeItem(k)}catch(e){}delete mem[k]}
+
+var cart={};
+function loadCart(){
+  cart={}; var s=rd(KEY); if(!s||typeof s!=='object') return;
+  Object.keys(s).forEach(function(id){var q=parseInt(s[id],10); if(byId[id]&&q>0) cart[id]=Math.min(q,99)});
 }
-function select(w,r,focus){
-  rows(w).forEach(function(x){x.setAttribute('aria-checked',x===r?'true':'false')});
-  setRoving(w); if(focus) r.focus();
-  var m=w.querySelector('.omode__msg'); if(m) m.textContent='';
+function saveCart(){ if(Object.keys(cart).length) wr(KEY,cart); else del(KEY) }
+loadCart();
+
+/* ---------- formatare ---------- */
+function fmt(n){n=Math.round(n*100)/100; return n%1===0?String(n):n.toFixed(2).replace('.',',')}
+function count(){return Object.keys(cart).reduce(function(a,id){return a+cart[id]},0)}
+function total(){return Object.keys(cart).reduce(function(a,id){return a+cart[id]*byId[id].price},0)}
+function lines(){ /* în ordinea meniului */
+  return CFG.items.filter(function(it){return cart[it.id]}).map(function(it){return {id:it.id,name:it.name,cat:it.cat,price:it.price,qty:cart[it.id],line:it.price*cart[it.id],thumb:it.thumb||''}});
 }
-function reset(w){
-  rows(w).forEach(function(x){x.setAttribute('aria-checked','false')});
-  setRoving(w);
-  var m=w.querySelector('.omode__msg'); if(m) m.textContent='';
-}
-$$('[data-omode]').forEach(function(w){
-  rows(w).forEach(function(r,k,all){
-    r.addEventListener('click',function(){select(w,r,false)});
-    r.addEventListener('keydown',function(e){
-      var n=all.length,j=null;
-      if(e.key==='ArrowDown'||e.key==='ArrowRight') j=(k+1)%n;
-      else if(e.key==='ArrowUp'||e.key==='ArrowLeft') j=(k-1+n)%n;
-      else if(e.key==='Home') j=0; else if(e.key==='End') j=n-1; else return;
-      e.preventDefault(); e.stopPropagation(); select(w,all[j],true);
-    });
-  });
-  var go=w.querySelector('[data-omode-go]'), m=w.querySelector('.omode__msg');
-  if(go&&m) go.addEventListener('click',function(){
-    var ok=rows(w).some(function(r){return r.getAttribute('aria-checked')==='true'});
-    m.textContent=ok?MSG:NONE;
-  });
+function plural(n){return n===1?'1 produs':n+' produse'}
+
+var subs=[];
+function emit(info){ subs.forEach(function(f){try{f(info||{})}catch(e){console.warn(e)}}) }
+
+/* ---------- elemente ---------- */
+var bar=$('#tbar'), barBtn=$('.tbar__open',bar), barN=$('[data-bar-n]',bar), barT=$('[data-bar-t]',bar), barIco=$('.tbar__ico',bar);
+var dock=$('#dock'), live=$('#tava-live'), hero=$('#hero'), cta=$('[data-add-active]');
+var PL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>', MI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+$$('.madd').forEach(function(w){ /* stepperul se construiește aici (nu în HTML): -1,5 KB x 41 produse mai puțin în pagină */
+  var n=w.getAttribute('data-n').replace(/&/g,'&amp;'), d=document.createElement('div'); d.className='stp'; d.setAttribute('role','group'); d.setAttribute('aria-label','Cantitate, '+n); d.hidden=true;
+  d.innerHTML='<button type="button" data-d="-1" aria-label="Scoate unul: '+n+'">'+MI+'</button><output aria-live="polite">1</output><button type="button" data-d="1" aria-label="Adaugă încă unul: '+n+'">'+PL+'</button>';
+  w.appendChild(d);
 });
-document.addEventListener('order:open',function(){
-  var w=document.querySelector('#order [data-omode]'); if(w) reset(w);
+var disp={n:count(),t:total()};
+var tw=null, flights=[], lastAnn=0;
+
+function renderBar(n,t,exact){
+  barN.textContent=n===1?'1 produs':n+' produse';
+  barT.textContent=exact?fmt(t):String(Math.round(t));
+}
+function showBar(on){
+  var was=bar.classList.contains('is-shown');
+  bar.classList.toggle('is-shown',on);
+  bar.setAttribute('aria-hidden',on?'false':'true');
+  if(on) bar.removeAttribute('inert'); else bar.setAttribute('inert','');
+  document.documentElement.classList.toggle('has-tava',on);
+  return was!==on;
+}
+function announce(msg){ if(!live) return; live.textContent=''; setTimeout(function(){live.textContent=msg},30) }
+
+/* numărul și totalul se derulează (count-up) */
+function rollBar(){
+  var n=count(), t=total();
+  if(tw){tw.kill();tw=null}
+  if(!window.gsap||rmq.matches||!showBarWas){disp.n=n;disp.t=t;renderBar(n,t,true);return}
+  tw=gsap.to(disp,{n:n,t:t,duration:.24,ease:'power2.out',overwrite:true,
+    onUpdate:function(){renderBar(Math.round(disp.n),disp.t,false)},
+    onComplete:function(){tw=null;disp.n=n;disp.t=t;renderBar(n,t,true)}});
+}
+var showBarWas=true;
+function bounce(){
+  if(rmq.matches||!window.gsap){ if(window.gsap) gsap.fromTo(bar,{opacity:.6},{opacity:1,duration:.2}); return }
+  gsap.killTweensOf(barBtn);
+  gsap.fromTo(barBtn,{scale:1},{scale:1.035,duration:.08,ease:'power2.out',yoyo:true,repeat:1,onComplete:function(){gsap.set(barBtn,{clearProps:'transform'})}});
+}
+
+/* ---------- sincronizare UI ---------- */
+function syncMenu(){
+  $$('.madd').forEach(function(w){
+    var id=w.getAttribute('data-id'), q=cart[id]||0, plus=$('.madd__plus',w), stp=$('.stp',w), o=$('output',w);
+    var inCart=q>0, had=w.classList.contains('is-in');
+    w.classList.toggle('is-in',inCart);
+    plus.hidden=inCart; stp.hidden=!inCart; if(o) o.textContent=q;
+    if(inCart!==had){
+      var act=document.activeElement;
+      if(inCart&&act===plus) $('[data-d="1"]',stp).focus({preventScroll:true});
+      else if(!inCart&&stp.contains(act)) plus.focus({preventScroll:true});
+    }
+  });
+}
+function syncCta(){
+  if(!cta||!hero) return;
+  var i=window.SNAQHero?window.SNAQHero.active:0, p=$$('.prod',hero)[i]; if(!p) return;
+  var it=byId[p.getAttribute('data-slug')]; if(!it) return;
+  $('[data-cta-price]',cta).textContent=fmt(it.price);
+}
+function syncReorder(){
+  var box=$('#reorder'); if(!box) return;
+  var l=rd(LAST), show=false;
+  if(l&&l.items&&l.items.length&&!count()){
+    var parts=l.items.filter(function(x){return byId[x.id]}).map(function(x){return x.qty+' × '+byId[x.id].name});
+    if(parts.length){ $('[data-reorder-list]',box).textContent=parts.join(', '); show=true }
+  }
+  box.hidden=!show;
+}
+function sync(info){
+  var n=count(), on=n>0;
+  barBtn.setAttribute('aria-label','Vezi tava: '+plural(n)+', '+fmt(total())+' lei');
+  var changed=showBar(on);
+  if(dock) dock.classList.toggle('tava-on',on);
+  syncMenu(); syncReorder();
+  if(!info||!info.fly) rollBar();
+}
+
+/* ---------- zborul miniaturii spre bară ---------- */
+var logoSrc=($('.top__logo img')||{}).src||'';
+function fly(from,id,fresh,done){
+  var bt=barIco.getBoundingClientRect();
+  if(rmq.matches||!window.gsap||!from||!bt.width){done();return}
+  var fr=from.getBoundingClientRect(), it=byId[id]||{};
+  var S=56, sx=fr.left+fr.width/2-S/2, sy=fr.top+fr.height/2-S/2, tx=bt.left+bt.width/2-S/2, ty=bt.top+bt.height/2-S/2;
+  if(fresh){ /* bara încă urcă: ținta e poziția ei finală */ var gap=parseFloat(getComputedStyle(bar).bottom)||0; ty=window.innerHeight-gap-barBtn.offsetHeight/2-S/2 }
+  var im=document.createElement('img'); im.alt=''; im.src=it.thumb||logoSrc; im.className='tfly'; im.width=S; im.height=S;
+  document.body.appendChild(im);
+  gsap.set(im,{x:sx,y:sy,scale:1,opacity:1});
+  var peak=Math.min(sy,ty)-70;
+  var tl=gsap.timeline({onComplete:function(){im.remove();flights=flights.filter(function(f){return f!==tl});done()}});
+  tl.to(im,{x:tx,duration:.36,ease:'sine.inOut'},0)
+    .to(im,{y:peak,duration:.13,ease:'power2.out'},0)
+    .to(im,{y:ty,duration:.23,ease:'power2.in'},.13)
+    .to(im,{scale:.42,duration:.36,ease:'power1.in'},0)
+    .to(im,{opacity:0,duration:.06},.3);
+  flights.push(tl);
+}
+function finishFlights(){ flights.slice().forEach(function(f){f.progress(1)}) }
+
+/* ---------- API ---------- */
+function add(id,n,from){
+  if(!byId[id]) return;
+  finishFlights(); /* întreruptibil: zborul anterior se termină pe loc */
+  n=n||1;
+  var wasEmpty=count()===0;
+  cart[id]=Math.min(99,(cart[id]||0)+n); saveCart();
+  var it=byId[id];
+  announce('Am adăugat '+it.name+' în tavă. '+plural(count())+', '+fmt(total())+' lei.');
+  showBarWas=!wasEmpty;
+  sync({fly:true});
+  if(wasEmpty){disp.n=count();disp.t=total();renderBar(disp.n,disp.t,true)}
+  fly(from,id,wasEmpty,function(){ rollBar(); bounce(); });
+  emit({type:'add',id:id});
+}
+function setQty(id,q){
+  if(!byId[id]) return;
+  q=Math.max(0,Math.min(99,q|0));
+  if(q) cart[id]=q; else delete cart[id];
+  saveCart(); showBarWas=true; sync(); emit({type:'qty',id:id});
+}
+function clear(){cart={};saveCart();sync();emit({type:'clear'})}
+function addMany(arr,from){
+  finishFlights(); var first=count()===0;
+  arr.forEach(function(x){ if(byId[x.id]) cart[x.id]=Math.min(99,(cart[x.id]||0)+(x.qty||1)) });
+  saveCart(); showBarWas=!first; sync({fly:true});
+  disp.n=count();disp.t=total();renderBar(disp.n,disp.t,true); bounce();
+  announce('Am pus în tavă: '+plural(count())+', '+fmt(total())+' lei.'); emit({type:'many'});
+}
+
+/* ---------- încărcare leneșă a modulului ---------- */
+var modP=null;
+function loadModule(){
+  if(window.SNAQCheckout) return Promise.resolve(window.SNAQCheckout);
+  if(modP) return modP;
+  modP=new Promise(function(res,rej){
+    var s=document.createElement('script'); s.src='./tava.js'; s.async=true;
+    s.onload=function(){window.SNAQCheckout?res(window.SNAQCheckout):rej(new Error('tava.js'))};
+    s.onerror=function(){modP=null;rej(new Error('tava.js'))};
+    document.head.appendChild(s);
+  });
+  return modP;
+}
+function openTava(opener){
+  return loadModule().then(function(m){m.open(opener||document.activeElement)}).catch(function(){announce('Nu am putut deschide tava. Verifică conexiunea și încearcă din nou.')});
+}
+var warmed=false;
+function warm(){ if(warmed) return; warmed=true; var f=window.requestIdleCallback||function(c){return setTimeout(c,200)}; f(function(){loadModule().catch(function(){})},{timeout:3000}) }
+['pointerdown','keydown','touchstart','scroll'].forEach(function(ev){window.addEventListener(ev,warm,{once:true,passive:true})});
+window.addEventListener('load',function(){setTimeout(warm,5000)});
+
+/* ---------- PWA: instalare + service worker ---------- */
+var ua=navigator.userAgent||'';
+var App={
+  standalone:(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true,
+  ios:/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),
+  bip:null, reg:null,
+  canInstall:function(){return !App.standalone&&!!App.bip},
+  needsIosHint:function(){return !App.standalone&&App.ios},
+  install:function(){
+    if(!App.bip) return Promise.resolve('none');
+    var e=App.bip; App.bip=null; syncApp();
+    try{ e.prompt(); return e.userChoice.then(function(c){return c.outcome}) }catch(x){return Promise.resolve('none')}
+  }
+};
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();App.bip=e;syncApp();emit({type:'app'})});
+window.addEventListener('appinstalled',function(){App.bip=null;App.standalone=true;syncApp();emit({type:'app'})});
+var SHARE='<svg class="shareico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M7 11H6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg>';
+App.shareIcon=SHARE;
+function syncApp(){
+  $$('[data-app-row]').forEach(function(r){
+    var b=$('[data-app-install]',r), h=$('[data-app-ios]',r);
+    var show=App.canInstall()||App.needsIosHint();
+    r.hidden=!show;
+    if(b) b.hidden=!App.canInstall();
+    if(h) h.hidden=!(App.needsIosHint()&&!App.canInstall());
+  });
+}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js').then(function(r){App.reg=r}).catch(function(e){console.warn('sw',e&&e.message)});
+  });
+}
+
+/* ---------- evenimente ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target; if(!t.closest) return;
+  var b;
+  if((b=t.closest('.madd__plus'))){ add(b.closest('.madd').getAttribute('data-id'),1,b); return }
+  if((b=t.closest('.madd .stp [data-d]'))){ var id=b.closest('.madd').getAttribute('data-id'); setQty(id,(cart[id]||0)+parseInt(b.getAttribute('data-d'),10)); return }
+  if((b=t.closest('[data-add-active]'))){
+    var i=window.SNAQHero?window.SNAQHero.active:0, p=$$('.prod',hero)[i]; if(!p) return;
+    add(p.getAttribute('data-slug'),1,$('.prod__hero',p)||b); return
+  }
+  if(t.closest('[data-tava-open]')){ openTava(t.closest('[data-tava-open]')); return }
+  if((b=t.closest('[data-reorder]'))){ var l=rd(LAST); if(l&&l.items) addMany(l.items,b); return }
+  if((b=t.closest('[data-app-install]'))){ App.install(); return }
 });
+if(hero) hero.addEventListener('hero:change',syncCta);
+window.addEventListener('storage',function(e){ if(e.key===KEY||e.key===LAST){loadCart();sync()} });
+
+window.SNAQTava={cfg:CFG,byId:byId,fmt:fmt,plural:plural,count:count,total:total,lines:lines,add:add,setQty:setQty,clear:clear,addMany:addMany,
+  qty:function(id){return cart[id]||0},on:function(f){subs.push(f)},announce:announce,app:App,syncApp:syncApp,open:openTava,loadModule:loadModule,
+  reduce:function(){return rmq.matches},rd:rd,wr:wr,del:del,LAST:LAST,syncReorder:syncReorder,logo:logoSrc};
+
+/* start */
+showBarWas=false;
+renderBar(count(),total(),true);
+sync(); syncCta(); syncApp();
 })();
 
 </script>
