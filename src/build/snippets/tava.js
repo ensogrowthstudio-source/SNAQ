@@ -267,10 +267,10 @@ PANES.done=function(){
 /* ---------- notificări + instalare (cerute doar la apăsarea unui buton) ---------- */
 function notifyHtml(){
   var A=T.app, sup='Notification' in window, iosBr=A.needsIosHint();
-  if(iosBr) return '<div class="ncard"><span class="ncard__ico">'+ICON.bell+'</span><div><p class="ncard__t">Vrei să știi când e gata?</p><p class="ncard__d">Instalează SNAQ pe telefon și te anunțăm.</p><p class="ncard__i">Apasă '+A.shareIcon+' Partajează, apoi «Adaugă pe ecranul principal».</p></div></div>';
+  if(iosBr) return '<div class="ncard"><span class="ncard__ico">'+ICON.bell+'</span><div><p class="ncard__t">Vrei să știi când e gata?</p><p class="ncard__d">Instalează SNAQ pe telefon: te anunțăm când e gata și primești ofertele din locație.</p><p class="ncard__i">Apasă '+A.shareIcon+' Partajează, apoi «Adaugă pe ecranul principal».</p></div></div>';
   if(!sup&&!A.canInstall()) return '';
   var perm=sup?Notification.permission:'default';
-  var txt=A.standalone?'Pornește notificările și te anunțăm.':'Instalează SNAQ pe telefon și te anunțăm.';
+  var txt=A.standalone?'Pornește notificările: te anunțăm când e gata și primești ofertele din locație.':'Instalează SNAQ pe telefon: te anunțăm când e gata și primești ofertele din locație.';
   var btns='';
   if(A.canInstall()) btns+='<button type="button" class="btn btn--o" data-ncard-install>Instalează aplicația</button>';
   if(sup&&perm!=='denied') btns+='<button type="button" class="btn '+(A.canInstall()?'btn--o':'btn--o')+'" data-ncard-notify>Anunță-mă când e gata</button>';

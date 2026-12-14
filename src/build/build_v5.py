@@ -395,7 +395,7 @@ def build_v2(d):
             '      <div class="direct__go"><a class="btn btn--y" href="#meniu">Alege din meniu</a><button class="btn btn--o" type="button" data-tava-open>Vezi tava</button></div>\n'
             '    </div>\n'
             '    <p class="odirect__lbl">Sau pe aplicația pe care o ai deja</p>\n    ' + plats + '\n'
-            '    <div class="app-row" data-app-row hidden><p class="app-row__t"><b>SNAQ ca aplicație:</b> comanzi mai repede și primești notificări.</p>'
+            '    <div class="app-row" data-app-row hidden><p class="app-row__t"><b>SNAQ ca aplicație:</b> comanzi mai repede și primești notificări cu ofertele din locație.</p>'
             '<button class="btn btn--o" type="button" data-app-install hidden>Instalează aplicația</button>'
             '<p class="app-row__ios" data-app-ios hidden>Apasă <svg class="shareico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M8.5 7.5L12 4l3.5 3.5"/><path d="M7 11H6a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg> Partajează, apoi «Adaugă pe ecranul principal».</p></div>')
         return direct + m.group(2)
