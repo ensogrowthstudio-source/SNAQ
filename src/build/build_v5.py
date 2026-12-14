@@ -349,6 +349,81 @@ def build_light(d):
     l = sub1(l, '<a class="foot__alt" href="alb/index.html" data-variant-link>Vezi varianta pe alb</a>', '<a class="foot__alt" href="../index.html" data-variant-link>Vezi varianta pe închis</a>', 1, "link alb->inchis")
     return l
 
+# ------------------------------------------------------------------ V2: directia „sobru" (feedback client), din pagina ALBA + snippets/v2.css + v2.js
+SVG_I = lambda inner: f'<svg class="omode__i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{inner}</svg>'
+MODES = [
+    ("pickup", "Ridici din locație", "Strada Jiului 5, București", '<path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>'),
+    ("own", "Livrăm noi", "Pentru comenzi de peste 200 lei", '<path d="M3 7.5h11V16H3z"/><path d="M14 10.5h3.8L21 13.7V16h-7"/><circle cx="7" cy="17.6" r="1.6"/><circle cx="17" cy="17.6" r="1.6"/>'),
+    ("courier", "Curier la ușă", "Livrat prin curieri parteneri", '<path d="M6.5 20.5V4.5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M4 20.5h16"/><path d="M14.6 12.6v.1"/>'),
+]
+def order_ui(first_autofocus):
+    rows = []
+    for k, (key, t, d, ic) in enumerate(MODES):
+        rows.append(f'<button type="button" class="omode" role="radio" aria-checked="false" tabindex="{0 if k == 0 else -1}" data-mode="{key}"{" data-autofocus" if (first_autofocus and k == 0) else ""}>'
+                    f'{SVG_I(ic)}<span class="omode__txt"><span class="omode__t">{t}</span><span class="omode__d">{d}</span></span><span class="omode__dot" aria-hidden="true"></span></button>')
+    glovo = E(P["meta"]["links"]["glovo"])
+    return ('<div class="omodes" role="radiogroup" aria-label="Cum primești comanda">' + "".join(rows) + '</div>\n'
+            '<button class="btn btn--y omode__go" type="button" data-omode-go>Continuă</button>\n'
+            '<p class="omode__msg" role="status" aria-live="polite"></p>\n'
+            f'<p class="omode__alt">Ne găsești și pe <a href="{glovo}" target="_blank" rel="noopener noreferrer">Glovo</a>, Wolt și Bolt</p>')
+
+def build_v2(d):
+    """d = html-ul variantei pe alb. Pornim de la ea (fara video, imagini din ../img/) si aplicam directia sobra: CSS + patch-uri de text/DOM (assert pe numar)."""
+    l = d
+    l = sub1(l, "<title>SNAQ · Smashed burgers în București (propunere de design, varianta pe alb)</title>", "<title>SNAQ · Smashed burgers în București (propunere de design, v2)</title>", 1, "title v2")
+    l = sub1(l, '<meta name="description" content="Smashed burgers în București. Alegi promoția, vezi ce are în el, comanzi pe Glovo, Wolt sau Bolt.">',
+             '<meta name="description" content="Smashed burgers în București. Alegi burgerul, vezi ce are în el, ridici din locație sau îți livrăm.">', 1, "meta v2")
+    l = sub1(l, "</style>\n</head>", read(B / "snippets/v2.css") + "\n</style>\n</head>", 1, "v2.css")
+    l = sub1(l, "</body>", f"<script>\n{read(B / 'snippets/v2.js')}\n</script>\n</body>", 1, "v2.js")
+    # --- navigare / etichete: fara „Promotii"
+    l = sub1(l, '<a href="#hero">Promoții</a>', '<a href="#hero">Burgeri</a>', 1, "nav Promotii")
+    l = sub1(l, 'data-active="0" aria-label="Promoțiile perioadei">', 'data-active="0" aria-label="Burgerii SNAQ">', 1, "hero aria")
+    l = sub1(l, 'role="tablist" aria-label="Promoțiile perioadei"', 'role="tablist" aria-label="Alege un burger"', 1, "tablist aria")
+    # --- hero: un singur rand mic (h1 semantic, vizual mic) in loc de banda + H1 mare
+    l = rx(l, r'<div class="hero__intro">\s*<p class="hero__eyebrow">.*?</p>\s*<h1 class="hero__h1">Smash burgers din București</h1>\s*</div>',
+           '<div class="hero__intro">\n    <h1 class="hero__h1">Smash burgers · București</h1>\n  </div>', 1, label="hero intro")
+    # --- produs: fara badge, fara „-25% cu Glovo Prime", pret de lista (Wolt) fara taiat
+    l = rx(l, r'\s*<span class="badge">[^<]*</span>', "", len(products), label="badge")
+    l = rx(l, r'\s*<span class="prod__prime">[^<]*</span>', "", len(products), label="prime")
+    it = iter(products)
+    def price(m):
+        p = next(it); v = f"{p['price']:g}"
+        return f'<p class="prod__price" data-price="{v}"><span class="now">{v} <small>lei</small></span></p>'
+    l = rx(l, r'<p class="prod__price" data-price="[^"]*"><span class="now">[^<]*<small>lei</small></span> <s class="was"[^>]*>[^<]*</s></p>', price, len(products), label="pret")
+    # --- CTA + rand mic sub el
+    l = rx(l, r'(<button class="hero__cta" type="button" data-open="order">)Comandă acum <svg.*?</svg></button>', r'\1Comandă</button>', 1, label="cta")
+    l = sub1(l, '<p class="hero__deliv">Livrare prin Glovo, Wolt sau Bolt</p>', '<p class="hero__deliv">Ridici din locație sau îți livrăm.</p>', 1, "deliv")
+    l = sub1(l, '<button class="btn btn--y" type="button" data-open="order">Comandă acum</button>', '<button class="btn btn--y" type="button" data-open="order">Comandă</button>', 1, "local btn")
+    # --- sheet Comanda: trei moduri (doar prezentare)
+    l = rx(l, r'<h2 id="order-title">Unde comanzi\?</h2>\s*<p>Pe aplicația pe care o ai deja\.</p>\s*<div class="plats">.*?</div>\n  </div>\n</div>',
+           lambda m: '<h2 id="order-title">Comandă</h2>\n    <p class="order-sheet__sub">Alegi cum primești comanda.</p>\n    <div class="omode-wrap" data-omode>\n' + order_ui(True) + '\n    </div>\n  </div>\n</div>', 1, label="sheet")
+    # --- sectiunea Comanda: fundal deschis, aceleasi trei moduri
+    l = rx(l, r'<p class="lead">Comandă pe aplicația pe care o ai deja\.</p>\s*<div class="plats" data-reveal>.*?</div>\n  </div>\n</section>',
+           lambda m: '<p class="lead">Alegi cum primești comanda.</p>\n    <div class="omode-wrap" data-omode data-reveal>\n' + order_ui(False) + '\n    </div>\n  </div>\n</section>', 1, label="sectiunea comanda")
+    # --- meniu: nota noua, fara eticheta de reducere, fara „Prețuri de pe Wolt"
+    l = sub1(l, '<p class="eyebrow">Prețuri de pe Wolt</p>', "", 1, "eyebrow meniu")
+    l = sub1(l, '<p class="menu__note">De confirmat cu SNAQ. Pe Glovo și Bolt pot diferi; reducerea de -20% e doar pe Glovo.</p>',
+             '<p class="menu__note">Prețuri orientative, se actualizează cu prețurile din locație.</p>', 1, "nota meniu")
+    l = sub1(l, '<span class="tag">-20% pe Glovo</span>', "", len(products), "tag glovo")
+    # --- panou navigare: fara card de promotii si fara butoane de platforme
+    l = rx(l, r'\s*<a class="promo-card".*?</a>\n    <nav class="menu-panel__links"', '\n    <nav class="menu-panel__links"', 1, label="promo-card")
+    ARW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    links = "".join(f'<a href="#{h}" data-close-link><span>{t}</span></a>' for h, t in [("meniu", "Meniul"), ("cum", "Cum facem"), ("local", "Localul"), ("comanda", "Comandă")])
+    l = rx(l, r'<nav class="menu-panel__links" aria-label="Secțiuni">.*?</nav>', lambda m: f'<nav class="menu-panel__links" aria-label="Secțiuni">\n      {links}\n    </nav>\n    <button class="btn btn--y menu-panel__cta" type="button" data-open="order" data-from-menu>Comandă</button>', 1, label="linkuri panou")
+    l = rx(l, r'\s*<p class="menu-panel__lbl">Comandă pe</p>\s*<div class="plats plats--nav">.*?</div>', "", 1, label="platforme panou")
+    # --- dock: rand mic normal + buton galben
+    l = sub1(l, "<b>Ți-e foame?</b>", '<span class="dock__t">Ți-e foame?</span>', 1, "dock")
+    # --- footer: fara link spre alta varianta; fara „promotia" in nota
+    l = sub1(l, '    <a class="foot__alt" href="../index.html" data-variant-link>Vezi varianta pe închis</a>\n', "", 1, "footer link")
+    l = sub1(l, "Prețurile, promoția, adresa și linkurile sunt orientative", "Prețurile, adresa și linkurile sunt orientative", 1, "nota footer")
+    # --- verificari finale
+    vis = re.sub(r"<(style|script)\b.*?</\1>", "", l, flags=re.S)
+    for bad in ("-20%", "-25%", "Prime", "Promoți", "promoți"):
+        assert bad not in vis, f"mentiune ramasa: {bad}"
+    assert vis.count("Glovo") == 2, f"Glovo in pagina: {vis.count('Glovo')} (asteptat 2: sheet + sectiune)"
+    assert "Wolt" in vis and vis.count("Bolt") == 2 and vis.count("Wolt") == 2
+    return l
+
 # ------------------------------------------------------------------ iesiri
 out = B / "snaq-demo-v5.html"
 out.write_text(t, encoding="utf-8")
@@ -364,5 +439,9 @@ for n in ("press", "assemble", "local"):
 light_html = build_light(t)
 (DIST / "alb" / "index.html").write_text(light_html, encoding="utf-8")
 print(f"alb/index.html {len(light_html)/1024:.0f} KB (imagini din ../img/, fara video)")
+(DIST / "v2").mkdir()
+v2_html = build_v2(light_html)
+(DIST / "v2" / "index.html").write_text(v2_html, encoding="utf-8")
+print(f"v2/index.html {len(v2_html)/1024:.0f} KB (imagini din ../img/, fara video)")
 size = lambda p: sum(f.stat().st_size for f in Path(p).rglob("*") if f.is_file())
 print(f"html {len(t)/1024:.0f} KB | dist img {size(DIST/'img')/1024:.0f} KB | media {size(DIST/'media')/1024:.0f} KB")

@@ -1,0 +1,183 @@
+/* ===== SNAQ · v2 (directia sobra, dupa feedbackul clientului) — se adauga dupa light.css, doar in dist/v2/index.html =====
+   Regula: un singur lucru tare pe ecran = burgerul. O singura voce tipografica mare = numele produsului.
+   Anton doar pe numele produsului din hero si pe titlurile de sectiune (reduse). Restul Archivo, fara majuscule fortate.
+   Galbenul #F8B018 = accent mic: butonul principal, logo, linia/punctul starii active. */
+:root{
+  --line:rgba(21,17,12,.12);          /* linii de 1px, contrast mic */
+  --smash:#F0EADD;                    /* SMASH ton pe ton pe #FBF8F2 */
+  --h2-ff:var(--display);--h2-tt:uppercase;--h2-ls:.04em;
+  --pad-sec:88px;
+}
+html{scroll-padding-top:calc(var(--hdr) + 4px)}
+
+/* ===== bara de sus: logo + SNAQ + hamburger; linie fina doar dupa scroll ===== */
+.top{border-bottom-color:transparent}
+.top.is-solid{border-bottom-color:var(--line)}
+.top__word{font:700 1.0625rem/1 var(--text);letter-spacing:.22em;padding-left:.04em}
+.top__burger i{width:24px;height:2px;border-radius:1px;box-shadow:0 -7px 0 var(--ink),0 7px 0 var(--ink)}
+
+/* ===== butoane ===== */
+.btn{letter-spacing:0;text-transform:none}
+.btn--y,.hero__cta{box-shadow:none}
+.btn--y:focus-visible,.hero__cta:focus-visible{box-shadow:0 0 0 3px var(--y)}
+.btn--o{border-width:1px;border-color:var(--line-strong);background:transparent}
+
+/* ===== HERO ===== */
+.hero__intro{padding:12px var(--pad) 2px}
+.hero__h1{margin:0;white-space:normal;font:400 .8125rem/1.3 var(--text);letter-spacing:.04em;text-transform:none;color:var(--mute)}
+
+/* SMASH: filigran ton pe ton (textura, nu titlu). Aceeasi pozitie; fara contur, fara galben */
+html .hero__stage > .hero__word span,html .hero__word span{color:var(--smash);-webkit-text-stroke:0;paint-order:normal}
+html .hero:has(.prod.is-exploded) .hero__word span{opacity:1}
+
+/* selectorul de produse: usor, fara chenare; activ = text negru + linie galbena fina */
+.hero__tabs{gap:2px;padding-bottom:0}
+.hero .hero__tab{border:0;background:transparent;border-radius:12px;padding:6px 2px 11px;gap:4px;color:var(--mute);font:400 .8125rem/1.2 var(--text);letter-spacing:0;text-transform:none}
+.hero .hero__tab[aria-selected="true"]{background:transparent;color:var(--ink);font-weight:700}
+.hero__tab .tab__thumb{background:none;opacity:.72}
+.hero__tab[aria-selected="true"] .tab__thumb{box-shadow:none;opacity:1}
+.hero__tab::after{content:"";position:absolute;left:50%;bottom:3px;width:22px;height:2px;margin-left:-11px;border-radius:1px;background:var(--y);transform:scaleX(0)}
+.hero__tab[aria-selected="true"]::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:no-preference){.hero__tab::after{transition:transform .22s ease-out}}
+.hero__tab:focus-visible{outline-offset:-2px}
+
+/* info produs: nume (singura voce mare) + sageti discrete / descriere / pret mic / „Ce are?" */
+.prod__info{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name pager" "desc desc" "price explode"}
+.prod__name{margin-top:0;align-self:center;font:400 clamp(1.625rem,6.6vw,2.5rem)/1.08 var(--display);text-transform:uppercase;letter-spacing:.02em;text-shadow:none}
+.prod__pager{align-self:center;margin-block:-10px;margin-right:-10px}
+.pg::before{border:0;background:transparent}
+.pg:active::before{background:var(--surface)}
+.pg svg{width:15px;height:15px;stroke-width:1.5;opacity:.7}
+.pg:active svg{opacity:1}
+.pg__n{min-width:2.6em;font:400 .75rem/1 var(--text);color:var(--mute)}
+.pg__n b{font-weight:400;color:var(--ink)}
+.prod__desc{margin-top:8px;color:var(--mute);text-shadow:none;font-size:.875rem;line-height:1.45;max-width:36ch}
+.prod__price{margin-top:8px;font:700 1.125rem/1 var(--text);color:var(--ink);gap:6px}
+.prod__price .now{font:700 1.25rem/1.1 var(--text);color:var(--ink);background:none;padding:0;margin:0;letter-spacing:0;font-variant-numeric:tabular-nums}
+.prod__price small{font:400 .875rem/1 var(--text);color:var(--mute);margin-left:3px;text-transform:none;letter-spacing:0}
+.prod__explode{margin-top:8px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:700 .875rem/1 var(--text);letter-spacing:0;padding:0 14px 0 10px;min-width:0}
+.prod__explode[aria-pressed="true"]{background:transparent;border-color:var(--ink);color:var(--ink)}
+.prod__explode svg{width:14px;height:14px;stroke-width:2}
+
+/* „Ce are?": fir fin negru, punct mic, fara numere lila */
+.hero .prod__labels li{font-weight:700;text-shadow:0 0 6px var(--bg),0 0 2px var(--bg)}
+.hero .prod__labels li::before{display:none}
+.hero .prod__labels li{padding-left:4px}
+.hero .prod__labels .mx-line{background:rgba(21,17,12,.55)}
+.hero .prod__labels .mx-line::before{width:6px;height:6px;left:-3px;top:-2.5px}
+
+.hero__cta{margin-top:14px;border-radius:12px;font:700 1rem/1 var(--text);letter-spacing:0;text-transform:none}
+.hero__deliv{padding-top:10px;font:400 .8125rem/1.3 var(--text);color:var(--mute)}
+
+/* calibrat dupa masurarea blocului de text (qa/V2.md) */
+:root{--info-h:128px}
+@media (max-height:720px) and (max-width:899px){:root{--info-h:92px}}
+@media (min-height:760px) and (max-width:899px){:root{--info-h:152px}}
+
+/* ===== sectiuni: mai mult aer, titluri reduse ===== */
+.sec{padding:var(--pad-sec) var(--pad)}
+.eyebrow{margin-bottom:10px;font:400 .8125rem/1.3 var(--text);letter-spacing:.02em;text-transform:none;color:var(--mute)}
+.h2{font-family:var(--h2-ff);font-weight:400;font-size:clamp(1.375rem,5.6vw,1.9rem);line-height:1.15;text-transform:var(--h2-tt);letter-spacing:var(--h2-ls)}
+.lead{margin-top:10px;font-size:1rem;color:var(--mute)}
+.steps{margin-top:36px}
+.step{padding:22px 0}
+.step__n{font:700 .75rem/1 var(--text);letter-spacing:.08em;color:var(--mute);text-shadow:none}
+.step__t{font:700 1.125rem/1.3 var(--text);text-transform:none;letter-spacing:0}
+.step__img{border-radius:10px}
+.fine{font-size:.8125rem}
+
+.menu__head{gap:8px}
+.mtabs{gap:2px;margin-top:20px}
+.mtab{position:relative;border:0;background:transparent;border-radius:10px;padding:0 14px;color:var(--mute);font:400 .9375rem/1 var(--text)}
+.mtab[aria-selected="true"]{background:transparent;color:var(--ink)}
+.mtab::after{content:"";position:absolute;left:14px;right:14px;bottom:5px;height:2px;border-radius:1px;background:var(--y);transform:scaleX(0)}
+.mtab[aria-selected="true"]::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:no-preference){.mtab::after{transition:transform .2s ease-out}}
+.mrow{padding:18px 0}
+.mrow__n{font:700 1rem/1.35 var(--text)}
+.mrow__p{font:700 1rem/1.35 var(--text);letter-spacing:0;font-variant-numeric:tabular-nums}
+.mrow__p small{font:400 .8125rem/1 var(--text);margin-left:4px}
+.mrow__i{font-size:.875rem}
+
+.local__ph{border-radius:12px}
+.local__big{font-size:1.125rem;color:var(--mute)}
+
+/* Comanda: fundal deschis, linii fine */
+.final{background:var(--bg);color:var(--ink);border-top:1px solid var(--line)}
+.final .lead{max-width:34ch}
+
+/* ===== cele trei moduri de comanda (doar prezentare): radio, selectabile, fara destinatie ===== */
+.omode-wrap{margin-top:26px;max-width:520px}
+.omodes{display:grid;gap:10px}
+.omode{display:grid;grid-template-columns:24px minmax(0,1fr) 18px;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;text-align:left;background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.omode__i{width:24px;height:24px}
+.omode__txt{display:grid;gap:2px;min-width:0}
+.omode__t{font:700 1rem/1.3 var(--text)}
+.omode__d{font:400 .875rem/1.35 var(--text);color:var(--mute)}
+.omode__dot{position:relative;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line-strong)}
+.omode[aria-checked="true"]{border-color:var(--ink);background:var(--card)}
+.omode[aria-checked="true"] .omode__dot{border-color:var(--ink)}
+.omode[aria-checked="true"] .omode__dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--y)}
+@media (prefers-reduced-motion:no-preference){.omode{transition:border-color .18s,background-color .18s}}
+.omode:active{background:var(--surface)}
+.omode:focus-visible{outline:2px solid var(--ink);outline-offset:2px;box-shadow:none}
+.omode__go{width:100%;min-height:52px;margin-top:16px;border-radius:12px}
+.omode__msg{margin-top:12px;font:400 .875rem/1.4 var(--text);color:var(--ink);text-align:center}
+.omode__msg:empty{display:none}
+.omode__alt{margin-top:14px;text-align:center;font:400 .8125rem/1.5 var(--text);color:var(--mute)}
+.omode__alt a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;display:inline-block;min-width:44px;text-align:center;padding:14px 0;margin:-14px -2px;font-weight:400;min-height:0}
+.final .omode-wrap{margin-top:28px}
+
+/* ===== sheet comanda ===== */
+.order-sheet__panel{border-radius:20px 20px 0 0;border-color:var(--line)}
+.order-sheet__panel h2{font:700 1.25rem/1.2 var(--text);text-transform:none;letter-spacing:0}
+.order-sheet__panel .order-sheet__sub{margin-top:4px;font-size:.9375rem}
+.order-sheet__panel .omode-wrap{margin-top:18px}
+.order-sheet__panel .omode__msg{color:var(--ink);margin-top:12px}
+.order-sheet__panel .omode__alt{color:var(--mute);margin-top:8px}
+
+/* ===== panou navigare: linkuri Archivo, buton Comanda, jos Instagram + adresa ===== */
+.menu-panel__panel{gap:0}
+.menu-panel__links{flex:none;margin-top:8px}
+.menu-panel__links a{flex:none;min-height:60px;max-height:none;padding:0 2px;font:400 1.5rem/1.2 var(--text);letter-spacing:0;text-transform:none}
+.menu-panel__cta{flex:none;width:100%;min-height:52px;margin-top:24px;border-radius:12px}
+.menu-panel__foot{padding-top:24px}
+.menu-panel__meta p{font-size:.875rem}
+.menu-panel__meta a{font-weight:400;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== dock ===== */
+.dock{border-top:1px solid var(--line);background:var(--bg)}
+.dock .dock__t{font:400 .875rem/1.3 var(--text);color:var(--mute)}
+.dock .btn{min-height:44px;padding:0 26px;border-radius:12px}
+
+/* ===== subsol ===== */
+.foot{border-top-color:var(--line)}
+.foot a{font-weight:400;text-decoration:underline;text-underline-offset:4px}
+
+@media (min-width:900px){
+  :root{--pad-sec:136px}
+  .top__nav a{font:400 .9375rem/1 var(--text)}
+  .top__order{border-radius:12px}
+  .hero__intro{padding:16px var(--pad) 4px}
+  .hero__h1{font-size:.875rem}
+  html .hero__stage > .hero__word span{-webkit-text-stroke:0}
+  .hero__tabs{max-width:560px;gap:6px}
+  .hero .hero__tab{flex-direction:row;gap:10px;min-height:56px;padding:4px 10px 4px 4px;border-radius:999px;text-align:left}
+  .hero__tab::after{left:calc(4px + var(--thumb) + 10px);margin-left:0;bottom:6px;width:18px}
+  .hero__tab .tab__thumb{--thumb:44px}
+  .prod__info{grid-template-columns:auto auto 1fr;column-gap:20px;grid-template-areas:"name name name" "desc desc desc" "price explode pager"}
+  .prod__name{font-size:clamp(2.5rem,4.1vw,4.25rem)}
+  .prod__desc{font-size:1rem;margin-top:14px;max-width:34ch}
+  .prod__price{margin-top:20px}
+  .prod__price .now{font-size:1.5rem}
+  .prod__explode{margin-top:20px;min-height:48px}
+  .prod__pager{justify-self:start;margin-top:20px;margin-right:0}
+  .hero__cta{border-radius:12px;min-width:260px}
+  .hero__deliv{padding-left:var(--pad)}
+  .h2{font-size:clamp(1.625rem,2.4vw,2.25rem)}
+  .step__t{font-size:1.125rem}
+  .mrow{padding:20px 0}
+  .omode-wrap{max-width:560px}
+  .final .sec__in{max-width:1180px}
+  .order-sheet__panel{border-radius:20px}
+}
