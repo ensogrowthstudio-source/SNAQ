@@ -1443,6 +1443,23 @@ a.tava__go{text-decoration:none}
 @media(max-width:899px){#local .local__ph{aspect-ratio:auto!important;height:auto!important;min-height:0!important;background:none!important;overflow:visible}}
 #aplicatie,#cum,#meniu,#local,#comanda{scroll-margin-top:60px}
 @media(min-width:900px){#aplicatie,#cum,#meniu,#local,#comanda{scroll-margin-top:72px}}
+/* pe telefon: pasii devin un rand de 4 numere, cu textul pasului curent imediat sub animatie */
+@media(max-width:899px){
+  .cumx__in{gap:14px}
+  .cumx__scene{width:min(82%,310px);margin-top:-30px}
+  .cumx__steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;border-top:0;padding-bottom:78px;max-width:340px;width:100%;margin:0 auto}
+  .cumx__steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:24px;height:1px;background:var(--line-strong)}
+  .cumx__step{border:0;position:static}
+  .cumx__btn{position:static;display:flex;justify-content:center;align-items:center;padding:0;min-height:48px}
+  .cumx__n{position:relative;z-index:1;background:var(--bg);width:32px;height:32px;font-size:.875rem}
+  .cumx__btn>span:nth-child(2){position:absolute;left:0;right:0;top:56px;text-align:center;opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+  .cumx__step.is-on .cumx__btn>span:nth-child(2){opacity:1;transform:none}
+  .cumx__t{margin:0;font-size:1.125rem;color:var(--ink)}
+  .cumx__d{max-height:none;opacity:1;overflow:visible;margin-top:4px;font-size:.9375rem}
+  .cumx__bar{display:none}
+  .cumx__note{text-align:center}
+}
+@media(max-width:899px){#cum.cumx{padding-top:40px;padding-bottom:48px}.cumx__scene{width:min(82%,310px,calc(44vh * .817))}}
 
 </style>
 </head>
