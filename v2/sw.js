@@ -1,6 +1,6 @@
 /* SNAQ v2 · service worker. Fără server de push: doar cache (offline după prima vizită) + notificări locale (showNotification din pagină).
    HTML și JS: network-first (cu fallback pe cache); imagini/fonturi/media: cache-first. Versiunea se schimbă la fiecare build. */
-const VERSION = '55897aff7c';
+const VERSION = '4de8c3145c';
 const CACHE = 'snaq-v2-' + VERSION;
 const CORE = ['./', 'index.html', 'tava.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   '../img/double-bacon/thumb-128.webp', '../img/double-el-chapo/thumb-128.webp', '../img/italian-beef-roll/thumb-128.webp',
