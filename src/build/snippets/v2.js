@@ -298,3 +298,20 @@ sync(); syncCta(); syncApp();
     var e=sec.querySelector('[data-pdate]'); if(e) e.textContent=Z[d.getDay()]+', '+d.getDate()+' '+L[d.getMonth()]; }
   clock(); setInterval(clock,20000);
 })();
+
+/* ---------- „Cum se face un smash": pasul activ dupa pozitia la scroll ---------- */
+(function(){
+  var sec=document.getElementById('cum'); if(!sec||!sec.classList.contains('cumx')||!('IntersectionObserver' in window)) return;
+  var steps=[].slice.call(sec.querySelectorAll('.cumx__step')); if(!steps.length) return;
+  sec.classList.add('is-live'); sec.setAttribute('data-step','1'); steps[0].classList.add('is-on');
+  function pick(){
+    var mid=window.innerHeight*(window.innerWidth<900?.69:.5), best=0, bd=1e9;
+    steps.forEach(function(s,i){ var r=s.getBoundingClientRect(), c=r.top+r.height/2, d=Math.abs(c-mid); if(d<bd){bd=d;best=i} });
+    var n=String(best+1);
+    if(sec.getAttribute('data-step')!==n){ sec.setAttribute('data-step',n); steps.forEach(function(s,i){ s.classList.toggle('is-on',i===best) }) }
+  }
+  var on=false, tick=false;
+  function onScroll(){ if(!on||tick) return; tick=true; requestAnimationFrame(function(){ tick=false; pick() }) }
+  new IntersectionObserver(function(es){ es.forEach(function(e){ on=e.isIntersecting; if(on) pick() }) },{rootMargin:'20% 0px 20% 0px'}).observe(sec);
+  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll,{passive:true});
+})();

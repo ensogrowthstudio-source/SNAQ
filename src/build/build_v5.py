@@ -401,6 +401,30 @@ APP_SECTION = '''<section class="appx" id="aplicatie" aria-labelledby="appx-h">
   </div>
 </section>'''
 
+def cum_section():
+    """Sectiunea „Cum se face un smash": burgerul se construieste din straturile decupate, pas cu pas, la scroll (sticky, fara scroll-jacking)."""
+    L = json.loads(read(ROOT / "motion/layers/double-bacon/layers.json"))["layers"]
+    X0, W, Y0, H = 0.22, 0.56, 0.33, 0.46          # fereastra din imaginea sursa care devine scena
+    role = {0: "bun-t", 1: "top", 2: "top", 3: "top", 4: "bacon", 5: "cheese", 6: "patty", 7: "bun-b"}
+    imgs = []
+    for l in L:
+        a = l["assembled"]; i = l["index"]
+        left = (a["cx"] - a["w"] / 2 - X0) / W * 100; top = (a["cy"] - a["h"] / 2 - Y0) / H * 100; w = a["w"] / W * 100
+        imgs.append(f'<img class="cumx__l cumx__l--{role[i]}" style="left:{left:.2f}%;top:{top:.2f}%;width:{w:.2f}%;z-index:{20 - i};--i:{i}" src="../img/double-bacon/layer_{i:02d}.webp" width="{l["w_px"]}" height="{l["h_px"]}" alt="" loading="lazy" decoding="async">')
+    steps = [("Bila pe plită", "Vită Black Angus, pusă bilă pe plita încinsă."),
+             ("Strivită", "O apăsăm cu presa până rămâne subțire. Așa prinde crustă."),
+             ("Cheddar, cât e fierbinte", "Brânza se topește pe carne, direct pe plită. Apoi vine baconul."),
+             ("În chiflă unsă cu unt", "Sosuri, castraveți murați, ceapă prăjită. Gata de mâncat.")]
+    lis = "".join(f'<li class="cumx__step" data-step="{k + 1}"><span class="cumx__n" aria-hidden="true">{k + 1} / {len(steps)}</span><h3 class="cumx__t">{E(t)}</h3><p class="cumx__d">{E(d)}</p></li>' for k, (t, d) in enumerate(steps))
+    return ('<section class="cumx" id="cum" aria-labelledby="cum-h" data-step="4">\n  <div class="cumx__in">\n'
+            '    <header class="cumx__head"><p class="eyebrow">Noi strivim. Tu mănânci.</p><h2 class="h2" id="cum-h">Cum se face un smash</h2></header>\n'
+            '    <div class="cumx__stage" aria-hidden="true"><div class="cumx__scene"><span class="cumx__halo"></span><span class="cumx__steam"><i></i><i></i><i></i></span>'
+            + "".join(imgs) + '<span class="cumx__plate"></span><span class="cumx__shadow"></span></div>'
+            '<div class="cumx__dots"><i></i><i></i><i></i><i></i></div></div>\n'
+            f'    <ol class="cumx__steps">{lis}</ol>\n'
+            '    <p class="fine cumx__note">Imagine concept, se înlocuiește cu filmări SNAQ.</p>\n  </div>\n</section>')
+
+
 def build_v2(d):
     """d = html-ul variantei pe alb. Pornim de la ea (fara video, imagini din ../img/) si aplicam directia sobra: CSS + patch-uri de text/DOM (assert pe numar)."""
     l = d
@@ -526,8 +550,10 @@ def build_v2(d):
              "t": round((c - a["assembled"]["h"] / 2 - y0) / bh * 100, 2), "w": round(a["assembled"]["w"] / bw * 100, 2)} for c, a in zip(cy_, L_)]}
     cfg += "window.SNAQ_ASM=" + json.dumps(asm, separators=(",", ":")) + ";\n"
     l = sub1(l, f"<script>\n{read(B / 'snippets/v2.js')}\n</script>\n</body>", shell + f"<script>\n{cfg}</script>\n<script>\n{read(B / 'snippets/v2.js')}\n</script>\n</body>", 1, "shell + cfg")
+    # --- „Cum se face un smash": inlocuim cadrele mici cu burgerul construit din straturi
+    l = rx(l, r'<section class="sec" id="cum" aria-labelledby="cum-h">.*?</section>', lambda m: cum_section(), 1, label="sectiunea cum")
     # --- sectiunea Aplicatia (PWA + notificari), imediat dupa hero
-    l = sub1(l, '<section class="sec" id="cum"', APP_SECTION + '\n<section class="sec" id="cum"', 1, "sectiunea aplicatie")
+    l = sub1(l, '<section class="cumx" id="cum"', APP_SECTION + '\n<section class="cumx" id="cum"', 1, "sectiunea aplicatie")
     l = sub1(l, '<a href="#hero">Promoții</a>', '<a href="#hero">Promoții</a><a href="#aplicatie">Aplicația</a>', 1, "nav aplicatie")
     # --- verificari finale
     vis = re.sub(r"<(style|script)\b.*?</\1>", "", l, flags=re.S)

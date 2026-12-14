@@ -1367,6 +1367,63 @@ a.tava__go{text-decoration:none}
 
 .ntf__h{overflow:visible}.ntf__h b{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* === „Cum se face un smash": burgerul se construieste din straturi, pas cu pas === */
+.cumx{position:relative;padding:72px 0 40px;background:var(--bg)}
+.cumx__in{max-width:1120px;margin:0 auto;padding:0 20px;position:relative}
+.cumx__head .eyebrow{margin:0 0 10px}
+.cumx__stage{position:sticky;top:60px;z-index:2;height:46vh;min-height:270px;max-height:430px;margin:18px -20px 0;padding:8px 20px 0;background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 86%,rgba(251,248,242,0) 100%);display:grid;place-items:center}
+.cumx__scene{position:relative;height:88%;aspect-ratio:1.2/1;max-width:100%}
+.cumx__halo{position:absolute;left:50%;top:54%;width:96%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(248,176,24,.30),rgba(248,176,24,.10) 58%,transparent 74%);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.9,.2,1)}
+.cumx__l{position:absolute;height:auto;max-width:none;transition:transform .75s cubic-bezier(.22,1.25,.32,1),opacity .35s ease;transition-delay:calc((7 - var(--i)) * 55ms);transform-origin:50% 100%;will-change:transform,opacity}
+.cumx__plate{position:absolute;left:14%;right:14%;top:76.5%;height:6px;border-radius:4px;background:linear-gradient(180deg,#3A332A,#1B1712);box-shadow:0 10px 24px -6px rgba(21,17,12,.45);transition:opacity .4s ease,transform .5s ease;z-index:1}
+.cumx__shadow{position:absolute;left:18%;right:18%;top:86%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(21,17,12,.32),transparent);opacity:0;transition:opacity .5s ease .3s;z-index:0}
+.cumx__steam{position:absolute;left:50%;top:10%;width:46%;height:46%;transform:translateX(-50%);z-index:30;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.cumx__steam i{position:absolute;bottom:0;width:14%;height:70%;border-radius:50%;background:linear-gradient(180deg,transparent,rgba(120,105,85,.28) 60%,transparent);animation:cumxSteam 2.6s ease-in-out infinite}
+.cumx__steam i:nth-child(1){left:14%}.cumx__steam i:nth-child(2){left:44%;animation-delay:.7s;height:86%}.cumx__steam i:nth-child(3){left:72%;animation-delay:1.3s}
+@keyframes cumxSteam{0%{transform:translateY(18%) scaleX(.8);opacity:0}35%{opacity:1}100%{transform:translateY(-38%) scaleX(1.5);opacity:0}}
+/* starile pe pasi */
+.cumx[data-step="1"] .cumx__l:not(.cumx__l--patty),.cumx[data-step="2"] .cumx__l:not(.cumx__l--patty),
+.cumx[data-step="3"] .cumx__l--top,.cumx[data-step="3"] .cumx__l--bun-t{opacity:0;transform:translateY(-190%) rotate(-5deg)}
+.cumx[data-step="1"] .cumx__l--bun-b,.cumx[data-step="2"] .cumx__l--bun-b,.cumx[data-step="3"] .cumx__l--bun-b{opacity:0;transform:translateY(120%)}
+.cumx[data-step="1"] .cumx__l--patty{transform:translateY(-26%) scale(.46,2.15);border-radius:46%;transition-timing-function:cubic-bezier(.3,.7,.3,1)}
+.cumx[data-step="2"] .cumx__l--patty{animation:cumxSmash .55s cubic-bezier(.2,1.4,.3,1)}
+.cumx[data-step="4"] .cumx__plate{opacity:0;transform:translateY(40px)}
+.cumx[data-step="4"] .cumx__shadow{opacity:1}
+.cumx[data-step="2"] .cumx__steam,.cumx[data-step="3"] .cumx__steam{opacity:1}
+.cumx[data-step="1"] .cumx__halo{opacity:.35;transform:translate(-50%,-50%) scale(.7)}
+.cumx[data-step="4"] .cumx__scene{animation:cumxDone .6s cubic-bezier(.2,1.3,.3,1) .65s}
+@keyframes cumxSmash{0%{transform:translateY(-26%) scale(.46,2.15)}45%{transform:scale(1.1,.72)}100%{transform:none}}
+@keyframes cumxDone{0%,100%{transform:none}40%{transform:scale(1.04,.93)}}
+.cumx__dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:6px}
+.cumx__dots i{width:18px;height:3px;border-radius:2px;background:var(--line-strong);transition:background .3s ease,width .3s ease}
+.cumx[data-step="1"] .cumx__dots i:nth-child(1),.cumx[data-step="2"] .cumx__dots i:nth-child(-n+2),.cumx[data-step="3"] .cumx__dots i:nth-child(-n+3),.cumx[data-step="4"] .cumx__dots i{background:var(--y)}
+.cumx__steps{list-style:none;margin:0;padding:0;position:relative;z-index:1}
+.cumx__step{min-height:52vh;display:flex;flex-direction:column;justify-content:center;padding:18px 0;opacity:.28;transition:opacity .4s ease}
+.cumx__step:last-child{min-height:44vh}
+.cumx__step.is-on{opacity:1}
+.cumx__n{font:700 .75rem/1 var(--text);color:var(--mute);letter-spacing:.04em}
+.cumx__t{margin:10px 0 0;font:700 1.625rem/1.15 var(--text);letter-spacing:-.01em;color:var(--ink);text-transform:none}
+.cumx__d{margin:10px 0 0;font:400 1rem/1.55 var(--text);color:var(--mute);max-width:34ch}
+.cumx__note{margin:8px 0 0}
+.cumx:not(.is-live) .cumx__step{opacity:1;min-height:0;padding:14px 0}
+@media(min-width:900px){
+  .cumx{padding:120px 0 80px}
+  .cumx__in{padding:0 48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:72px;grid-template-areas:"stage head" "stage steps" "note note"}
+  .cumx__head{grid-area:head}.cumx__steps{grid-area:steps}.cumx__note{grid-area:note}
+  .cumx__stage{grid-area:stage;top:110px;height:72vh;max-height:640px;margin:0;padding:0;background:none;align-self:start}
+  .cumx__step{min-height:62vh}
+  .cumx__t{font-size:2.25rem}.cumx__d{font-size:1.125rem}
+}
+@media(prefers-reduced-motion:reduce){.cumx__l,.cumx__halo,.cumx__plate{transition:opacity .2s ease!important;transition-delay:0s!important}.cumx__steam i,.cumx[data-step="2"] .cumx__l--patty,.cumx[data-step="4"] .cumx__scene{animation:none!important}}
+#cum.cumx{background:var(--bg)!important}
+.cumx__scene{aspect-ratio:.817/1;height:92%}
+.cumx__plate{left:2%;right:2%;top:85.5%}
+.cumx__shadow{top:90%;left:10%;right:10%}
+.cumx[data-step="1"] .cumx__l--patty{transform:translateY(-30%) scale(.44,1.75)}
+@keyframes cumxSmash{0%{transform:translateY(-30%) scale(.44,1.75)}45%{transform:scale(1.1,.72)}100%{transform:none}}
+.cumx__step{min-height:46vh}
+@media(min-width:900px){.cumx__steps{padding-bottom:22vh}.cumx__step:last-child{min-height:62vh}.cumx__note{margin-top:0}.cumx__dots{bottom:-6px}}
+
 </style>
 </head>
 <body>
@@ -1560,28 +1617,12 @@ a.tava__go{text-decoration:none}
     </div>
   </div>
 </section>
-<section class="sec" id="cum" aria-labelledby="cum-h">
-  <div class="sec__in">
-    <p class="eyebrow">Noi strivim. Tu mănânci.</p>
-    <h2 class="h2" id="cum-h" data-reveal>Cum se face un smash</h2>
-    <ol class="steps">
-      <li class="step" data-reveal>
-        <span class="step__n" aria-hidden="true">01</span>
-        <p class="step__t">Bila pe plită.</p>
-        <figure class="step__img" style="--z:2.4;--ox:92%;--oy:56%"><img src="../img/press.webp" width="274" height="336" loading="lazy" decoding="async" alt="Bile de carne pe plită"></figure>
-      </li>
-      <li class="step" data-reveal>
-        <span class="step__n" aria-hidden="true">02</span>
-        <p class="step__t">Strivită, până face crustă.</p>
-        <figure class="step__img" style="--z:1.5;--ox:30%;--oy:70%"><img src="../img/press.webp" width="274" height="336" loading="lazy" decoding="async" alt="Mână în mănușă lilac strivește bila de carne cu presa"></figure>
-      </li>
-      <li class="step" data-reveal>
-        <span class="step__n" aria-hidden="true">03</span>
-        <p class="step__t">Brânza, cât e fierbinte.</p>
-        <figure class="step__img"><img src="../img/assemble.webp" width="274" height="336" loading="lazy" decoding="async" alt="Burger asamblat, cu brânză topită, pe tocător de lemn"></figure>
-      </li>
-    </ol>
-    <p class="fine steps__note">Cadre din filmările SNAQ.</p>
+<section class="cumx" id="cum" aria-labelledby="cum-h" data-step="4">
+  <div class="cumx__in">
+    <header class="cumx__head"><p class="eyebrow">Noi strivim. Tu mănânci.</p><h2 class="h2" id="cum-h">Cum se face un smash</h2></header>
+    <div class="cumx__stage" aria-hidden="true"><div class="cumx__scene"><span class="cumx__halo"></span><span class="cumx__steam"><i></i><i></i><i></i></span><img class="cumx__l cumx__l--bun-t" style="left:7.99%;top:0.59%;width:84.02%;z-index:20;--i:0" src="../img/double-bacon/layer_00.webp" width="798" height="312" alt="" loading="lazy" decoding="async"><img class="cumx__l cumx__l--top" style="left:9.78%;top:20.02%;width:80.45%;z-index:19;--i:1" src="../img/double-bacon/layer_01.webp" width="764" height="140" alt="" loading="lazy" decoding="async"><img class="cumx__l cumx__l--top" style="left:14.46%;top:27.61%;width:71.07%;z-index:18;--i:2" src="../img/double-bacon/layer_02.webp" width="675" height="133" alt="" loading="lazy" decoding="async"><img class="cumx__l cumx__l--top" style="left:8.62%;top:34.07%;width:82.75%;z-index:17;--i:3" src="../img/double-bacon/layer_03.webp" width="786" height="171" alt="" loading="lazy" decoding="async"><img class="cumx__l cumx__l--bacon" style="left:4.57%;top:42.17%;width:90.86%;z-index:16;--i:4" src="../img/double-bacon/layer_04.webp" width="863" height="233" alt="" loading="lazy" decoding="async"><img class="cumx__l cumx__l--cheese" style="left:8.52%;top:55.54%;width:82.96%;z-index:15;--i:5" src="../img/double-bacon/layer_05.webp" width="788" height="175" alt="" loading="lazy" decoding="async"><img class="cumx__l cumx__l--patty" style="left:4.20%;top:64.27%;width:91.61%;z-index:14;--i:6" src="../img/double-bacon/layer_06.webp" width="870" height="211" alt="" loading="lazy" decoding="async"><img class="cumx__l cumx__l--bun-b" style="left:8.41%;top:75.20%;width:83.18%;z-index:13;--i:7" src="../img/double-bacon/layer_07.webp" width="790" height="231" alt="" loading="lazy" decoding="async"><span class="cumx__plate"></span><span class="cumx__shadow"></span></div><div class="cumx__dots"><i></i><i></i><i></i><i></i></div></div>
+    <ol class="cumx__steps"><li class="cumx__step" data-step="1"><span class="cumx__n" aria-hidden="true">1 / 4</span><h3 class="cumx__t">Bila pe plită</h3><p class="cumx__d">Vită Black Angus, pusă bilă pe plita încinsă.</p></li><li class="cumx__step" data-step="2"><span class="cumx__n" aria-hidden="true">2 / 4</span><h3 class="cumx__t">Strivită</h3><p class="cumx__d">O apăsăm cu presa până rămâne subțire. Așa prinde crustă.</p></li><li class="cumx__step" data-step="3"><span class="cumx__n" aria-hidden="true">3 / 4</span><h3 class="cumx__t">Cheddar, cât e fierbinte</h3><p class="cumx__d">Brânza se topește pe carne, direct pe plită. Apoi vine baconul.</p></li><li class="cumx__step" data-step="4"><span class="cumx__n" aria-hidden="true">4 / 4</span><h3 class="cumx__t">În chiflă unsă cu unt</h3><p class="cumx__d">Sosuri, castraveți murați, ceapă prăjită. Gata de mâncat.</p></li></ol>
+    <p class="fine cumx__note">Imagine concept, se înlocuiește cu filmări SNAQ.</p>
   </div>
 </section>
 
@@ -3040,6 +3081,23 @@ sync(); syncCta(); syncApp();
     [].forEach.call(sec.querySelectorAll('[data-ptime],[data-ptime-s]'),function(e){e.textContent=t});
     var e=sec.querySelector('[data-pdate]'); if(e) e.textContent=Z[d.getDay()]+', '+d.getDate()+' '+L[d.getMonth()]; }
   clock(); setInterval(clock,20000);
+})();
+
+/* ---------- „Cum se face un smash": pasul activ dupa pozitia la scroll ---------- */
+(function(){
+  var sec=document.getElementById('cum'); if(!sec||!sec.classList.contains('cumx')||!('IntersectionObserver' in window)) return;
+  var steps=[].slice.call(sec.querySelectorAll('.cumx__step')); if(!steps.length) return;
+  sec.classList.add('is-live'); sec.setAttribute('data-step','1'); steps[0].classList.add('is-on');
+  function pick(){
+    var mid=window.innerHeight*(window.innerWidth<900?.69:.5), best=0, bd=1e9;
+    steps.forEach(function(s,i){ var r=s.getBoundingClientRect(), c=r.top+r.height/2, d=Math.abs(c-mid); if(d<bd){bd=d;best=i} });
+    var n=String(best+1);
+    if(sec.getAttribute('data-step')!==n){ sec.setAttribute('data-step',n); steps.forEach(function(s,i){ s.classList.toggle('is-on',i===best) }) }
+  }
+  var on=false, tick=false;
+  function onScroll(){ if(!on||tick) return; tick=true; requestAnimationFrame(function(){ tick=false; pick() }) }
+  new IntersectionObserver(function(es){ es.forEach(function(e){ on=e.isIntersecting; if(on) pick() }) },{rootMargin:'20% 0px 20% 0px'}).observe(sec);
+  window.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll,{passive:true});
 })();
 
 </script>
