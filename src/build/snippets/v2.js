@@ -247,3 +247,48 @@ showBarWas=false;
 renderBar(count(),total(),true);
 sync(); syncCta(); syncApp();
 })();
+
+/* ---------- sectiunea Aplicatia: notificari care sosesc pe telefon + instalare ---------- */
+(function(){
+  var sec=document.getElementById('aplicatie'); if(!sec) return;
+  var stack=sec.querySelector('[data-nstack]'), hint=sec.querySelector('[data-appx-hint]'), btn=sec.querySelector('[data-appx-install]');
+  var MSG=[
+    ['acum','Ofertă în locație, doar azi','Treci pe la noi și o prinzi.'],
+    ['acum','Comanda ta e gata','Te așteptăm pe Strada Jiului 5.'],
+    ['acum','Ofertă nouă în locație','Deschide aplicația să vezi ce am pregătit.']
+  ];
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function card(m,pos){
+    var d=document.createElement('div'); d.className='ntf'; d.setAttribute('data-pos',pos);
+    var img=document.createElement('img'); img.src='icons/icon-192.png'; img.alt=''; img.width=34; img.height=34; img.decoding='async';
+    var w=document.createElement('div'), h=document.createElement('p'), t=document.createElement('span'), b=document.createElement('p');
+    h.className='ntf__h'; h.textContent=m[1]; t.textContent=m[0]; h.appendChild(t); b.className='ntf__b'; b.textContent=m[2];
+    h.style.margin='0'; w.appendChild(h); w.appendChild(b); d.appendChild(img); d.appendChild(w); return d;
+  }
+  var i=0, timer=null, started=false;
+  function push(){
+    var cards=[].slice.call(stack.children);
+    cards.forEach(function(c){ var p=c.getAttribute('data-pos'); var n=p==='0'?'1':'2'; c.setAttribute('data-pos',n); if(n==='2') setTimeout(function(){ if(c.parentNode) c.parentNode.removeChild(c) },700); else { var s=c.querySelector('.ntf__h span'); if(s) s.textContent='5 min'; } });
+    var c=card(MSG[i%MSG.length],reduce?'0':'in'); i++; stack.insertBefore(c,stack.firstChild);
+    if(!reduce){ void c.offsetWidth; c.setAttribute('data-pos','0'); sec.classList.remove('is-ring'); void sec.offsetWidth; sec.classList.add('is-ring'); }
+  }
+  function start(){
+    if(started) return; started=true; sec.classList.add('is-in');
+    if(reduce){ push(); push(); return }
+    setTimeout(push,900); setTimeout(push,2300);
+    timer=setInterval(function(){ if(!document.hidden&&vis) push() },4200);
+  }
+  var vis=false;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ vis=e.isIntersecting; if(vis) start() }) },{threshold:.25}).observe(sec);
+  } else { vis=true; start() }
+  function app(){ return (window.SNAQTava&&window.SNAQTava.app)||null }
+  function sync(){ var A=app(); if(A&&A.standalone){ btn.hidden=true; hint.textContent='Aplicația e instalată pe acest telefon.' } }
+  btn.addEventListener('click',function(){
+    var A=app();
+    if(A&&A.canInstall()){ A.install().then(function(o){ if(o==='accepted') hint.textContent='Gata. Găsești SNAQ pe ecranul principal.' }); return }
+    if(A&&A.ios){ hint.innerHTML='Apasă '+(A.shareIcon||'')+' <b>Partajează</b>, apoi <b>«Adaugă pe ecranul principal»</b>.'; return }
+    hint.textContent='Deschide meniul browserului și alege «Instalează aplicația» sau «Adaugă pe ecranul principal».';
+  });
+  sync(); window.addEventListener('appinstalled',sync);
+})();

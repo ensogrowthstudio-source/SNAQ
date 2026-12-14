@@ -366,6 +366,38 @@ def order_ui(first_autofocus):
             '<button class="btn btn--y omode__go" type="button" data-omode-go>Continuă</button>\n'
             '<p class="omode__msg" role="status" aria-live="polite"></p>')
 
+APP_SECTION = '''<section class="appx" id="aplicatie" aria-labelledby="appx-h">
+  <div class="appx__in">
+    <div class="appx__copy">
+      <p class="appx__eye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>Aplicația SNAQ</p>
+      <h2 id="appx-h">Ofertele din locație ajung direct pe telefonul tău</h2>
+      <p class="appx__lead">Instalezi SNAQ în câteva secunde, direct din browser, fără magazin de aplicații. Primești notificări cu ofertele valabile în locație și comanzi mai repede.</p>
+    </div>
+    <div class="appx__stage" aria-hidden="true">
+      <div class="appx__glow"></div>
+      <div class="phone">
+        <div class="phone__notch"></div>
+        <div class="phone__screen">
+          <p class="phone__time">12:30</p>
+          <p class="phone__date">SNAQ · Strada Jiului 5</p>
+          <div class="phone__stack" data-nstack></div>
+          <div class="phone__dock"><span class="phone__app"><img src="icons/icon-192.png" alt="" width="44" height="44" loading="lazy" decoding="async"><i>1</i></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="appx__more">
+      <ul class="appx__list">
+        <li><b>Ofertele din locație, primele la tine.</b> Le primești ca notificare, în ziua în care sunt valabile.</li>
+        <li><b>Afli când e gata comanda.</b> Nu mai stai cu ochii pe telefon.</li>
+        <li><b>Comanzi din nou din două atingeri.</b> Tava și datele tale rămân salvate.</li>
+      </ul>
+      <button class="btn btn--y appx__cta" type="button" data-appx-install>Instalează aplicația</button>
+      <p class="appx__hint" data-appx-hint role="status" aria-live="polite"></p>
+      <p class="appx__note">Notificările pornesc doar dacă le accepți. Pe ecran: exemple de notificări.</p>
+    </div>
+  </div>
+</section>'''
+
 def build_v2(d):
     """d = html-ul variantei pe alb. Pornim de la ea (fara video, imagini din ../img/) si aplicam directia sobra: CSS + patch-uri de text/DOM (assert pe numar)."""
     l = d
@@ -406,7 +438,7 @@ def build_v2(d):
              '<p class="menu__note">Prețuri orientative, se actualizează cu cele din locație. Reducerea de -20% e pe Glovo.</p>', 1, "nota meniu")
     # --- panou navigare: fara card de promotii si fara butoane de platforme
     ARW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-    links = "".join(f'<a href="#{h}" data-close-link><span>{t}</span></a>' for h, t in [("meniu", "Meniul"), ("cum", "Cum facem"), ("local", "Localul"), ("comanda", "Comandă")])
+    links = "".join(f'<a href="#{h}" data-close-link><span>{t}</span></a>' for h, t in [("meniu", "Meniul"), ("aplicatie", "Aplicația"), ("cum", "Cum facem"), ("local", "Localul"), ("comanda", "Comandă")])
     l = rx(l, r'<nav class="menu-panel__links" aria-label="Secțiuni">.*?</nav>', lambda m: f'<nav class="menu-panel__links" aria-label="Secțiuni">\n      {links}\n    </nav>\n    <button class="btn btn--y menu-panel__cta" type="button" data-open="order" data-from-menu>Comandă</button>', 1, label="linkuri panou")
     # --- dock: rand mic normal + buton galben
     l = sub1(l, "<b>Ți-e foame?</b>", '<span class="dock__t">Ți-e foame?</span>', 1, "dock")
@@ -491,6 +523,9 @@ def build_v2(d):
              "t": round((c - a["assembled"]["h"] / 2 - y0) / bh * 100, 2), "w": round(a["assembled"]["w"] / bw * 100, 2)} for c, a in zip(cy_, L_)]}
     cfg += "window.SNAQ_ASM=" + json.dumps(asm, separators=(",", ":")) + ";\n"
     l = sub1(l, f"<script>\n{read(B / 'snippets/v2.js')}\n</script>\n</body>", shell + f"<script>\n{cfg}</script>\n<script>\n{read(B / 'snippets/v2.js')}\n</script>\n</body>", 1, "shell + cfg")
+    # --- sectiunea Aplicatia (PWA + notificari), imediat dupa hero
+    l = sub1(l, '<section class="sec" id="cum"', APP_SECTION + '\n<section class="sec" id="cum"', 1, "sectiunea aplicatie")
+    l = sub1(l, '<a href="#hero">Promoții</a>', '<a href="#hero">Promoții</a><a href="#aplicatie">Aplicația</a>', 1, "nav aplicatie")
     # --- verificari finale
     vis = re.sub(r"<(style|script)\b.*?</\1>", "", l, flags=re.S)
     return l
