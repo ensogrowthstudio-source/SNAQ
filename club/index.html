@@ -639,25 +639,85 @@ textarea.fld__i{min-height:84px;padding:12px 14px;resize:vertical}
 @keyframes wsDrop{0%{opacity:0;transform:translateY(-60px) scale(1.06)}60%{opacity:1;transform:translateY(4px) scale(1,.96)}100%{opacity:1;transform:none}}
 @keyframes wsSmash{0%{opacity:0;transform:scale(1.6)}55%{opacity:1;transform:scale(.92)}100%{transform:none}}
 
-/* /club/ · Clubul pe fundal închis: cartonașul crem iese ca un obiect real, presa e aceeași ca în deschidere. */
-.club{position:relative;background:var(--night2);color:var(--cream);border-top:0;padding:var(--pad-sec) var(--pad)}
-.club::before{content:"";position:absolute;left:50%;top:0;width:min(900px,140vw);aspect-ratio:1;transform:translate(-50%,-40%);background:radial-gradient(closest-side,rgba(248,176,24,.14),transparent 70%);pointer-events:none}
-.club .eyebrow{color:var(--cream-m)}
-.club__head .eyebrow::before{box-shadow:0 0 14px rgba(248,176,24,.8)}
-.club__lead{color:var(--cream-m)}
-.club__stage::before{background:radial-gradient(closest-side,rgba(248,176,24,.28),transparent)}
-.club .sc{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.3);color:var(--ink)}
-.club .club__try{color:var(--cream);border-color:rgba(251,248,242,.28)}
-.club .club__hint{color:var(--cream-m)}
-.club .perk{background:rgba(251,248,242,.04);border-color:rgba(251,248,242,.12);color:var(--cream)}
-.club .perk span{color:var(--cream-m)}
-@media (hover:hover){.club .perk:hover{border-color:rgba(248,176,24,.6);background:rgba(248,176,24,.06)}}
-.club .club__note{color:var(--cream-m);opacity:.8}
-.sc__plate{background:radial-gradient(ellipse at 50% 30%,#D9D3CA,#9C958B 35%,#5C564E 65%,#2A2520)}
-.sc__rod{background:linear-gradient(90deg,#24201B,#8F877C 42%,#C9C2B7 52%,#3A342D)}
-.sc__crumbs i{background:#FFD27A;box-shadow:0 0 6px 1px rgba(255,150,40,.7)}
-/* bara de sus peste club rămâne închisă (clubul e închis la culoare) */
+/* /club/ pe alb (17.12): tot site-ul pe crem, ca v2. Presa și ingredientele rămân, fără plita întunecată. */
+.hero{background:var(--bg);color:var(--ink)}
+.hero__glow{background:radial-gradient(closest-side,rgba(var(--glow),.22),rgba(var(--glow),.07) 50%,transparent 72%)}
+.hero__floor{height:34%;background:linear-gradient(to top,var(--surface),rgba(242,236,225,0))}
+.hero__grain{opacity:.035}
+.shadow{background:radial-gradient(closest-side,rgba(60,40,20,.38),transparent);opacity:.9}
+.plate{background:radial-gradient(closest-side,rgba(60,40,20,.32),rgba(60,40,20,.1) 60%,transparent)}
+.plate__heat{background:radial-gradient(closest-side,rgba(248,150,40,.35),rgba(248,150,40,.1) 55%,transparent 75%);mix-blend-mode:multiply}
+.press__disc{background:linear-gradient(180deg,#E9E5DF 0%,#B7B1A8 22%,#8A847B 60%,#5A554E 100%);box-shadow:0 16px 26px -12px rgba(40,25,10,.45),inset 0 1px 0 #fff,inset 0 -2px 3px rgba(0,0,0,.25)}
+.press__disc::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.6) 40%,rgba(255,255,255,.1) 70%,transparent)}
+.press__rod{background:linear-gradient(90deg,#6E685F,#C9C3B9 38%,#F3F0EA 50%,#9C968C 70%,#6E685F)}
+.press__knob{background:linear-gradient(180deg,#2A231C 0%,#15110C 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 12px 22px -10px rgba(40,25,10,.5)}
+.steam i{background:radial-gradient(closest-side,rgba(120,100,80,.16),rgba(120,100,80,.05) 50%,transparent 75%)}
+.sparks i{background:#8A5326;box-shadow:none}
+.sparks i.is-fat{background:#5E3818}
+.lab{color:var(--ink)}
+.lab__l{background:linear-gradient(90deg,rgba(21,17,12,.08),rgba(21,17,12,.45))}
+.lab.is-left .lab__l{background:linear-gradient(270deg,rgba(21,17,12,.08),rgba(21,17,12,.45))}
+.lab__d{box-shadow:0 0 0 4px rgba(248,176,24,.22)}
+.hero__kick,.hero__desc,.hero__price,.hero__caption,.hero__scroll{color:var(--mute)}
+.hero__price b,.hero__caption b{color:var(--ink)}
+.chipo{border-color:transparent;background:var(--y);color:var(--ink)}
+.pk img{background:var(--surface)}
+.skipintro{border-color:var(--line-strong);color:var(--mute)}
+.top{color:var(--ink)}
+.top__acc{border-color:var(--line-strong)!important}
+.menu{margin-top:0;border-radius:0}
+.fc{background:var(--card);color:var(--ink);box-shadow:0 24px 50px -30px rgba(60,40,20,.35);border:1px solid var(--line)}
+.fc__d,.fc__p small{color:var(--mute)}
+.app{background:var(--surface);color:var(--ink)}
+.app__lead,.app .eyebrow{color:var(--mute)}
 .top__acc{width:44px;height:44px}
+
+
+/* primul ecran ca în v2: alegerea sus, burgerul în mijloc, numele și prețul jos, butonul galben pe toată lățimea */
+.hero__kick{position:absolute;left:0;right:0;top:calc(72px + env(safe-area-inset-top));z-index:3;margin:0;padding:0 var(--pad);font:400 .9375rem/1 var(--text);letter-spacing:0;text-transform:none;color:var(--mute)}
+.picker{top:calc(98px + env(safe-area-inset-top));bottom:auto;justify-content:space-between;gap:4px}
+.pk{flex:1;flex-direction:column;gap:8px;min-height:0;padding:0 0 10px;border:0;border-radius:0;background:transparent;color:var(--mute);font:400 .875rem/1.2 var(--text);position:relative}
+.pk:not([aria-selected="true"]){padding-right:0}
+.pk img{width:60px;height:60px;box-shadow:0 8px 18px -10px rgba(60,40,20,.45)}
+.pk span{max-width:none;opacity:1;white-space:normal;text-align:center;transition:none}
+.pk::after{content:"";position:absolute;left:50%;bottom:0;width:22px;height:2px;margin-left:-11px;border-radius:1px;background:var(--y);transform:scaleX(0);transition:transform .35s var(--ease)}
+.pk[aria-selected="true"]{background:transparent;color:var(--ink);font-weight:700}
+.pk[aria-selected="true"]::after{transform:none}
+.hero__info{bottom:calc(14px + env(safe-area-inset-bottom));text-align:left}
+.hero__info .chipo{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:6px;font-size:.75rem}
+.hero__name{margin-top:10px;line-height:1}
+.hero__desc{display:block;margin:8px 0 0;max-width:34ch;font-size:.875rem;line-height:1.45;color:var(--mute)}
+.hero__row{justify-content:space-between;margin-top:10px}
+.hero__price b{font-size:1.75rem}
+.hero__see{min-height:44px;padding:0 16px;border-radius:14px;font:700 .875rem/1 var(--text);gap:6px}
+.hero__see svg{width:16px;height:16px}
+.hero__cta{display:block;margin-top:18px}
+.hero__cta .btn--y{width:100%;border-radius:16px}
+.hero__how{margin:12px 0 0;text-align:center;font:400 .875rem/1.6 var(--text);color:var(--mute)}
+.hero__plats{border:0;background:none;padding:0;font:inherit;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hero__scroll{display:none!important}
+html.is-intro .hero__kick{visibility:hidden}
+@media (max-height:700px) and (max-width:899px){
+  .hero__desc{display:none}.hero__how{display:none}.pk img{width:50px;height:50px}.hero__cta{margin-top:12px}
+}
+@media (min-width:900px){
+  .hero__kick{left:var(--pad);top:calc(50% - 250px);padding:0}
+  .picker{top:auto;bottom:44px;left:var(--pad);right:auto;width:min(420px,34vw);gap:18px;justify-content:flex-start}
+  .pk{flex:0 0 auto;width:110px}
+  .hero__info{top:50%;bottom:auto}
+  .hero__name{font-size:clamp(3.5rem,6vw,6.5rem)}
+  .hero__desc{font-size:1rem;max-width:40ch}
+  .hero__row{justify-content:flex-start;gap:20px}
+  .hero__cta .btn--y{width:auto;padding:0 34px}
+  .hero__how{text-align:left}
+}
+.fc__pic img{filter:drop-shadow(0 22px 20px rgba(60,40,20,.3))}
+.app__hint{color:var(--mute)}
+.ntf{background:var(--card);border-color:var(--line);box-shadow:0 14px 30px -22px rgba(60,40,20,.35)}
+.ntf span,.ntf small{color:var(--mute)}
+.app .btn--g{background:transparent;border-color:var(--line-strong);color:var(--ink)}
+.mban.is-cut{background:radial-gradient(60% 80% at 50% 60%,rgba(248,176,24,.18),transparent 70%),var(--surface)}
+.mban.is-cut img{filter:drop-shadow(0 20px 22px rgba(60,40,20,.3))}
 
 </style>
 </head>
@@ -676,7 +736,7 @@ textarea.fld__i{min-height:84px;padding:12px 14px;resize:vertical}
 <section class="hero" id="hero" aria-label="Burgerii SNAQ">
   <div class="hero__bg" aria-hidden="true"><span class="hero__glow"></span><span class="hero__floor"></span><span class="hero__grain"></span></div>
   <div class="scene" aria-hidden="true">
-    <img class="grill" data-grill src="img/plita.webp" width="1360" height="765" alt="" decoding="async">
+    <i class="grill" data-grill hidden></i>
     <div class="stage" data-stage>
       <span class="plate"><i class="plate__heat"></i></span>
       <span class="shadow"></span>
@@ -686,17 +746,18 @@ textarea.fld__i{min-height:84px;padding:12px 14px;resize:vertical}
     </div>
     <ol class="labels" data-labels></ol>
   </div>
+  <p class="hero__kick">Smash burgers · Strada Jiului 5</p>
   <div class="hero__info" data-info>
-    <p class="hero__kick">Smash burgers · Strada Jiului 5</p>
+    <button type="button" class="chipo" data-open-plats>-20% pe Glovo</button>
     <h1 class="hero__name" data-name>Double Bacon</h1>
     <p class="hero__desc" data-desc></p>
     <div class="hero__row">
       <p class="hero__price"><b data-price>52</b> lei</p>
-      <button type="button" class="chipo" data-open-plats>-20% pe Glovo</button>
+      <a class="btn btn--o hero__see" href="#straturi" data-see><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ce are?</a>
     </div>
     <div class="hero__cta">
-      <button type="button" class="btn btn--y btn--xl" data-add-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adaugă în tavă</span></button>
-      <a class="btn btn--g btn--xl" href="#straturi" data-see>Ce are?</a>
+      <button type="button" class="btn btn--y btn--xl" data-add-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adaugă în tavă · <span data-cta-price>52</span> lei</span></button>
+      <p class="hero__how">Ridici din locație sau îți livrăm<br><button type="button" class="hero__plats" data-open-plats>sau pe Glovo, Wolt, Bolt</button></p>
     </div>
   </div>
   <div class="picker" role="tablist" aria-label="Alege burgerul" data-picker></div>
@@ -907,7 +968,7 @@ var live=$('[data-live]'); function say(t){ live.textContent=''; setTimeout(func
 /* ================================================================ HERO: scena */
 var hero=$('#hero'), scene=$('.scene',hero), stage=$('[data-stage]'), labelsEl=$('[data-labels]'), info=$('[data-info]'), picker=$('[data-picker]');
 var grill=$('[data-grill]'), plate=$('.plate',stage), heat=$('.plate__heat',stage), press=$('[data-press]'), steam=$('[data-steam]'), sparks=$('[data-sparks]'), shadow=$('.shadow',stage);
-var glow=$('.hero__glow'), cap=$('[data-caption]'), cue=$('[data-scrollcue]');
+var kick=$('.hero__kick'), glow=$('.hero__glow'), cap=$('[data-caption]'), cue=$('[data-scrollcue]');
 var cur=0, B=D.burgers[0], LY=[], LAB=[];
 var L={}; /* geometria curentă */
 var cam={k:1}; /* 0 = camera deschiderii, 1 = camera normală */
@@ -939,8 +1000,8 @@ function layout(){
   if(desk){
     fitName(); bw=Math.min(vw*.42,(vh-190)*arB,640); hx=vw*.69; hy=vh*.52;
   } else {
-    fitName(); var it=info.getBoundingClientRect().top-hero.getBoundingClientRect().top;
-    var top=Math.max(72,vh*.09), avail=it-top-14;
+    fitName(); var hr=hero.getBoundingClientRect(), it=info.getBoundingClientRect().top-hr.top;
+    var top=picker.getBoundingClientRect().bottom-hr.top+8, avail=it-top-10;
     bw=Math.min(vw*.88,avail*arB,520); hx=vw/2; hy=top+avail/2+6;
   }
   var sw=bw/maxw, sh=sw/asp;
@@ -978,7 +1039,7 @@ function layout(){
 function css(el,o){ for(var k in o) el.style[k]=o[k]+'px' }
 function fitName(){
   var n=$('[data-name]'), len=Math.max(6,n.textContent.length), w=info.clientWidth-(desk?0:2*parseFloat(getComputedStyle(info).paddingLeft));
-  var fs=desk?Math.min(136,w/(len*.47)):Math.min(hero.clientWidth*.15,w/(len*.46),64);
+  var fs=desk?Math.min(136,w/(len*.47)):Math.min(hero.clientWidth*.12,w/(len*.5),46);
   n.style.fontSize=fs+'px';
 }
 
@@ -1003,7 +1064,7 @@ function render(force){
   var io=1-seg(p,0,.09), ib=seg(p,.9,1), iv=Math.max(io,ib);
   info.style.opacity=iv; info.style.transform=(desk?'translateY(-50%) ':'')+'translate3d(0,'+((1-iv)*(p<.5?-24:24))+'px,0)';
   info.style.pointerEvents=iv>.5?'':'none'; info.style.visibility=iv<.01?'hidden':'';
-  picker.style.opacity=iv; picker.style.pointerEvents=iv>.5?'':'none'; picker.style.visibility=iv<.01?'hidden':'';
+  picker.style.opacity=iv; picker.style.pointerEvents=iv>.5?'':'none'; picker.style.visibility=iv<.01?'hidden':''; kick.style.opacity=iv;
   cue.style.opacity=io;
   var ca=seg(p,.18,.28)*(1-seg(p,.64,.7)); cap.style.opacity=ca; cap.style.transform='translate3d(0,'+((1-ca)*10)+'px,0)';
   shadow.style.opacity=(1-k*.85)*.9;
@@ -1033,7 +1094,7 @@ function buildPicker(){
 }
 function fillInfo(b){
   var nm=$('[data-name]'); nm.innerHTML='<span>'+esc(b.name)+'</span>';
-  $('[data-desc]').textContent=b.desc; $('[data-price]').textContent=fmt(b.price);
+  $('[data-desc]').textContent=b.desc; $('[data-price]').textContent=fmt(b.price); $('[data-cta-price]').textContent=fmt(b.price);
   cap.innerHTML='Ce e într-un<b>'+esc(b.name)+'</b>';
   $$('.pk',picker).forEach(function(p,i){p.setAttribute('aria-selected',String(i===cur))});
   $('[data-add-hero]').setAttribute('aria-label','Adaugă '+b.name+' în tavă, '+fmt(b.price)+' lei');
@@ -1336,7 +1397,7 @@ function reveals(){
 }
 var top=$('#top'), lights=null;
 function syncTop(){
-  if(!lights) lights=$$('.menu,.local');
+  if(!lights) lights=$$('.hero,.menu,.club,.app,.local');
   var y=40, light=lights.some(function(s){var r=s.getBoundingClientRect(); return r.top<=y&&r.bottom>y});
   top.classList.toggle('is-light',light); top.classList.toggle('is-solid',scrollY>8&&(light||P.c>=.999||scrollY>hero.offsetHeight*2.5));
   syncBar();
@@ -1351,7 +1412,7 @@ var ready=function(){
   window.scrollTo(0,0); layout(); initScroll(); reveals(); syncTop();
   if(RM||!G) endIntro(); else runIntro();
 };
-var imgs=LY.map(function(o){return $("img",o.el)}).concat([grill]);
+var imgs=LY.map(function(o){return $("img",o.el)});
 var waitImgs=Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve()}));
 var waitFonts=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
 window.scrollTo(0,0);
