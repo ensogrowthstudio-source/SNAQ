@@ -30,7 +30,7 @@
 <section class="hero" id="hero" aria-label="Burgerii SNAQ">
   <div class="hero__bg" aria-hidden="true"><span class="hero__glow"></span><span class="hero__floor"></span><span class="hero__grain"></span></div>
   <div class="scene" aria-hidden="true">
-    <img class="grill" data-grill src="img/plita.webp" width="1360" height="765" alt="" decoding="async">
+    <i class="grill" data-grill hidden></i>
     <div class="stage" data-stage>
       <span class="plate"><i class="plate__heat"></i></span>
       <span class="shadow"></span>
@@ -40,17 +40,18 @@
     </div>
     <ol class="labels" data-labels></ol>
   </div>
+  <p class="hero__kick">Smash burgers · Strada Jiului 5</p>
   <div class="hero__info" data-info>
-    <p class="hero__kick">Smash burgers · Strada Jiului 5</p>
+    <button type="button" class="chipo" data-open-plats>-20% pe Glovo</button>
     <h1 class="hero__name" data-name>Double Bacon</h1>
     <p class="hero__desc" data-desc></p>
     <div class="hero__row">
       <p class="hero__price"><b data-price>52</b> lei</p>
-      <button type="button" class="chipo" data-open-plats>-20% pe Glovo</button>
+      <a class="btn btn--o hero__see" href="#straturi" data-see><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ce are?</a>
     </div>
     <div class="hero__cta">
-      <button type="button" class="btn btn--y btn--xl" data-add-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adaugă în tavă</span></button>
-      <a class="btn btn--g btn--xl" href="#straturi" data-see>Ce are?</a>
+      <button type="button" class="btn btn--y btn--xl" data-add-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adaugă în tavă · <span data-cta-price>52</span> lei</span></button>
+      <p class="hero__how">Ridici din locație sau îți livrăm<br><button type="button" class="hero__plats" data-open-plats>sau pe Glovo, Wolt, Bolt</button></p>
     </div>
   </div>
   <div class="picker" role="tablist" aria-label="Alege burgerul" data-picker></div>

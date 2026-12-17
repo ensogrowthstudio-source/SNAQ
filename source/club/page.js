@@ -67,7 +67,7 @@ var live=$('[data-live]'); function say(t){ live.textContent=''; setTimeout(func
 /* ================================================================ HERO: scena */
 var hero=$('#hero'), scene=$('.scene',hero), stage=$('[data-stage]'), labelsEl=$('[data-labels]'), info=$('[data-info]'), picker=$('[data-picker]');
 var grill=$('[data-grill]'), plate=$('.plate',stage), heat=$('.plate__heat',stage), press=$('[data-press]'), steam=$('[data-steam]'), sparks=$('[data-sparks]'), shadow=$('.shadow',stage);
-var glow=$('.hero__glow'), cap=$('[data-caption]'), cue=$('[data-scrollcue]');
+var kick=$('.hero__kick'), glow=$('.hero__glow'), cap=$('[data-caption]'), cue=$('[data-scrollcue]');
 var cur=0, B=D.burgers[0], LY=[], LAB=[];
 var L={}; /* geometria curentă */
 var cam={k:1}; /* 0 = camera deschiderii, 1 = camera normală */
@@ -99,8 +99,8 @@ function layout(){
   if(desk){
     fitName(); bw=Math.min(vw*.42,(vh-190)*arB,640); hx=vw*.69; hy=vh*.52;
   } else {
-    fitName(); var it=info.getBoundingClientRect().top-hero.getBoundingClientRect().top;
-    var top=Math.max(72,vh*.09), avail=it-top-14;
+    fitName(); var hr=hero.getBoundingClientRect(), it=info.getBoundingClientRect().top-hr.top;
+    var top=picker.getBoundingClientRect().bottom-hr.top+8, avail=it-top-10;
     bw=Math.min(vw*.88,avail*arB,520); hx=vw/2; hy=top+avail/2+6;
   }
   var sw=bw/maxw, sh=sw/asp;
@@ -138,7 +138,7 @@ function layout(){
 function css(el,o){ for(var k in o) el.style[k]=o[k]+'px' }
 function fitName(){
   var n=$('[data-name]'), len=Math.max(6,n.textContent.length), w=info.clientWidth-(desk?0:2*parseFloat(getComputedStyle(info).paddingLeft));
-  var fs=desk?Math.min(136,w/(len*.47)):Math.min(hero.clientWidth*.15,w/(len*.46),64);
+  var fs=desk?Math.min(136,w/(len*.47)):Math.min(hero.clientWidth*.12,w/(len*.5),46);
   n.style.fontSize=fs+'px';
 }
 
@@ -163,7 +163,7 @@ function render(force){
   var io=1-seg(p,0,.09), ib=seg(p,.9,1), iv=Math.max(io,ib);
   info.style.opacity=iv; info.style.transform=(desk?'translateY(-50%) ':'')+'translate3d(0,'+((1-iv)*(p<.5?-24:24))+'px,0)';
   info.style.pointerEvents=iv>.5?'':'none'; info.style.visibility=iv<.01?'hidden':'';
-  picker.style.opacity=iv; picker.style.pointerEvents=iv>.5?'':'none'; picker.style.visibility=iv<.01?'hidden':'';
+  picker.style.opacity=iv; picker.style.pointerEvents=iv>.5?'':'none'; picker.style.visibility=iv<.01?'hidden':''; kick.style.opacity=iv;
   cue.style.opacity=io;
   var ca=seg(p,.18,.28)*(1-seg(p,.64,.7)); cap.style.opacity=ca; cap.style.transform='translate3d(0,'+((1-ca)*10)+'px,0)';
   shadow.style.opacity=(1-k*.85)*.9;
@@ -193,7 +193,7 @@ function buildPicker(){
 }
 function fillInfo(b){
   var nm=$('[data-name]'); nm.innerHTML='<span>'+esc(b.name)+'</span>';
-  $('[data-desc]').textContent=b.desc; $('[data-price]').textContent=fmt(b.price);
+  $('[data-desc]').textContent=b.desc; $('[data-price]').textContent=fmt(b.price); $('[data-cta-price]').textContent=fmt(b.price);
   cap.innerHTML='Ce e într-un<b>'+esc(b.name)+'</b>';
   $$('.pk',picker).forEach(function(p,i){p.setAttribute('aria-selected',String(i===cur))});
   $('[data-add-hero]').setAttribute('aria-label','Adaugă '+b.name+' în tavă, '+fmt(b.price)+' lei');
@@ -496,7 +496,7 @@ function reveals(){
 }
 var top=$('#top'), lights=null;
 function syncTop(){
-  if(!lights) lights=$$('.menu,.local');
+  if(!lights) lights=$$('.hero,.menu,.club,.app,.local');
   var y=40, light=lights.some(function(s){var r=s.getBoundingClientRect(); return r.top<=y&&r.bottom>y});
   top.classList.toggle('is-light',light); top.classList.toggle('is-solid',scrollY>8&&(light||P.c>=.999||scrollY>hero.offsetHeight*2.5));
   syncBar();
@@ -511,7 +511,7 @@ var ready=function(){
   window.scrollTo(0,0); layout(); initScroll(); reveals(); syncTop();
   if(RM||!G) endIntro(); else runIntro();
 };
-var imgs=LY.map(function(o){return $("img",o.el)}).concat([grill]);
+var imgs=LY.map(function(o){return $("img",o.el)});
 var waitImgs=Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve()}));
 var waitFonts=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
 window.scrollTo(0,0);

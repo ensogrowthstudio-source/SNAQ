@@ -76,7 +76,7 @@ def put(t, key, val):
     return t.replace(key, val)
 t = tpl
 t = put(t, "/*FONTS*/", fonts)
-t = put(t, "/*CSS*/", read(C / "page.css") + "\n" + read(B / "snippets/club.css") + "\n" + read(C / "club-skin.css"))
+t = put(t, "/*CSS*/", read(C / "page.css") + "\n" + read(B / "snippets/club.css") + "\n" + read(C / "light.css"))
 t = put(t, "/*GSAP*/", gsap_js)
 t = put(t, "/*DATA*/", "window.SNAQ_D=" + json.dumps(DATA, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.SNAQ_ASM=" + json.dumps(asm, separators=(",", ":")) + ";")
 t = put(t, "/*PAGE*/", read(C / "page.js"))
