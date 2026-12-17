@@ -733,6 +733,43 @@ html.is-intro .hero__kick{visibility:hidden}
 .whole::before{content:"";position:absolute;left:12%;right:12%;top:var(--sh-top,74%);height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,20,.34),rgba(60,40,20,.12) 55%,transparent);pointer-events:none}
 .hint{transform:translate(-50%,0)}
 
+/* ---------- cartonașul: presa reală, cerneală, cartonaș plin ---------- */
+.sc{overflow:visible;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:pointer;
+  background:radial-gradient(120% 90% at 0% 0%,rgba(248,176,24,.14),transparent 60%),linear-gradient(160deg,#FFFDF8,#F3EADB);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 30px 60px -30px rgba(60,40,20,.45),0 2px 6px rgba(60,40,20,.08)}
+.sc__s{border:1.5px dashed rgba(43,26,16,.2);background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.7),rgba(232,220,200,.35));box-shadow:inset 0 2px 3px rgba(60,40,20,.10),inset 0 -1px 0 rgba(255,255,255,.8)}
+.sc__ink{inset:3%;background:none;box-shadow:none;color:#3A2214;opacity:0;transform:rotate(var(--r));filter:url(#snaq-ink);mix-blend-mode:multiply}
+.sc__mk{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  border:2.5px solid currentColor;font-style:normal}
+.sc__mk::before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid currentColor;opacity:.8}
+.sc__mk b{font:400 clamp(.8rem,4.2vw,1.15rem)/1 var(--display);letter-spacing:.06em}
+.sc__mk small{font:700 .5rem/1 var(--text);letter-spacing:.14em;opacity:.85}
+.sc__s.is-on .sc__ink{opacity:.9}
+.sc__s--gift .sc__ink{inset:-2px;filter:none;mix-blend-mode:normal;color:inherit}
+.sc__s--gift.is-on .sc__ink{opacity:1}
+.sc__wet{position:absolute;inset:6%;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75),rgba(255,255,255,0) 38%),radial-gradient(circle,rgba(58,34,20,.18),transparent 70%)}
+.sc__press{width:auto;height:auto;z-index:8;transform:translate3d(0,-200px,0);opacity:0;will-change:transform,opacity}
+.sc__press img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 8px rgba(40,26,14,.28));will-change:transform}
+.sc__pshadow{position:absolute;z-index:3;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,rgba(50,32,18,.42),rgba(50,32,18,.14) 60%,transparent);will-change:transform,opacity}
+.sc__fx{position:absolute;inset:0;pointer-events:none;z-index:4}
+.sc__wave{position:absolute;border-radius:50%;border:2px solid rgba(58,34,20,.35)}
+.sc__drop{position:absolute;border-radius:50%;background:#3A2214}
+.sc__drop--y{background:var(--y)}
+.sc__shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;opacity:0;background:linear-gradient(105deg,transparent 35%,rgba(255,246,214,.85) 50%,transparent 65%);mix-blend-mode:screen}
+.sc__win{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:inherit;overflow:hidden;pointer-events:none;
+  background:radial-gradient(closest-side,#FFFBF0,#FFF6E4 70%,#F8EEDB)}
+.sc__rays{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(248,176,24,.30) 0 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 72%);mask:radial-gradient(closest-side,#000 30%,transparent 72%)}
+.sc__win img{position:relative;width:54%;max-width:240px;height:auto;aspect-ratio:914/700;object-fit:cover;object-position:50% 50%;filter:drop-shadow(0 18px 18px rgba(60,40,20,.35))}
+.sc__win p{position:relative;margin:4px 0 0;text-align:center;font:400 .875rem/1.35 var(--text);color:var(--mute)}
+.sc__win p b{display:block;font:400 1.5rem/1.05 var(--display);color:var(--ink);letter-spacing:.02em}
+.club__hold{position:relative;overflow:hidden;min-height:54px;border-radius:14px;padding:0 24px;background:var(--ink);color:#FFF8EA;border:0;font-size:1rem;
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .15s ease}
+.club__hold span{position:relative}
+.club__hold.is-down{transform:scale(.97)}
+.club__fill{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--y);transform:scaleX(0);transform-origin:0 50%}
+@media (prefers-reduced-motion:reduce){.club__hold{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1557,101 +1594,211 @@ var ICO={
   chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
 };
 
-/* ================================================================ cartonașul + presa */
+/* ================================================================ cartonașul + presa (foto reală, cu greutate) */
 var ROT=[-8,5,-3,9,-6,4,-10,0];
+var PRESS_IMG='img/presa.webp', PRESS_AR=469/560, PLATE_Y=.70, WIN_IMG='../img/double-bacon/hero-1000.webp';
+function GS(){return reduce?null:(window.gsap||null)}
+(function(){ /* textura de cerneală: margini rupte + pori, aplicată static pe amprentă */
+  var s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('width','0'); s.setAttribute('height','0'); s.setAttribute('aria-hidden','true'); s.style.position='absolute';
+  s.innerHTML='<filter id="snaq-ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="7" result="n"/>'+
+    '<feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="d"/>'+
+    '<feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="11" result="p"/>'+
+    '<feColorMatrix in="p" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.05" result="pm"/>'+
+    '<feComposite in="d" in2="pm" operator="in"/></filter>';
+  document.body.appendChild(s);
+})();
 function cardHtml(n,cls){
   var s='';
   for(var i=0;i<TOTAL;i++){
     var last=i===TOTAL-1;
     s+='<li class="sc__s'+(i<n?' is-on':'')+(last?' sc__s--gift':'')+'" style="--r:'+ROT[i]+'deg">'+
        (last?'<img class="sc__gift" src="../img/double-bacon/thumb-128.webp" alt="" width="64" height="64" decoding="async">':'<span class="sc__num">'+(i+1)+'</span>')+
-       '<span class="sc__ink"><img src="'+LOGO+'" alt="" decoding="async"></span></li>';
+       '<span class="sc__ink">'+(last?'':'<i class="sc__mk"><b>SNAQ</b><small>Nº '+(i+1)+'</small></i>')+'</span><i class="sc__wet"></i></li>';
   }
   return '<div class="sc'+(cls?' '+cls:'')+'" data-sc><div class="sc__top"><span class="sc__brand">SNAQ</span><span class="sc__k">Cartonașul tău</span>'+
     '<span class="sc__c"><b data-sc-n>'+n+'</b> / '+TOTAL+'</span></div>'+
     '<ol class="sc__grid" aria-label="Ștampile: '+n+' din '+TOTAL+'">'+s+'</ol>'+
     '<p class="sc__foot">La a '+TOTAL+'-a ștampilă, burgerul e din partea noastră.</p>'+
-    '<span class="sc__press" aria-hidden="true"><i class="sc__rod"></i><i class="sc__knob"></i><i class="sc__plate"></i></span>'+
-    '<span class="sc__crumbs" aria-hidden="true"></span></div>';
+    '<span class="sc__fx" aria-hidden="true"></span><i class="sc__shine" aria-hidden="true"></i>'+
+    '<span class="sc__pshadow" aria-hidden="true"></span>'+
+    '<span class="sc__press" aria-hidden="true"><img src="'+PRESS_IMG+'" alt="" draggable="false" decoding="async"></span></div>';
 }
-function setCount(sc,n){
-  var e=$('[data-sc-n]',sc); if(e) e.textContent=n;
-  var g=$('.sc__grid',sc); if(g) g.setAttribute('aria-label','Ștampile: '+n+' din '+TOTAL);
+function setCount(sc,n,roll){
+  var e=$('[data-sc-n]',sc); if(e){ e.textContent=n; var g=GS(); if(roll&&g) g.fromTo(e,{yPercent:70,opacity:0},{yPercent:0,opacity:1,duration:.42,ease:'back.out(2.4)'}) }
+  var gr=$('.sc__grid',sc); if(gr) gr.setAttribute('aria-label','Ștampile: '+n+' din '+TOTAL);
 }
-function resetCard(sc,n){ $$('.sc__s',sc).forEach(function(s,i){s.classList.toggle('is-on',i<n)}); setCount(sc,n); sc.classList.remove('is-full') }
-/* presa coboară peste locul ștampilei, strivește, se ridică. Doar transform + opacity. */
+function resetCard(sc,n){ $$('.sc__s',sc).forEach(function(s,i){s.classList.toggle('is-on',i<n); var k=$('.sc__ink',s); if(k){k.style.opacity='';k.style.transform=''}}); setCount(sc,n); sc.classList.remove('is-full'); var w=$('.sc__win',sc); if(w) w.remove() }
+
+/* geometria presei pe slotul ales; h = înălțimea (0 = pe hârtie, 1 = plutește deasupra) */
+function P(sc){ return sc._p||(sc._p={h:1.8,idx:-1,g:null,el:$('.sc__press',sc),im:$('.sc__press img',sc),sh:$('.sc__pshadow',sc),bob:null}) }
+function aim(sc,idx){
+  var p=P(sc), slot=$$('.sc__s',sc)[idx]; if(!slot) return null;
+  var sr=sc.getBoundingClientRect(), r=slot.getBoundingClientRect(), s=r.width/(sc._sx||1);
+  var W=s*1.56, H=W*PRESS_AR, cx=(r.left-sr.left)/(sc._sx||1)+s/2, cy=(r.top-sr.top)/(sc._sx||1)+s/2;
+  p.g={s:s,W:W,H:H,cx:cx,cy:cy}; p.idx=idx;
+  p.el.style.width=W+'px'; p.el.style.left=(cx-W/2)+'px'; p.el.style.top=(cy-H*PLATE_Y)+'px';
+  p.sh.style.width=p.sh.style.height=(s*1.15)+'px'; p.sh.style.left=(cx-s*.575)+'px'; p.sh.style.top=(cy-s*.575)+'px';
+  return p;
+}
+function drawP(sc){
+  var p=P(sc), g=p.g; if(!g) return; var h=Math.max(0,p.h);
+  p.el.style.transform='translate3d(0,'+(-h*g.H*.62)+'px,0)';
+  p.el.style.opacity=Math.max(0,Math.min(1,(1.75-h)*1.6));
+  p.sh.style.transform='scale('+(.55+.45*Math.max(0,1-h*.55))+')';
+  p.sh.style.opacity=Math.max(0,Math.min(1,.95-h*.5))*(h>1.6?0:1);
+}
+/* presa intră deasupra slotului și rămâne în aer, gata */
+function hover(sc,idx){
+  var g=GS(), p=aim(sc,idx); if(!p) return Promise.resolve();
+  if(p.bob){p.bob.kill();p.bob=null}
+  if(!g){ p.h=1; drawP(sc); return Promise.resolve() }
+  g.killTweensOf(p); g.set(p.im,{rotation:-7,transformOrigin:'50% 70%'}); p.h=1.8; drawP(sc);
+  return new Promise(function(res){
+    var t=g.timeline({onUpdate:function(){drawP(sc)},onComplete:res});
+    t.to(p,{h:1,duration:.62,ease:'power3.out',onUpdate:function(){drawP(sc)}},0).to(p.im,{rotation:0,duration:.9,ease:'elastic.out(1,.5)'},0);
+  }).then(function(){ idle(sc) });
+}
+function idle(sc){ var g=GS(), p=P(sc); if(!g||p.bob) return; p.bob=g.to(p,{h:1.1,duration:1.1,ease:'sine.inOut',yoyo:true,repeat:-1,onUpdate:function(){drawP(sc)}}) }
+function stopIdle(p){ if(p.bob){p.bob.kill();p.bob=null} }
+/* lovitura: presa cade, cartonașul se strivește, cerneala intră în hârtie */
+function slam(sc){
+  var g=GS(), p=P(sc), idx=p.idx;
+  return new Promise(function(res){
+    if(!g){ hit(sc,idx); res(); return }
+    stopIdle(p); g.killTweensOf(p);
+    g.to(p,{h:0,duration:.085,ease:'power4.in',onUpdate:function(){drawP(sc)},onComplete:function(){
+      hit(sc,idx);
+      g.fromTo(p.im,{scaleY:.93,scaleX:1.04},{scaleY:1,scaleX:1,duration:.5,ease:'elastic.out(1,.35)',transformOrigin:'50% 92%'});
+      g.to(p,{h:0,duration:.22,onComplete:function(){
+        g.to(p.im,{rotation:5,duration:.55,ease:'power2.in'});
+        g.to(p,{h:1.85,duration:.62,ease:'power2.in',onUpdate:function(){drawP(sc)},onComplete:function(){ g.set(p.im,{rotation:0}); res() }});
+      }});
+    }});
+  });
+}
+function hit(sc,idx){
+  var slots=$$('.sc__s',sc), slot=slots[idx]; if(!slot) return;
+  slot.classList.add('is-on'); setCount(sc,idx+1,true);
+  var full=idx===TOTAL-1; if(full) sc.classList.add('is-full');
+  try{ if(navigator.vibrate) navigator.vibrate(full?[18,60,26]:16) }catch(e){}
+  var g=GS(); if(!g) return;
+  var ink=$('.sc__ink',slot), wet=$('.sc__wet',slot);
+  g.fromTo(ink,{scale:1.22,opacity:0,rotation:ROT[idx]-6},{scale:1,opacity:1,rotation:ROT[idx],duration:.34,ease:'power3.out'});
+  g.fromTo(wet,{opacity:.95},{opacity:0,duration:2.2,ease:'power1.in',delay:.15});
+  g.fromTo(sc,{y:0,rotation:0},{keyframes:[{y:5,rotation:idx%2?.5:-.5,duration:.06,ease:'power2.out'},{y:-1.5,rotation:0,duration:.18,ease:'power2.out'},{y:0,duration:.35,ease:'elastic.out(1,.4)'}]});
+  burst(sc,idx);
+  if(full) win(sc);
+}
+function burst(sc,idx){
+  var g=GS(), p=P(sc), gg=p.g, fx=$('.sc__fx',sc); if(!g||!gg||!fx) return;
+  var ring=document.createElement('i'); ring.className='sc__wave'; ring.style.cssText='left:'+gg.cx+'px;top:'+gg.cy+'px;width:'+gg.s+'px;height:'+gg.s+'px';
+  fx.appendChild(ring); g.fromTo(ring,{xPercent:-50,yPercent:-50,scale:.8,opacity:.55},{scale:2.1,opacity:0,duration:.7,ease:'power2.out',onComplete:function(){ring.remove()}});
+  for(var i=0;i<11;i++){
+    var d=document.createElement('i'); d.className='sc__drop'+(i%3===0?' sc__drop--y':''); var z=2+Math.random()*3.5;
+    d.style.cssText='left:'+gg.cx+'px;top:'+gg.cy+'px;width:'+z+'px;height:'+z+'px'; fx.appendChild(d);
+    var a=(i/11)*Math.PI*2+Math.random()*.5, r=gg.s*(.55+Math.random()*.45);
+    g.fromTo(d,{xPercent:-50,yPercent:-50,x:Math.cos(a)*gg.s*.3,y:Math.sin(a)*gg.s*.3,opacity:1,scale:1},
+      {x:Math.cos(a)*r,y:Math.sin(a)*r,duration:.42+Math.random()*.2,ease:'power3.out'});
+    g.to(d,{opacity:0,scale:.5,duration:.9,delay:.5+Math.random()*.4,onComplete:(function(el){return function(){el.remove()}})(d)});
+  }
+}
+/* cartonaș plin: lumină peste hârtie, burgerul iese din cartonaș */
+function win(sc){
+  var g=GS(); if(!g) return;
+  var w=document.createElement('div'); w.className='sc__win';
+  w.innerHTML='<i class="sc__rays"></i><img src="'+WIN_IMG+'" alt=""><p><b>Cartonaș plin</b>Burgerul următor e din partea noastră.</p>';
+  sc.appendChild(w);
+  var rays=$('.sc__rays',w), im=$('img',w), tx=$('p',w), sh=$('.sc__shine',sc);
+  g.fromTo(sh,{xPercent:-120,opacity:1},{xPercent:120,duration:1,ease:'power2.inOut',delay:.15});
+  g.fromTo(w,{opacity:0},{opacity:1,duration:.4,delay:.35});
+  g.fromTo(rays,{scale:.2,rotation:0},{scale:1,rotation:40,duration:1.6,ease:'power3.out',delay:.35});
+  g.to(rays,{rotation:'+=360',duration:24,ease:'none',repeat:-1,delay:1.9});
+  g.fromTo(im,{y:60,scale:.25,rotation:-14,opacity:0},{y:0,scale:1,rotation:0,opacity:1,duration:1.1,ease:'elastic.out(1,.55)',delay:.45});
+  g.fromTo(tx,{y:14,opacity:0},{y:0,opacity:1,duration:.5,ease:'power3.out',delay:.85});
+}
+function unwin(sc){
+  var w=$('.sc__win',sc); if(!w) return Promise.resolve(); var g=GS();
+  if(!g){w.remove();return Promise.resolve()}
+  return new Promise(function(res){ g.to(w,{opacity:0,scale:.96,duration:.35,ease:'power2.in',onComplete:function(){ g.killTweensOf($('.sc__rays',w)); w.remove(); res() }}) });
+}
+/* API vechi: o ștampilă completă, automată (contul, ceremonia) */
 function stamp(sc,idx){
-  var slots=$$('.sc__s',sc), slot=slots[idx]; if(!slot) return Promise.resolve();
-  var press=$('.sc__press',sc);
-  function hit(){
-    slot.classList.add('is-on'); setCount(sc,idx+1);
-    if(idx===TOTAL-1) sc.classList.add('is-full');
-    if(reduce||!slot.animate) return;
-    var ink=$('.sc__ink',slot);
-    ink.animate([{transform:'rotate(var(--r)) scale(1.5)',opacity:0},{transform:'rotate(var(--r)) scale(.9)',opacity:1,offset:.45},{transform:'rotate(var(--r)) scale(1)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
-    sc.animate([{transform:'translateY(0)'},{transform:'translateY(3px)'},{transform:'translateY(-1px)'},{transform:'translateY(0)'}],{duration:260,easing:'ease-out'});
-    crumbs(sc,slot);
-  }
-  if(reduce||!press||!press.animate){hit();return Promise.resolve()}
-  var sr=sc.getBoundingClientRect(), r=slot.getBoundingClientRect();
-  press.style.left=(r.left-sr.left+r.width/2)+'px'; press.style.top=(r.top-sr.top+r.height/2)+'px';
-  var a=press.animate([
-    {transform:'translate(-50%,-190%) scale(1.08)',opacity:0,easing:'cubic-bezier(.2,.8,.2,1)'},
-    {transform:'translate(-50%,-125%) scale(1.04)',opacity:1,offset:.34,easing:'ease-in-out'},
-    {transform:'translate(-50%,-135%) scale(1.04)',opacity:1,offset:.5,easing:'cubic-bezier(.6,0,.9,.4)'},
-    {transform:'translate(-50%,-50%) scale(1,.92)',opacity:1,offset:.6,easing:'ease-out'},
-    {transform:'translate(-50%,-56%) scale(1)',opacity:1,offset:.7,easing:'cubic-bezier(.3,0,.2,1)'},
-    {transform:'translate(-50%,-190%) scale(1.06)',opacity:0}
-  ],{duration:1250,fill:'none'});
-  setTimeout(hit,1250*.6);
-  return new Promise(function(res){a.onfinish=res;a.oncancel=res});
-}
-function crumbs(sc,slot){
-  var box=$('.sc__crumbs',sc); if(!box||!box.animate) return;
-  var sr=sc.getBoundingClientRect(), r=slot.getBoundingClientRect(), cx=r.left-sr.left+r.width/2, cy=r.top-sr.top+r.height/2;
-  for(var i=0;i<7;i++){
-    var c=document.createElement('i'); c.style.left=cx+'px'; c.style.top=cy+'px'; box.appendChild(c);
-    var ang=(i/7)*Math.PI*2+Math.random()*.6, d=26+Math.random()*22;
-    var an=c.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:.9},{transform:'translate(calc(-50% + '+(Math.cos(ang)*d).toFixed(1)+'px),calc(-50% + '+(Math.sin(ang)*d).toFixed(1)+'px)) scale(.4)',opacity:0}],{duration:520+Math.random()*200,easing:'cubic-bezier(.2,.8,.2,1)'});
-    an.onfinish=(function(el){return function(){el.remove()}})(c);
-  }
+  if(!GS()){ aim(sc,idx); hit(sc,idx); return Promise.resolve() }
+  return hover(sc,idx).then(function(){ var p=P(sc); stopIdle(p); return new Promise(function(r){ GS().to(p,{h:.55,duration:.26,ease:'power2.in',onUpdate:function(){drawP(sc)},onComplete:r}) }) })
+    .then(function(){ return slam(sc) });
 }
 
-/* ================================================================ secțiunea Clubul SNAQ */
-var club=$('#club'), clubSc=null, showN=0, busy=false;
+/* ================================================================ secțiunea Clubul SNAQ: ții apăsat, presa coboară */
+var club=$('#club'), clubSc=null, showN=0, busy=false, HOLDT=.75, hold=null;
 function clubCount(){return st.user?st.stamps:showN}
+function setHint(t){ var h=club&&$('[data-club-hint]',club); if(h) h.textContent=t }
+function leftTxt(n){ return n>=TOTAL?'':'Mai ai '+(TOTAL-n)+(TOTAL-n===1?' ștampilă':' ștampile')+' până la burgerul din partea noastră.' }
 function mountClub(){
   if(!club) return;
   var stage=$('[data-club-stage]',club);
   stage.innerHTML=cardHtml(st.user?st.stamps:0,'sc--lg')+
-    '<div class="club__acts"><button type="button" class="btn btn--o club__try" data-club-stamp>Pune o ștampilă</button><span class="club__hint" role="status" aria-live="polite" data-club-hint></span></div>';
+    '<div class="club__acts"><button type="button" class="btn club__hold" data-club-stamp><i class="club__fill" aria-hidden="true"></i><span>Ține apăsat ca să ștampilezi</span></button>'+
+    '<span class="club__hint" role="status" aria-live="polite" data-club-hint></span></div>';
   clubSc=$('[data-sc]',stage); showN=st.user?st.stamps:0;
-  $('[data-club-stamp]',stage).onclick=function(){ demoStamp() };
+  var btn=$('[data-club-stamp]',stage), fill=$('.club__fill',btn);
+  function down(e){
+    if(busy||!clubSc) return; if(e&&e.button>0) return;
+    if(!GS()){ demoStamp(); return }
+    var n=clubCount(); if(n>=TOTAL){ busy=true; unwin(clubSc).then(function(){ resetCard(clubSc,0); setN(0); busy=false; hover(clubSc,0); setHint('Cartonaș nou. Ține apăsat din nou.') }); return }
+    var g=GS(), p=P(clubSc); if(p.idx!==n||p.h>1.5){ aim(clubSc,n); p.h=1 }
+    stopIdle(p); g.killTweensOf(p); g.killTweensOf(fill);
+    hold={fired:false};
+    var h0=p.h;
+    hold.t=g.to(p,{h:.12,duration:HOLDT*Math.max(.3,h0),ease:'power2.in',onUpdate:function(){drawP(clubSc)},onComplete:function(){ if(hold) hold.fired=true; fire() }});
+    g.to(fill,{scaleX:1,duration:HOLDT,ease:'power1.in'});
+    btn.classList.add('is-down');
+  }
+  function up(){
+    btn.classList.remove('is-down');
+    if(!hold) return; var hd=hold; hold=null; if(hd.fired){ if(!busy&&clubCount()<TOTAL) hover(clubSc,clubCount()); return }
+    var g=GS(), p=P(clubSc); hd.t.kill(); g.killTweensOf(fill); g.to(fill,{scaleX:0,duration:.35,ease:'power2.out'});
+    g.to(p,{h:1,duration:.7,ease:'elastic.out(1,.4)',onUpdate:function(){drawP(clubSc)},onComplete:function(){idle(clubSc)}});
+    setHint('Ține apăsat până jos. Presa trebuie să apese.');
+  }
+  function fire(){
+    busy=true; var g=GS(), n=clubCount();
+    slam(clubSc).then(function(){
+      n++; setN(n); g.to(fill,{scaleX:0,duration:.3});
+      setHint(leftTxt(n)); busy=false;
+      if(n<TOTAL) setTimeout(function(){ if(!busy&&!hold) hover(clubSc,n) },n===TOTAL-1?300:250);
+    });
+  }
+  btn.addEventListener('pointerdown',function(e){ e.preventDefault(); down(e) });
+  clubSc.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'&&e.isPrimary===false) return; down(e) });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(t){ btn.addEventListener(t,up); clubSc.addEventListener(t,up) });
+  btn.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!e.repeat){ e.preventDefault(); demoStamp() } });
+  btn.addEventListener('contextmenu',function(e){e.preventDefault()});
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting&&!club._played){ club._played=true; io.disconnect(); intro() } });
-  },{threshold:.45}):null;
+  },{threshold:.5}):null;
   if(io) io.observe(clubSc); else intro();
+  window.addEventListener('resize',function(){ var p=clubSc&&clubSc._p; if(p&&p.idx>=0&&!busy){ aim(clubSc,p.idx); drawP(clubSc) } });
   syncClubTiles();
 }
+function setN(n){ if(st.user){st.stamps=n;save()} else showN=n; var b=club&&$('[data-club-stamp] span',club); if(b) b.textContent=n>=TOTAL?'Începe un cartonaș nou':'Ține apăsat ca să ștampilezi' }
 function intro(){
-  if(st.user||reduce) return;
+  var n0=clubCount();
+  if(st.user||!GS()){ if(GS()&&n0<TOTAL) hover(clubSc,n0); setHint(n0?leftTxt(n0):''); return }
   busy=true;
-  var seq=[0,1,2];
-  (function next(k){
-    if(k>=seq.length){busy=false;showN=3;return}
-    stamp(clubSc,seq[k]).then(function(){return wait(240)}).then(function(){next(k+1)});
-  })(0);
+  stamp(clubSc,0).then(function(){return wait(160)}).then(function(){return stamp(clubSc,1)}).then(function(){
+    showN=2; busy=false; hover(clubSc,2); setHint('Rândul tău: ține apăsat ca presa să pună a treia.');
+  });
 }
 function demoStamp(){
   if(busy||!clubSc) return; busy=true;
-  var hint=$('[data-club-hint]',club), n=clubCount();
-  if(n>=TOTAL){ resetCard(clubSc,0); n=0; if(st.user){st.stamps=0;save()} else showN=0 }
-  stamp(clubSc,n).then(function(){
-    n++; if(st.user){st.stamps=n;save()} else showN=n;
-    busy=false;
-    if(hint) hint.textContent=n>=TOTAL?'Cartonaș plin. Burgerul e din partea noastră.':'Mai ai '+(TOTAL-n)+(TOTAL-n===1?' ștampilă':' ștampile')+' până la burgerul din partea noastră.';
+  var n=clubCount();
+  var pre=n>=TOTAL?unwin(clubSc).then(function(){ resetCard(clubSc,0); n=0; setN(0) }):Promise.resolve();
+  pre.then(function(){ return stamp(clubSc,n) }).then(function(){
+    n++; setN(n); busy=false; setHint(leftTxt(n));
+    if(n<TOTAL&&GS()) hover(clubSc,n);
   });
 }
+
 function syncClubTiles(){
   if(!club) return;
   var b=$('[data-club-cta]',club); if(b) b.textContent=st.user?'Contul tău':'Intră în club';
