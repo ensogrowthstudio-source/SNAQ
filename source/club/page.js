@@ -481,7 +481,7 @@ function buildMenu(){
 
 /* ================================================================ aplicația: notificările */
 function buildApp(){
-  var N=[['acum','Comanda ta e gata','Te așteptăm pe Jiului 5. E caldă.'],['ieri','Ai o ștampilă nouă','Mai ai 4 până la burgerul din partea noastră.'],['luni','Burgerul lunii a intrat în meniu','Îl afli primul. Deschide să-l vezi.']];
+  var N=[['acum','Comanda ta e gata','Te așteptăm pe Jiului 5. E caldă.'],['ieri','Ai o ștampilă nouă','Mai ai 4 până la burgerul din partea noastră.'],['luni','Comanda ta e pe drum','A plecat de pe Jiului 5. Ajunge caldă.']];
   $('[data-ntfs]').innerHTML=N.map(function(n){return '<div class="ntf"><img src="'+LOGO+'" alt="" width="36" height="36"><span class="ntf__t"><b>'+n[1]+'</b><span>'+n[2]+'</span></span><small>'+n[0]+'</small></div>'}).join('');
   $('[data-app-install]').addEventListener('click',function(){ $('[data-app-hint]').textContent='În demo nu se instalează. La lansare, butonul pune SNAQ pe ecranul telefonului, lângă celelalte aplicații.' });
 }
