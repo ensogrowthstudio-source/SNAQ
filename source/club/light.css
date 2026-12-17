@@ -115,7 +115,7 @@ html.is-intro .hero__kick{visibility:hidden}
 .sc__drop{position:absolute;border-radius:50%;background:#3A2214}
 .sc__drop--y{background:var(--y)}
 .sc__shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;opacity:0;background:linear-gradient(105deg,transparent 35%,rgba(255,246,214,.85) 50%,transparent 65%);mix-blend-mode:screen}
-.sc__win{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:inherit;overflow:hidden;pointer-events:none;
+.sc__win{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:inherit;overflow:hidden;pointer-events:auto;cursor:pointer;
   background:radial-gradient(closest-side,#FFFBF0,#FFF6E4 70%,#F8EEDB)}
 .sc__rays{position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;
   background:repeating-conic-gradient(from 0deg,rgba(248,176,24,.30) 0 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent 72%);mask:radial-gradient(closest-side,#000 30%,transparent 72%)}
@@ -128,3 +128,22 @@ html.is-intro .hero__kick{visibility:hidden}
 .club__hold.is-down{transform:scale(.97)}
 .club__fill{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--y);transform:scaleX(0);transform-origin:0 50%}
 @media (prefers-reduced-motion:reduce){.club__hold{transition:none}}
+/* cartonaș plin → atingi burgerul → felicitări + cod QR (17.12) */
+.sc__wingo{position:absolute;inset:0;z-index:2;margin:0;padding:0;border:0;border-radius:inherit;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sc__wingo:focus-visible{outline:2px solid var(--ink);outline-offset:-6px}
+.sc__tap{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 14px 8px 10px;border-radius:999px;background:var(--ink);color:#FFF8EA;font:700 .8125rem/1 var(--text);box-shadow:0 10px 24px -12px rgba(0,0,0,.5);pointer-events:none}
+.sc__tap i{position:relative;width:10px;height:10px;border-radius:50%;background:var(--y)}
+.sc__tap i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--y);opacity:0}
+@media (prefers-reduced-motion:no-preference){.sc__tap i::after{animation:sctap 1.4s ease-out infinite}}
+@keyframes sctap{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
+.sc__qr{position:fixed;inset:0;z-index:125;display:flex;align-items:center;justify-content:center;padding:20px;cursor:default;
+  background:rgba(21,17,12,.42);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sc__qrp{display:flex;flex-direction:column;align-items:center;width:min(100%,340px);padding:20px 20px 18px;border-radius:22px;text-align:center;
+  background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 30px 60px -28px rgba(60,40,20,.55),0 2px 6px rgba(60,40,20,.08)}
+.sc__qrh{margin:0;font:400 1.75rem/1 var(--display);letter-spacing:.02em;color:var(--ink)}
+.sc__qrt{margin:8px 0 0;max-width:28ch;font:400 .875rem/1.45 var(--text);color:var(--mute)}
+.sc__qrbox{margin:14px 0 0;padding:8px;border-radius:14px;background:#fff;box-shadow:inset 0 0 0 2px var(--y)}
+.sc__qrc{display:block;width:176px;height:176px}
+.sc__qrs{margin:10px 0 0;font:400 .75rem/1.3 var(--text);color:var(--mute)}
+.sc__qrx{margin-top:14px;min-height:48px;width:100%;border-radius:14px;border:0;background:var(--ink);color:#FFF8EA;font:700 .9375rem/1 var(--text);cursor:pointer}
+.sc__qrx:focus-visible{outline:2px solid var(--y);outline-offset:2px}

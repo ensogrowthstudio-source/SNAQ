@@ -65,22 +65,23 @@ function setCount(sc,n,roll){
   var e=$('[data-sc-n]',sc); if(e){ e.textContent=n; var g=GS(); if(roll&&g) g.fromTo(e,{yPercent:70,opacity:0},{yPercent:0,opacity:1,duration:.42,ease:'back.out(2.4)'}) }
   var gr=$('.sc__grid',sc); if(gr) gr.setAttribute('aria-label','Ștampile: '+n+' din '+TOTAL);
 }
-function resetCard(sc,n){ $$('.sc__s',sc).forEach(function(s,i){s.classList.toggle('is-on',i<n); var k=$('.sc__ink',s); if(k){k.style.opacity='';k.style.transform=''}}); setCount(sc,n); sc.classList.remove('is-full'); var w=$('.sc__win',sc); if(w) w.remove() }
+function resetCard(sc,n){ $$('.sc__s',sc).forEach(function(s,i){s.classList.toggle('is-on',i<n); var k=$('.sc__ink',s); if(k){k.style.opacity='';k.style.transform=''}}); setCount(sc,n); sc.classList.remove('is-full'); var w=$('.sc__win',sc); if(w) w.remove(); if(sc._qr){ sc._qr.remove(); sc._qr=null } }
 
 /* geometria presei pe slotul ales; h = înălțimea (0 = pe hârtie, 1 = plutește deasupra) */
 function P(sc){ return sc._p||(sc._p={h:1.8,idx:-1,g:null,el:$('.sc__press',sc),im:$('.sc__press img',sc),sh:$('.sc__pshadow',sc),bob:null}) }
 function aim(sc,idx){
   var p=P(sc), slot=$$('.sc__s',sc)[idx]; if(!slot) return null;
   var sr=sc.getBoundingClientRect(), r=slot.getBoundingClientRect(), s=r.width/(sc._sx||1);
-  var W=s*1.56, H=W*PRESS_AR, cx=(r.left-sr.left)/(sc._sx||1)+s/2, cy=(r.top-sr.top)/(sc._sx||1)+s/2;
+  /* presa mai mică (17.12): placa acoperă slotul, nu jumătate de cartonaș */
+  var W=s*1.15, H=W*PRESS_AR, cx=(r.left-sr.left)/(sc._sx||1)+s/2, cy=(r.top-sr.top)/(sc._sx||1)+s/2, SH=s*.88;
   p.g={s:s,W:W,H:H,cx:cx,cy:cy}; p.idx=idx;
   p.el.style.width=W+'px'; p.el.style.left=(cx-W/2)+'px'; p.el.style.top=(cy-H*PLATE_Y)+'px';
-  p.sh.style.width=p.sh.style.height=(s*1.15)+'px'; p.sh.style.left=(cx-s*.575)+'px'; p.sh.style.top=(cy-s*.575)+'px';
+  p.sh.style.width=p.sh.style.height=SH+'px'; p.sh.style.left=(cx-SH/2)+'px'; p.sh.style.top=(cy-SH/2)+'px';
   return p;
 }
 function drawP(sc){
   var p=P(sc), g=p.g; if(!g) return; var h=Math.max(0,p.h);
-  p.el.style.transform='translate3d(0,'+(-h*g.H*.62)+'px,0)';
+  p.el.style.transform='translate3d(0,'+(-h*g.H*.4)+'px,0)';
   p.el.style.opacity=Math.max(0,Math.min(1,(1.75-h)*1.6));
   p.sh.style.transform='scale('+(.55+.45*Math.max(0,1-h*.55))+')';
   p.sh.style.opacity=Math.max(0,Math.min(1,.95-h*.5))*(h>1.6?0:1);
@@ -142,11 +143,16 @@ function burst(sc,idx){
 }
 /* cartonaș plin: lumină peste hârtie, burgerul iese din cartonaș */
 function win(sc){
-  var g=GS(); if(!g) return;
+  var g=GS(), old=$('.sc__win',sc); if(old) old.remove();
   var w=document.createElement('div'); w.className='sc__win';
-  w.innerHTML='<i class="sc__rays"></i><img src="'+WIN_IMG+'" alt=""><p><b>Cartonaș plin</b>Burgerul următor e din partea noastră.</p>';
+  w.innerHTML='<i class="sc__rays"></i><img src="'+WIN_IMG+'" alt=""><p><b>Cartonaș plin</b>Burgerul următor e din partea noastră.</p>'+
+    '<span class="sc__tap" aria-hidden="true"><i></i>Atinge burgerul</span>'+
+    '<button type="button" class="sc__wingo" data-sc-qr aria-label="Atinge burgerul și ia codul pentru burgerul din partea noastră"></button>';
   sc.appendChild(w);
-  var rays=$('.sc__rays',w), im=$('img',w), tx=$('p',w), sh=$('.sc__shine',sc);
+  if(!g) return;
+  var rays=$('.sc__rays',w), im=$('img',w), tx=$('p',w), sh=$('.sc__shine',sc), tap=$('.sc__tap',w);
+  g.fromTo(tap,{y:10,opacity:0},{y:0,opacity:1,duration:.45,ease:'power3.out',delay:1.3});
+  g.to(im,{scale:1.04,duration:.9,ease:'sine.inOut',yoyo:true,repeat:-1,delay:2.2});
   g.fromTo(sh,{xPercent:-120,opacity:1},{xPercent:120,duration:1,ease:'power2.inOut',delay:.15});
   g.fromTo(w,{opacity:0},{opacity:1,duration:.4,delay:.35});
   g.fromTo(rays,{scale:.2,rotation:0},{scale:1,rotation:40,duration:1.6,ease:'power3.out',delay:.35});
@@ -157,7 +163,47 @@ function win(sc){
 function unwin(sc){
   var w=$('.sc__win',sc); if(!w) return Promise.resolve(); var g=GS();
   if(!g){w.remove();return Promise.resolve()}
-  return new Promise(function(res){ g.to(w,{opacity:0,scale:.96,duration:.35,ease:'power2.in',onComplete:function(){ g.killTweensOf($('.sc__rays',w)); w.remove(); res() }}) });
+  if(sc._qr){ sc._qr.remove(); sc._qr=null }
+  return new Promise(function(res){ g.to(w,{opacity:0,scale:.96,duration:.35,ease:'power2.in',onComplete:function(){ g.killTweensOf($('.sc__rays',w)); g.killTweensOf($('img',w)); w.remove(); res() }}) });
+}
+/* burgerul atins: felicitări + codul QR (real, scanabil: „SNAQ-DEMO-BURGER-8", generat o dată cu CoreImage și verificat cu CIDetector) */
+var QR_D='M0 0h7v1h-7zM8 0h1v1h-1zM10 0h2v1h-2zM14 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM14 1h1v1h-1zM20 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h2v1h-2zM14 2h1v1h-1zM16 2h3v1h-3zM20 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM16 3h3v1h-3zM20 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM9 4h3v1h-3zM14 4h1v1h-1zM16 4h3v1h-3zM20 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h4v1h-4zM14 5h1v1h-1zM20 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h7v1h-7zM8 7h1v1h-1zM10 7h3v1h-3zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM11 8h2v1h-2zM14 8h1v1h-1zM17 8h1v1h-1zM19 8h2v1h-2zM2 9h1v1h-1zM4 9h2v1h-2zM8 9h2v1h-2zM12 9h1v1h-1zM15 9h1v1h-1zM18 9h3v1h-3zM0 10h3v1h-3zM4 10h3v1h-3zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h3v1h-3zM18 10h1v1h-1zM20 10h1v1h-1zM0 11h1v1h-1zM3 11h3v1h-3zM8 11h3v1h-3zM13 11h4v1h-4zM18 11h2v1h-2zM0 12h3v1h-3zM6 12h2v1h-2zM12 12h4v1h-4zM17 12h1v1h-1zM8 13h1v1h-1zM14 13h1v1h-1zM16 13h5v1h-5zM0 14h7v1h-7zM8 14h5v1h-5zM14 14h4v1h-4zM0 15h1v1h-1zM6 15h1v1h-1zM8 15h1v1h-1zM10 15h2v1h-2zM15 15h1v1h-1zM17 15h1v1h-1zM19 15h1v1h-1zM0 16h1v1h-1zM2 16h3v1h-3zM6 16h1v1h-1zM10 16h2v1h-2zM13 16h1v1h-1zM15 16h1v1h-1zM0 17h1v1h-1zM2 17h3v1h-3zM6 17h1v1h-1zM8 17h1v1h-1zM11 17h2v1h-2zM14 17h1v1h-1zM19 17h1v1h-1zM0 18h1v1h-1zM2 18h3v1h-3zM6 18h1v1h-1zM8 18h2v1h-2zM11 18h1v1h-1zM13 18h1v1h-1zM18 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h2v1h-2zM17 19h2v1h-2zM0 20h7v1h-7zM8 20h2v1h-2zM12 20h2v1h-2zM15 20h3v1h-3zM19 20h1v1h-1z';
+var QR_SVG='<svg class="sc__qrc" viewBox="-2 -2 25 25" shape-rendering="crispEdges" role="img" aria-label="Cod QR demo"><rect x="-2" y="-2" width="25" height="25" fill="#fff"/><path fill="#15110C" d="'+QR_D+'"/></svg>';
+document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-sc-qr]'); if(!b||b.closest('#club')) return; showQr(b.closest('[data-sc]')) });
+function showQr(sc){
+  if(!sc||(sc._qr&&sc._qr.parentNode)) return;
+  var back=document.activeElement, g=GS();
+  var q=document.createElement('div'); q.className='sc__qr';
+  q.innerHTML='<div class="sc__qrp" role="dialog" aria-modal="true" aria-labelledby="sc-qr-h" aria-describedby="sc-qr-d">'+
+    '<h3 class="sc__qrh" id="sc-qr-h">Felicitări</h3>'+
+    '<p class="sc__qrt" id="sc-qr-d">Burgerul e din partea noastră. Te așteptăm pe Jiului 5 cu acest cod.</p>'+
+    '<div class="sc__qrbox">'+QR_SVG+'</div>'+
+    '<small class="sc__qrs">Cod demo, nu e valabil în locație.</small>'+
+    '<button type="button" class="btn sc__qrx" data-qr-close>Înapoi la cartonaș</button></div>';
+  document.body.appendChild(q); sc._qr=q;
+  var pan=$('.sc__qrp',q), x=$('[data-qr-close]',q), box=$('.sc__qrbox',q);
+  function close(){
+    if(!q.parentNode) return;
+    document.removeEventListener('keydown',key,true);
+    var done=function(){ q.remove(); var to=(back&&document.contains(back)&&back!==document.body)?back:$('[data-sc-qr]',sc)||$('[data-club-stamp]'); if(to&&to.focus) to.focus() };
+    var gg=GS(); if(!gg){ done(); return }
+    gg.to(pan,{scale:.94,opacity:0,duration:.22,ease:'power2.in'}); gg.to(q,{opacity:0,duration:.25,onComplete:done});
+  }
+  function key(e){
+    if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close() }
+    else if(e.key==='Tab'){ e.preventDefault(); x.focus() }
+  }
+  x.addEventListener('click',function(e){ e.stopPropagation(); close() });
+  q.addEventListener('click',function(e){ e.stopPropagation(); if(e.target===q) close() });
+  q.addEventListener('pointerdown',function(e){ e.stopPropagation() });
+  document.addEventListener('keydown',key,true);
+  try{ if(navigator.vibrate) navigator.vibrate([12,40,18]) }catch(e){}
+  if(g){
+    g.fromTo(q,{opacity:0},{opacity:1,duration:.25,ease:'power1.out'});
+    g.fromTo(pan,{scale:.86,opacity:0,y:14},{scale:1,opacity:1,y:0,duration:.55,ease:'back.out(1.8)'});
+    g.fromTo(box,{scale:.7,opacity:0,rotation:-6},{scale:1,opacity:1,rotation:0,duration:.6,ease:'back.out(2)',delay:.18});
+  }
+  x.focus({preventScroll:true});
 }
 /* API vechi: o ștampilă completă, automată (contul, ceremonia) */
 function stamp(sc,idx){
@@ -167,22 +213,24 @@ function stamp(sc,idx){
 }
 
 /* ================================================================ secțiunea Clubul SNAQ: ții apăsat, presa coboară */
-var club=$('#club'), clubSc=null, showN=0, busy=false, HOLDT=.75, hold=null;
+var club=$('#club'), clubSc=null, DEMO_N=TOTAL-1, showN=DEMO_N, busy=false, HOLDT=.75, hold=null;
+function baseN(){return st.user?0:DEMO_N} /* demo: oaspetele vede cartonașul cu 7 puse, rămâne doar burgerul */
 function clubCount(){return st.user?st.stamps:showN}
 function setHint(t){ var h=club&&$('[data-club-hint]',club); if(h) h.textContent=t }
-function leftTxt(n){ return n>=TOTAL?'':'Mai ai '+(TOTAL-n)+(TOTAL-n===1?' ștampilă':' ștampile')+' până la burgerul din partea noastră.' }
+function leftTxt(n){ return n>=TOTAL?'Cartonaș plin. Atinge burgerul.':n===TOTAL-1?'Ți-a mai rămas una. Ține apăsat și burgerul e al tău.':'Mai ai '+(TOTAL-n)+(TOTAL-n===1?' ștampilă':' ștampile')+' până la burgerul din partea noastră.' }
 function mountClub(){
   if(!club) return;
   var stage=$('[data-club-stage]',club);
-  stage.innerHTML=cardHtml(st.user?st.stamps:0,'sc--lg')+
+  stage.innerHTML=cardHtml(st.user?st.stamps:DEMO_N,'sc--lg')+
     '<div class="club__acts"><button type="button" class="btn club__hold" data-club-stamp><i class="club__fill" aria-hidden="true"></i><span>Ține apăsat ca să ștampilezi</span></button>'+
     '<span class="club__hint" role="status" aria-live="polite" data-club-hint></span></div>';
-  clubSc=$('[data-sc]',stage); showN=st.user?st.stamps:0;
+  clubSc=$('[data-sc]',stage); showN=st.user?st.stamps:DEMO_N;
   var btn=$('[data-club-stamp]',stage), fill=$('.club__fill',btn);
+  setN(showN);
   function down(e){
     if(busy||!clubSc) return; if(e&&e.button>0) return;
     if(!GS()){ demoStamp(); return }
-    var n=clubCount(); if(n>=TOTAL){ busy=true; unwin(clubSc).then(function(){ resetCard(clubSc,0); setN(0); busy=false; hover(clubSc,0); setHint('Cartonaș nou. Ține apăsat din nou.') }); return }
+    var n=clubCount(); if(n>=TOTAL){ var b0=baseN(); busy=true; unwin(clubSc).then(function(){ resetCard(clubSc,b0); setN(b0); busy=false; hover(clubSc,b0); setHint(b0?leftTxt(b0):'Cartonaș nou. Ține apăsat din nou.') }); return }
     var g=GS(), p=P(clubSc); if(p.idx!==n||p.h>1.5){ aim(clubSc,n); p.h=1 }
     stopIdle(p); g.killTweensOf(p); g.killTweensOf(fill);
     hold={fired:false};
@@ -207,7 +255,9 @@ function mountClub(){
     });
   }
   btn.addEventListener('pointerdown',function(e){ e.preventDefault(); down(e) });
-  clubSc.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'&&e.isPrimary===false) return; down(e) });
+  clubSc.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'&&e.isPrimary===false) return; clubSc._downFull=clubCount()>=TOTAL&&!busy; if(clubSc._downFull) return; down(e) });
+  /* cartonaș plin: atingi burgerul (cartonașul sau slotul 8) și primești codul */
+  clubSc.addEventListener('click',function(e){ if(busy||clubCount()<TOTAL||(e.target.closest&&e.target.closest('.sc__qr'))) return; if(e.detail!==0&&!clubSc._downFull) return; clubSc._downFull=false; showQr(clubSc) });
   ['pointerup','pointercancel','pointerleave'].forEach(function(t){ btn.addEventListener(t,up); clubSc.addEventListener(t,up) });
   btn.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!e.repeat){ e.preventDefault(); demoStamp() } });
   btn.addEventListener('contextmenu',function(e){e.preventDefault()});
@@ -221,17 +271,19 @@ function mountClub(){
 function setN(n){ if(st.user){st.stamps=n;save()} else showN=n; var b=club&&$('[data-club-stamp] span',club); if(b) b.textContent=n>=TOTAL?'Începe un cartonaș nou':'Ține apăsat ca să ștampilezi' }
 function intro(){
   var n0=clubCount();
-  if(st.user||!GS()){ if(GS()&&n0<TOTAL) hover(clubSc,n0); setHint(n0?leftTxt(n0):''); return }
-  busy=true;
-  stamp(clubSc,0).then(function(){return wait(160)}).then(function(){return stamp(clubSc,1)}).then(function(){
-    showN=2; busy=false; hover(clubSc,2); setHint('Rândul tău: ține apăsat ca presa să pună a treia.');
-  });
+  /* fără ștampilare automată: cartonașul vine cu 7 puse, presa așteaptă deasupra burgerului */
+  if(n0>=TOTAL&&!$('.sc__win',clubSc)){ clubSc.classList.add('is-full'); win(clubSc) }
+  if(GS()&&n0<TOTAL) hover(clubSc,n0);
+  setHint(n0?leftTxt(n0):'');
 }
 function demoStamp(){
   if(busy||!clubSc) return; busy=true;
   var n=clubCount();
-  var pre=n>=TOTAL?unwin(clubSc).then(function(){ resetCard(clubSc,0); n=0; setN(0) }):Promise.resolve();
-  pre.then(function(){ return stamp(clubSc,n) }).then(function(){
+  if(n>=TOTAL){ /* cartonaș nou: înapoi la 7 (demo) sau 0 (cont), presa așteaptă; nu ștampilează singur */
+    unwin(clubSc).then(function(){ n=baseN(); resetCard(clubSc,n); setN(n); busy=false; setHint(n?leftTxt(n):'Cartonaș nou. Ține apăsat din nou.'); if(GS()) hover(clubSc,n) });
+    return;
+  }
+  stamp(clubSc,n).then(function(){
     n++; setN(n); busy=false; setHint(leftTxt(n));
     if(n<TOTAL&&GS()) hover(clubSc,n);
   });
