@@ -85,7 +85,7 @@ for i, p in enumerate(products):
     hero_pic = (f'<picture><source type="image/avif" {at}="{hero_srcset(slug, "avif")}" {sz}="{HERO_SIZES}">'
                 f'<img class="prod__hero" alt="{E(p["alt"])}" width="{hm["w"]}" height="{hm["h"]}" decoding="async" '
                 f'{at}="{hero_srcset(slug, "webp")}" {sz}="{HERO_SIZES}"'
-                f'{" fetchpriority=\"high\"" if first else ""}></picture>')
+                + (' fetchpriority="high"' if first else '') + '></picture>')
     layers = []
     for l in meta["layers"][slug]:
         k = l["k"]
@@ -424,13 +424,33 @@ def cum_section():
             f'    <ol class="cumx__steps">{lis}</ol>\n'
             '    <p class="fine cumx__note">Imagine concept, se înlocuiește cu filmări SNAQ.</p>\n  </div>\n</section>')
 
+def _ic(d): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{d}</svg>'
+CLUB_PERKS = [
+    ("data-acc-open=\"home\"", '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>', "Ca data trecută", "Comanda ta preferată, dintr-o atingere."),
+    ("data-acc-open=\"builder\"", '<path d="M4 10a8 5 0 0 1 16 0z"/><path d="M3.5 13.5h17"/><path d="M4 17h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>', "Burgerul tău", "Fără ceapă, fără sos. Îl salvezi o dată."),
+    ("data-acc-open=\"bday\"", '<path d="M4 20h16v-7H4z"/><path d="M4 16c2 1.2 4 1.2 6 0s4-1.2 6 0 3 .6 4 0"/><path d="M12 13V9"/><path d="M12 6.5c-.8-.9-.8-1.8 0-3 .8 1.2.8 2.1 0 3z"/>', "Ziua ta", "Un cadou de la noi, în ziua ta."),
+    ("data-acc-open=\"friend\"", '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M18 8v6M15 11h6"/>', "Adu un prieten", "Amândoi primiți ceva bun."),
+    ("data-wrap-open", '<path d="M5 3h14v18l-7-4-7 4z"/><path d="M9 9h6M9 12.5h4"/>', "Anul tău SNAQ", "Anul tău, strivit în câteva cifre."),
+    ("data-go-app", '<path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/>', "Burgerul lunii", "Îl afli primul, din notificare."),
+]
+def club_section():
+    perks = "".join(f'<li><button type="button" class="perk" {a}>{_ic(d)}<b>{t}</b><span>{x}</span></button></li>' for a, d, t, x in CLUB_PERKS)
+    return ('<section class="club" id="club" aria-labelledby="club-h">\n  <div class="club__in">\n'
+            '    <header class="club__head"><p class="eyebrow">Clubul SNAQ</p><h2 class="h2" id="club-h">Fiecare smash se strânge</h2>'
+            '<p class="club__lead">Comanzi direct de la noi și primești o ștampilă pe cartonaș. La a 8-a, burgerul e din partea noastră.</p></header>\n'
+            '    <div class="club__stage" data-club-stage></div>\n'
+            f'    <ul class="perks">{perks}</ul>\n'
+            '    <div class="club__go"><button class="btn btn--y" type="button" data-acc-open data-club-cta>Intră în club</button></div>\n'
+            '    <p class="fine club__note">Demo: contul, ștampilele și starea comenzii sunt simulate. Recompensele și numărul de ștampile se stabilesc cu SNAQ.</p>\n'
+            '  </div>\n</section>')
+
 def build_v2(d):
     """d = html-ul variantei pe alb. Pornim de la ea (fara video, imagini din ../img/) si aplicam directia sobra: CSS + patch-uri de text/DOM (assert pe numar)."""
     l = d
     l = sub1(l, "<title>SNAQ · Smashed burgers în București (propunere de design, varianta pe alb)</title>", "<title>SNAQ · Smashed burgers în București (propunere de design, v2)</title>", 1, "title v2")
     l = sub1(l, '<meta name="description" content="Smashed burgers în București. Alegi promoția, vezi ce are în el, comanzi pe Glovo, Wolt sau Bolt.">',
              '<meta name="description" content="Smashed burgers în București. Alegi burgerul, vezi ce are în el și comanzi: pe Glovo, Wolt sau Bolt, cu ridicare din locație sau livrat de noi.">', 1, "meta v2")
-    l = sub1(l, "</style>\n</head>", read(B / "snippets/v2.css") + "\n</style>\n</head>", 1, "v2.css")
+    l = sub1(l, "</style>\n</head>", read(B / "snippets/v2.css") + "\n" + read(B / "snippets/club.css") + "\n</style>\n</head>", 1, "v2.css + club.css")
     l = sub1(l, "</body>", f"<script>\n{read(B / 'snippets/v2.js')}\n</script>\n</body>", 1, "v2.js")
     # --- hero: un singur rand mic (h1 semantic, vizual mic) in loc de banda + H1 mare
     l = rx(l, r'<div class="hero__intro">\s*<p class="hero__eyebrow">.*?</p>\s*<h1 class="hero__h1">Smash burgers din București</h1>\s*</div>',
@@ -464,7 +484,7 @@ def build_v2(d):
              '<p class="menu__note">Prețuri orientative, se actualizează cu cele din locație. Reducerea de -20% e pe Glovo.</p>', 1, "nota meniu")
     # --- panou navigare: fara card de promotii si fara butoane de platforme
     ARW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-    links = "".join(f'<a href="#{h}" data-close-link><span>{t}</span></a>' for h, t in [("meniu", "Meniul"), ("aplicatie", "Aplicația"), ("cum", "Cum facem"), ("local", "Localul"), ("comanda", "Comandă")])
+    links = "".join(f'<a href="#{h}" data-close-link><span>{t}</span></a>' for h, t in [("meniu", "Meniul"), ("aplicatie", "Aplicația"), ("cum", "Cum facem"), ("club", "Clubul SNAQ"), ("local", "Localul"), ("comanda", "Comandă")])
     l = rx(l, r'<nav class="menu-panel__links" aria-label="Secțiuni">.*?</nav>', lambda m: f'<nav class="menu-panel__links" aria-label="Secțiuni">\n      {links}\n    </nav>\n    <button class="btn btn--y menu-panel__cta" type="button" data-open="order" data-from-menu>Comandă</button>', 1, label="linkuri panou")
     # --- dock: rand mic normal + buton galben
     l = sub1(l, "<b>Ți-e foame?</b>", '<span class="dock__t">Ți-e foame?</span>', 1, "dock")
@@ -555,6 +575,12 @@ def build_v2(d):
     l = sub1(l, '<section class="cumx" id="cum"', APP_SECTION + '\n<section class="cumx" id="cum"', 1, "sectiunea aplicatie")
     l = sub1(l, '<a href="#hero">Promoții</a>', '<a href="#hero">Promoții</a><a href="#aplicatie">Aplicația</a>', 1, "nav aplicatie")
     # --- verificari finale
+    # --- Clubul SNAQ (demo UI): sectiune, cont in bara de sus, link in nav, club.js
+    l = sub1(l, '<section class="sec menu" id="meniu"', club_section() + '\n<section class="sec menu" id="meniu"', 1, "sectiunea club")
+    SV_USER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg>'
+    l = sub1(l, '<a class="btn btn--y top__order" href="#meniu">Comandă</a>', f'<button class="top__acc" type="button" data-acc-open aria-label="Intră în Clubul SNAQ">{SV_USER}<span class="top__av" aria-hidden="true"></span></button>\n  <a class="btn btn--y top__order" href="#meniu">Comandă</a>', 1, "cont bara sus")
+    l = sub1(l, '<a href="#cum">Cum facem</a><a href="#local">Localul</a>', '<a href="#cum">Cum facem</a><a href="#club">Clubul</a><a href="#local">Localul</a>', 1, "nav club")
+    l = sub1(l, "</body>", f"<script>\n{read(B / 'snippets/club.js')}\n</script>\n</body>", 1, "club.js")
     vis = re.sub(r"<(style|script)\b.*?</\1>", "", l, flags=re.S)
     return l
 

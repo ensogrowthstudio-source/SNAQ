@@ -79,3 +79,11 @@ source/build/snippets/*       ┘                └► build/dist/v2/index.html
 - `motion.js`: intro „strivit" (SMASH + căderea burgerului), schimbarea produsului (~650 ms, întreruptibilă), explode/reasamblare, idle (respirație ±4 px), un singur efect de scroll la ieșirea din hero (scrub, fără pin). Tokeni: `source/motion/MOTION-SPEC.md`.
 - Widgetul „Cum se face un smash" și telefonul din secțiunea Aplicația sunt **CSS keyframes + JS mic** (v2.js), nu GSAP. Pornesc cu `IntersectionObserver` și se opresc când ies din ecran sau când fila e ascunsă.
 - `prefers-reduced-motion: reduce` → fără intro/idle/zbor; widget-urile arată starea finală.
+
+## Clubul SNAQ (demo UI, 17.12.2026)
+Strat de experiență doar pentru prezentare, fără nimic real în spate. Fișiere: `snippets/club.js` + `snippets/club.css`, inlinate în v2 de `build_v2()` (secțiunea `#club` din `club_section()`, butonul de cont din bara de sus, linkul „Clubul" din nav și din panou).
+- **Cartonașul:** 8 locuri, presa coboară și „strivește" ștampila (Web Animations, doar transform/opacity). Secțiunea pune singură 3 ștampile când intră în ecran.
+- **Contul:** prenume + telefon, apoi „codul din SMS" (demo: orice 4 cifre, nu pleacă nimic). Acasă: cartonașul, „Ca data trecută" (din `snaq.last.v1`), Burgerul tău (scoți straturi din Double Bacon; nota ajunge în mențiunile comenzii), Ziua ta, Adu un prieten, Anul tău SNAQ.
+- **Starea comenzii:** `tava.js` emite `snaq:order` la „Am trimis". După închiderea tăvii apare pastila „Comanda ta": Pe plită → Strivit → În chiflă → Gata (câte 7 s, simulat), apoi ceremonia ștampilei.
+- **Anul tău SNAQ:** story-uri pe tot ecranul; sub 3 comenzi folosește date demo și scrie „Exemplu cu date demo".
+- Stare: `localStorage` `snaq.club.v1`. Reset din consolă: `SNAQClub.reset()`.

@@ -255,6 +255,7 @@ sync(); syncCta(); syncApp();
   var MSG=[
     ['acum','Ofertă doar azi','O prinzi doar în locație, pe Strada Jiului 5.'],
     ['acum','Comanda ta e gata','Te așteptăm pe Strada Jiului 5.'],
+    ['acum','Burgerul lunii a intrat în meniu','Îl afli primul. Deschide să-l vezi.'],
     ['acum','Ofertă nouă la SNAQ','Valabilă în locație. Deschide să vezi ce am pregătit.']
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
