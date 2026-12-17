@@ -80,7 +80,7 @@ t = put(t, "/*CSS*/", read(C / "page.css") + "\n" + read(B / "snippets/club.css"
 t = put(t, "/*GSAP*/", gsap_js)
 t = put(t, "/*DATA*/", "window.SNAQ_D=" + json.dumps(DATA, ensure_ascii=False, separators=(",", ":")) + ";\nwindow.SNAQ_ASM=" + json.dumps(asm, separators=(",", ":")) + ";")
 t = put(t, "/*PAGE*/", read(C / "page.js"))
-t = put(t, "/*CLUB*/", read(B / "snippets/club.js"))
+t = put(t, "/*CLUB*/", read(C / "club.js"))
 t = t.replace("__LOGO__", "data:image/png;base64," + logo)
 t = put(t, "__CONCEPT__", E(P["meta"]["concept_line"]))
 assert t.count("__GLOVO__") == 2; t = t.replace("__GLOVO__", E(P["meta"]["links"]["glovo"]))
