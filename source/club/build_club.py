@@ -85,5 +85,9 @@ t = t.replace("__LOGO__", "data:image/png;base64," + logo)
 t = put(t, "__CONCEPT__", E(P["meta"]["concept_line"]))
 assert t.count("__GLOVO__") == 2; t = t.replace("__GLOVO__", E(P["meta"]["links"]["glovo"]))
 OUT.mkdir(parents=True, exist_ok=True)
+import shutil
+if (C / "img").is_dir():
+    (OUT / "img").mkdir(exist_ok=True)
+    for f in sorted((C / "img").glob("*.webp")): shutil.copy2(f, OUT / "img" / f.name)
 (OUT / "index.html").write_text(t, encoding="utf-8")
 print(f"club/index.html {len(t)/1024:.0f} KB")

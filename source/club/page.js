@@ -66,7 +66,7 @@ var live=$('[data-live]'); function say(t){ live.textContent=''; setTimeout(func
 
 /* ================================================================ HERO: scena */
 var hero=$('#hero'), scene=$('.scene',hero), stage=$('[data-stage]'), labelsEl=$('[data-labels]'), info=$('[data-info]'), picker=$('[data-picker]');
-var plate=$('.plate',stage), heat=$('.plate__heat',stage), press=$('[data-press]'), steam=$('[data-steam]'), sparks=$('[data-sparks]'), shadow=$('.shadow',stage);
+var grill=$('[data-grill]'), plate=$('.plate',stage), heat=$('.plate__heat',stage), press=$('[data-press]'), steam=$('[data-steam]'), sparks=$('[data-sparks]'), shadow=$('.shadow',stage);
 var glow=$('.hero__glow'), cap=$('[data-caption]'), cue=$('[data-scrollcue]');
 var cur=0, B=D.burgers[0], LY=[], LAB=[];
 var L={}; /* geometria curentă */
@@ -114,11 +114,14 @@ function layout(){
      icx:m.a.cx*sw,icy:m.a.cy*sh,sI:sI,ix:vw/2,iy:desk?vh*.56:vh*.54, bw:bw, top0:t0*sh, bot0:b0*sh};
   /* plita, presa, aburul, umbra (în coordonatele scenei) */
   var mw=m.a.w*sw, mb=(m.a.cy+m.h/2)*sh, mt=(m.a.cy-m.h/2)*sh;
-  css(plate,{left:(m.a.cx*sw-mw*.85),top:mb-mw*.2,width:mw*1.7,height:mw*.42});
+  css(plate,{left:(m.a.cx*sw-mw*.56),top:mb-mw*.075,width:mw*1.12,height:mw*.15});
   css(press,{left:m.a.cx*sw-mw*.62,width:mw*1.24,height:mw*1.05,top:mt-mw*1.05+mw*.05});
   css(sparks,{left:m.a.cx*sw,top:mb-m.h*sh*.25});
   css(steam,{left:sw/2-maxw*sw*.45,width:maxw*sw*.9,height:maxw*sw*.9,top:t0*sh-maxw*sw*.62});
   css(shadow,{left:sw/2-maxw*sw*.62,width:maxw*sw*1.24,height:maxw*sw*.22,top:b0*sh-maxw*sw*.1});
+  /* plita (fotografia), sub carnea din deschidere */
+  var gh=Math.max(vh,vw*9/16), gw=gh*16/9, mbs=L.iy+(m.h/2*sh)*sI-6;
+  css(grill,{width:gw,height:gh,top:mbs-gh*.74}); grill.style.marginLeft=(-gw/2)+'px';
   /* etichetele, la burgerul desfăcut */
   var tx1=ex-sw/2*s2, ty1=ey-L.cy1*s2;
   LAB.forEach(function(n,i){
@@ -252,8 +255,9 @@ function runIntro(){
   G.set(shadow,{opacity:0});
   var sp=[]; for(var i=0;i<30;i++){ var s=document.createElement('i'); if(i%5===0) s.className='is-fat'; sparks.appendChild(s); sp.push(s) }
   var tl=G.timeline({onComplete:endIntro}); intro=tl;
-  tl.to(plate,{opacity:1,scale:1,duration:.6,ease:'power2.out'},.1)
-    .to(heat,{opacity:1,duration:1.1,ease:'sine.inOut'},.2)
+  G.set(grill,{opacity:0,scale:1.06});
+  tl.to(grill,{opacity:1,scale:1,duration:1.2,ease:'power2.out'},0)
+    .to(plate,{opacity:1,scale:1,duration:.4},.4)
     .to(glow,{opacity:.45,duration:1,ease:'sine.inOut'},.3)
     .fromTo(meat.inn,{opacity:0,y:-30},{opacity:1,y:0,duration:.35,ease:'power2.in'},.35)
     .to(meat.inn,{scaleY:1.42,scaleX:.6,duration:.12,yoyo:true,repeat:1,ease:'sine.inOut'},.7)
@@ -266,11 +270,12 @@ function runIntro(){
     .to(meat.inn,{scaleX:1,scaleY:1,duration:.7,ease:'elastic.out(1,.35)'},'hit+=.12')
     .fromTo(press,{scaleY:.9,scaleX:1.04},{scaleY:1,scaleX:1,duration:.4,ease:'elastic.out(1,.4)'},'hit')
     .to(glow,{opacity:1,duration:.08,ease:'none'},'hit').to(glow,{opacity:.6,duration:.6,ease:'power2.out'},'hit+=.08')
-    .to(heat,{opacity:.4,duration:.6},'hit+=.2')
+    .fromTo(grill,{scale:1.012},{scale:1,duration:.5,ease:'power2.out'},'hit')
     .add(function(){shake(); burst(sp)},'hit')
     /* presa pleacă */
     .to(press,{y:-H,duration:.55,ease:'power3.in'},'hit+=.5')
-    .to(plate,{opacity:0,scaleX:1.1,duration:.6,ease:'power2.in'},'hit+=.75')
+    .to(grill,{opacity:0,scale:.9,duration:1.0,ease:'power2.inOut'},'hit+=.7')
+    .to(plate,{opacity:0,duration:.5},'hit+=.7')
     /* camera se trage înapoi, burgerul se construiește */
     .to(cam,{k:1,duration:1.15,ease:'power3.inOut',onUpdate:function(){render(true)}},'hit+=.72');
   var n=LY.length, c=0;
@@ -321,7 +326,7 @@ function revealInfo(){
 function endIntro(){
   cam.k=1; glow._intro=false; render(true);
   var s=$('.skipintro'); if(s) s.remove();
-  if(G){ var mi=L.mi; LY.forEach(function(o){G.set(o.inn,{y:0,x:0,scaleX:1,scaleY:1,opacity:1,rotation:0})}); G.set(press,{opacity:0}); G.set(plate,{opacity:0}); G.set(shadow,{opacity:.9}); G.set(glow,{opacity:1}) }
+  if(G){ var mi=L.mi; LY.forEach(function(o){G.set(o.inn,{y:0,x:0,scaleX:1,scaleY:1,opacity:1,rotation:0})}); G.set(press,{opacity:0}); G.set(plate,{opacity:0}); G.set(grill,{opacity:0}); G.set(shadow,{opacity:.9}); G.set(glow,{opacity:1}) }
   steam.classList.add('is-on');
   revealInfo(); intro=null;
   if(ST) ST.refresh();
@@ -384,7 +389,7 @@ function paint(dir){
       var rest=MIN-t, pr=clamp(t/MIN,0,1);
       h+='<div class="prog"><p class="prog__t">'+(rest>0?'Mai adaugi <b>'+money(rest)+'</b> și îți livrăm noi.':'Îți putem livra noi comanda.')+' Ridicarea din locație merge oricând.</p><div class="prog__b"><i style="transform:scaleX('+pr+')"></i></div></div>';
       var ups=(CFG.upsell_ids||[]).filter(function(id){return byId[id]&&!tray.some(function(x){return x.id===id})});
-      if(ups.length) h+='<div class="ups"><p class="ups__t">Merge lângă</p><div class="ups__l">'+ups.map(function(id){var it=byId[id];return '<button type="button" class="up" data-up="'+id+'"><span>'+esc(it.name)+' <small>'+money(it.price)+'</small></span><span class="add add--sm" aria-hidden="true" style="width:36px;height:36px;flex:none">'+PLUS+'</span></button>'}).join('')+'</div></div>';
+      if(ups.length) h+='<div class="ups"><p class="ups__t">Merge lângă</p><div class="ups__l">'+ups.map(function(id){var it=byId[id];return '<button type="button" class="up" data-up="'+id+'"><img class="up__i" src="img/cartofi.webp" alt="" width="64" height="36"><span>'+esc(it.name)+' <small>'+money(it.price)+'</small></span><span class="add add--sm" aria-hidden="true" style="width:36px;height:36px;flex:none">'+PLUS+'</span></button>'}).join('')+'</div></div>';
       h+='<div style="margin-top:16px"><button type="button" class="lnk" data-note aria-expanded="'+S.noteOpen+'">'+(S.f.note?'Mențiunea ta':'Adaugă o mențiune')+'</button>'+
         (S.noteOpen?'<label class="fld" style="margin-top:8px"><span class="sr-only">Mențiuni</span><textarea class="fld__i" data-f="note" rows="3" placeholder="Fără ceapă, sosul separat…">'+esc(S.f.note)+'</textarea></label>':'')+'</div>';
       f='<p class="tot"><span>Total</span><b>'+money(t)+'</b></p><button type="button" class="btn btn--y btn--block btn--xl" data-next>Continuă</button>';
@@ -448,16 +453,24 @@ function finish(){
 }
 
 /* ================================================================ MENIUL */
+var CAT_IMG={
+  'Burgeri':{src:'../img/double-bacon/hero-600.webp',cut:1},
+  'Double':{src:'../img/double-el-chapo/hero-600.webp',cut:1},
+  'Rolls':{src:'../img/italian-beef-roll/hero-600.webp',cut:1},
+  'Cartofi':{src:'img/cartofi.webp'},'Salate':{src:'img/salate.webp'},'Sosuri':{src:'img/sosuri.webp'},'Baby':{src:'img/baby.webp'}
+};
 function buildMenu(){
   $('[data-feat]').innerHTML=D.burgers.map(function(b){
     return '<article class="fc" style="--g:'+b.glow+'"><span class="fc__badge">'+esc(b.badge||'')+'</span><div class="fc__pic"><img src="../img/'+b.slug+'/hero-600.webp" alt="'+esc(b.name)+'" width="600" height="745" loading="lazy" decoding="async"></div>'+
       '<div class="fc__b"><h3 class="fc__n">'+esc(b.name)+'</h3><p class="fc__d">'+esc(b.desc)+'</p><div class="fc__f"><span class="fc__p">'+fmt(b.price)+'<small>lei</small></span><button type="button" class="add" data-add="'+b.slug+'" aria-label="Adaugă '+esc(b.name)+' în tavă">'+PLUS+'</button></div></div></article>'}).join('');
   var cats=[]; D.items.forEach(function(it){ if(cats.indexOf(it.cat)<0) cats.push(it.cat) });
-  var tabs=$('[data-mtabs]'), list=$('[data-mlist]'), sel=cats[0];
+  var tabs=$('[data-mtabs]'), list=$('[data-mlist]'), sel=cats[0], ban=$('[data-mban]');
   function paintList(){
+    var ci=CAT_IMG[sel]; ban.classList.toggle('is-cut',!!(ci&&ci.cut));
+    if(ci){ var im=$('img',ban); if(im.getAttribute('src')!==ci.src){ if(G&&!RM){ G.fromTo(im,{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.7,ease:'power3.out'}) } im.src=ci.src } ban.hidden=false; $('figcaption',ban).textContent=ci.cap||'' } else ban.hidden=true;
     tabs.innerHTML=cats.map(function(c){return '<button type="button" class="mt" role="tab" aria-selected="'+(c===sel)+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
     list.innerHTML=D.items.filter(function(it){return it.cat===sel}).map(function(it){
-      return '<li class="mi">'+(it.thumb?'<img class="mi__th" src="'+it.thumb+'" alt="" width="52" height="52" loading="lazy">':'<span class="mi__ph" aria-hidden="true">'+esc(it.name.charAt(0))+'</span>')+
+      return '<li class="mi">'+(it.thumb?'<img class="mi__th" src="'+it.thumb+'" alt="" width="52" height="52" loading="lazy">':'')+
         '<span class="mi__n">'+esc(it.name)+'</span><span class="mi__p">'+fmt(it.price)+'<small>lei</small></span><button type="button" class="add add--sm" data-add="'+it.id+'" aria-label="Adaugă '+esc(it.name)+' în tavă">'+PLUS+'</button></li>'}).join('');
     if(G&&!RM) G.fromTo($$('.mi',list),{opacity:0,y:12},{opacity:1,y:0,duration:.4,stagger:.03,ease:'power2.out'});
   }
@@ -494,10 +507,11 @@ window.__snaq={get intro(){return intro},P:P,render:render,L:function(){return L
 /* ================================================================ pornire */
 B=D.burgers[0]; buildLayers(B); fillInfo(B); buildPicker(); buildMenu(); buildApp(); syncTray();
 var ready=function(){
+  var ld=$('[data-loader]'); if(ld){ ld.classList.add('is-gone'); setTimeout(function(){ld.remove()},600) }
   window.scrollTo(0,0); layout(); initScroll(); reveals(); syncTop();
   if(RM||!G) endIntro(); else runIntro();
 };
-var imgs=LY.map(function(o){return $('img',o.el)});
+var imgs=LY.map(function(o){return $("img",o.el)}).concat([grill]);
 var waitImgs=Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve()}));
 var waitFonts=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
 window.scrollTo(0,0);
