@@ -1,0 +1,19 @@
+/* /club/ · Clubul pe fundal închis: cartonașul crem iese ca un obiect real, presa e aceeași ca în deschidere. */
+.club{position:relative;background:var(--night2);color:var(--cream);border-top:0;padding:var(--pad-sec) var(--pad)}
+.club::before{content:"";position:absolute;left:50%;top:0;width:min(900px,140vw);aspect-ratio:1;transform:translate(-50%,-40%);background:radial-gradient(closest-side,rgba(248,176,24,.14),transparent 70%);pointer-events:none}
+.club .eyebrow{color:var(--cream-m)}
+.club__head .eyebrow::before{box-shadow:0 0 14px rgba(248,176,24,.8)}
+.club__lead{color:var(--cream-m)}
+.club__stage::before{background:radial-gradient(closest-side,rgba(248,176,24,.28),transparent)}
+.club .sc{box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(0,0,0,.3);color:var(--ink)}
+.club .club__try{color:var(--cream);border-color:rgba(251,248,242,.28)}
+.club .club__hint{color:var(--cream-m)}
+.club .perk{background:rgba(251,248,242,.04);border-color:rgba(251,248,242,.12);color:var(--cream)}
+.club .perk span{color:var(--cream-m)}
+@media (hover:hover){.club .perk:hover{border-color:rgba(248,176,24,.6);background:rgba(248,176,24,.06)}}
+.club .club__note{color:var(--cream-m);opacity:.8}
+.sc__plate{background:radial-gradient(ellipse at 50% 30%,#D9D3CA,#9C958B 35%,#5C564E 65%,#2A2520)}
+.sc__rod{background:linear-gradient(90deg,#24201B,#8F877C 42%,#C9C2B7 52%,#3A342D)}
+.sc__crumbs i{background:#FFD27A;box-shadow:0 0 6px 1px rgba(255,150,40,.7)}
+/* bara de sus peste club rămâne închisă (clubul e închis la culoare) */
+.top__acc{width:44px;height:44px}

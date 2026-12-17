@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ro" class="is-intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SNAQ · Smash burgers pe Jiului 5 (demo de experiență)</title>
+<meta name="description" content="Smash burgers în București, pe Strada Jiului 5. Propunere de design Enso Studio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D0B09">
+<link rel="icon" href="__LOGO__">
+<link rel="preload" as="image" href="../img/double-bacon/layer_06.webp">
+<link rel="preload" as="image" href="../img/double-bacon/layer_00.webp">
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+<a class="skip" href="#meniu">Sari la meniu</a>
+
+<header class="top" id="top">
+  <a class="top__logo" href="#hero" aria-label="SNAQ, sus"><img src="__LOGO__" width="40" height="40" alt=""><span class="top__word" aria-hidden="true">SNAQ</span></a>
+  <nav class="top__nav" aria-label="Secțiuni"><a href="#hero">Burgerii</a><a href="#meniu">Meniul</a><a href="#club">Clubul</a><a href="#local">Localul</a></nav>
+  <button class="top__acc" type="button" data-acc-open aria-label="Intră în Clubul SNAQ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg><span class="top__av" aria-hidden="true"></span></button>
+  <button class="top__tray" type="button" data-tava-open aria-label="Tava, goală"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h18l-1.6 4.6a1.6 1.6 0 0 1-1.5 1.1H6.1a1.6 1.6 0 0 1-1.5-1.1z"/><path d="M6.5 14c0-4 2.5-6.6 5.5-6.6s5.5 2.6 5.5 6.6"/><path d="M12 5v2.4"/></svg><b class="top__n" data-tray-n hidden>0</b></button>
+</header>
+
+<main id="main">
+<!-- 1 · HERO: deschiderea (presa) + burgerul care se desface la scroll -->
+<section class="hero" id="hero" aria-label="Burgerii SNAQ">
+  <div class="hero__bg" aria-hidden="true"><span class="hero__glow"></span><span class="hero__floor"></span><span class="hero__grain"></span></div>
+  <div class="scene" aria-hidden="true">
+    <div class="stage" data-stage>
+      <span class="plate"><i class="plate__heat"></i></span>
+      <span class="shadow"></span>
+      <div class="press" data-press><i class="press__knob"></i><i class="press__rod"></i><i class="press__disc"></i></div>
+      <span class="steam" data-steam><i></i><i></i><i></i><i></i></span>
+      <span class="sparks" data-sparks></span>
+    </div>
+    <ol class="labels" data-labels></ol>
+  </div>
+  <div class="hero__info" data-info>
+    <p class="hero__kick">Smash burgers · Strada Jiului 5</p>
+    <h1 class="hero__name" data-name>Double Bacon</h1>
+    <p class="hero__desc" data-desc></p>
+    <div class="hero__row">
+      <p class="hero__price"><b data-price>52</b> lei</p>
+      <button type="button" class="chipo" data-open-plats>-20% pe Glovo</button>
+    </div>
+    <div class="hero__cta">
+      <button type="button" class="btn btn--y btn--xl" data-add-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adaugă în tavă</span></button>
+      <a class="btn btn--g btn--xl" href="#straturi" data-see>Ce are?</a>
+    </div>
+  </div>
+  <div class="picker" role="tablist" aria-label="Alege burgerul" data-picker></div>
+  <p class="hero__scroll" aria-hidden="true" data-scrollcue><span>Derulează</span><i></i></p>
+  <p class="hero__caption" data-caption aria-live="polite"></p>
+  <span id="straturi" class="anchor"></span>
+</section>
+
+<!-- 2 · MENIUL -->
+<section class="menu" id="meniu" aria-labelledby="meniu-h">
+  <div class="menu__in">
+    <header class="sec__head"><p class="eyebrow">Meniul</p><h2 class="h2" id="meniu-h">Alege-ți smash-ul</h2></header>
+    <div class="feat" data-feat></div>
+    <div class="mtabs" role="tablist" aria-label="Categorii" data-mtabs></div>
+    <ul class="mlist" data-mlist></ul>
+    <p class="fine menu__note">Prețuri orientative, se actualizează cu cele din locație. Reducerea de -20% e pe Glovo.</p>
+  </div>
+</section>
+
+<!-- 3 · CLUBUL -->
+<section class="club" id="club" aria-labelledby="club-h">
+  <div class="club__in">
+    <header class="club__head"><p class="eyebrow">Clubul SNAQ</p><h2 class="h2" id="club-h">Fiecare smash se strânge</h2>
+      <p class="club__lead">Comanzi direct de la noi și presa pune o ștampilă pe cartonaș. La a 8-a, burgerul e din partea noastră.</p></header>
+    <div class="club__stage" data-club-stage></div>
+    <ul class="perks">
+      <li><button type="button" class="perk" data-acc-open="home"><b>Ca data trecută</b><span>Comanda ta preferată, dintr-o atingere.</span></button></li>
+      <li><button type="button" class="perk" data-acc-open="builder"><b>Burgerul tău</b><span>Scoți ce nu-ți place. Îl salvezi o dată.</span></button></li>
+      <li><button type="button" class="perk" data-acc-open="bday"><b>Ziua ta</b><span>Un cadou de la noi, în ziua ta.</span></button></li>
+      <li><button type="button" class="perk" data-acc-open="friend"><b>Adu un prieten</b><span>Amândoi primiți ceva bun.</span></button></li>
+      <li><button type="button" class="perk" data-wrap-open><b>Anul tău SNAQ</b><span>Anul tău, strivit în câteva cifre.</span></button></li>
+      <li><button type="button" class="perk" data-go-app><b>Ofertele din locație</b><span>Le primești primul, ca notificare.</span></button></li>
+    </ul>
+    <div class="club__go"><button class="btn btn--y btn--xl" type="button" data-acc-open data-club-cta>Intră în club</button></div>
+    <p class="fine club__note">Demo: contul, ștampilele și starea comenzii sunt simulate. Recompensele și numărul de ștampile se stabilesc cu SNAQ.</p>
+  </div>
+</section>
+
+<!-- 4 · APLICAȚIA (bandă scurtă) -->
+<section class="app" id="aplicatie" aria-labelledby="app-h">
+  <div class="app__in">
+    <div class="app__copy"><p class="eyebrow eyebrow--d">Aplicația SNAQ</p><h2 class="h2" id="app-h">Ofertele din locație, primele la tine</h2>
+      <p class="app__lead">O instalezi direct din browser, fără magazin de aplicații. Afli când e gata comanda și comanzi din nou din două atingeri.</p>
+      <button type="button" class="btn btn--y" data-app-install>Instalează aplicația</button><p class="app__hint" data-app-hint role="status" aria-live="polite"></p></div>
+    <div class="app__ntfs" aria-hidden="true" data-ntfs></div>
+  </div>
+</section>
+
+<!-- 5 · LOCALUL + COMANDA -->
+<section class="local" id="local" aria-labelledby="local-h">
+  <div class="local__in">
+    <figure class="local__pic"><img src="../img/local.webp" width="748" height="960" alt="Interiorul SNAQ de pe Strada Jiului 5" loading="lazy" decoding="async"></figure>
+    <div class="local__copy">
+      <p class="eyebrow">Localul</p><h2 class="h2" id="local-h">Vino pe Jiului 5</h2>
+      <p class="local__lead">Mănânci la noi, ridici la pachet sau îți aducem acasă.</p>
+      <div class="ways">
+        <div class="way"><b>Ridici din locație</b><span>Strada Jiului 5, București</span></div>
+        <div class="way"><b>Livrăm noi</b><span>Pentru comenzi de peste 200 lei</span></div>
+      </div>
+      <div class="local__cta"><a class="btn btn--y" href="#meniu">Comandă acum</a><a class="btn btn--o" href="https://www.google.com/maps/search/?api=1&amp;query=Strada+Jiului+5+Bucure%C8%99ti" target="_blank" rel="noopener">Deschide în Maps</a></div>
+      <p class="plats__lbl">Sau pe aplicația pe care o ai deja</p>
+      <div class="plats"><a class="plat" href="__GLOVO__" target="_blank" rel="noopener">Glovo<small>-20% la unele produse</small></a><span class="plat is-off" aria-disabled="true">Wolt<small>link de la SNAQ</small></span><span class="plat is-off" aria-disabled="true">Bolt<small>link de la SNAQ</small></span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <a href="https://www.instagram.com/snaq.ro/" target="_blank" rel="noopener">Instagram @snaq.ro</a>
+  <p><b>__CONCEPT__</b></p>
+  <p>Propunere de design realizată de Enso Studio. Nu este site-ul oficial SNAQ. Prețurile, promoția, adresa și linkurile sunt orientative și se confirmă cu SNAQ. Contul, clubul și starea comenzii sunt demo.</p>
+</footer>
+
+<div class="tbar" data-tbar aria-hidden="true"><button type="button" class="tbar__b" data-tava-open><span class="tbar__t"><b>Tava</b> · <span data-tbar-n>0 produse</span></span><span class="tbar__p"><b data-tbar-t>0</b> lei</span><span class="tbar__go">Vezi tava</span></button></div>
+
+<div class="sheet plats-sheet" id="plats" role="dialog" aria-modal="true" aria-labelledby="plats-t" hidden>
+  <div class="sheet__bg" data-close></div>
+  <div class="sheet__panel sheet__panel--sm">
+    <div class="sheet__head"><h2 id="plats-t" tabindex="-1" data-autofocus>Pe platforme</h2><button class="x" type="button" data-close aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet__body"><p class="sheet__lead">-20% la unele produse pe Glovo, -25% cu Glovo Prime. Sau comanzi direct de la noi și primești o ștampilă.</p>
+      <div class="plats"><a class="plat" href="__GLOVO__" target="_blank" rel="noopener">Glovo<small>-20% la unele produse</small></a><span class="plat is-off" aria-disabled="true">Wolt<small>link de la SNAQ</small></span><span class="plat is-off" aria-disabled="true">Bolt<small>link de la SNAQ</small></span></div>
+      <button type="button" class="btn btn--y btn--xl btn--block" data-close data-goto-menu>Comandă direct de la noi</button></div>
+  </div>
+</div>
+
+<div class="sheet tava" id="tava" role="dialog" aria-modal="true" aria-labelledby="tava-t" hidden>
+  <div class="sheet__bg" data-close></div>
+  <div class="sheet__panel">
+    <div class="sheet__head"><button class="sheet__back" type="button" hidden aria-label="Înapoi" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="tava-t" tabindex="-1" data-autofocus>Tava</h2><button class="x" type="button" data-close aria-label="Închide tava"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ol class="steps" data-steps aria-label="Pașii comenzii"><li class="is-on">Tava</li><li>Cum primești</li><li>Trimite</li></ol>
+    <div class="sheet__body" data-tbody></div>
+    <div class="sheet__foot" data-tfoot></div>
+  </div>
+</div>
+<div class="sr-only" role="status" aria-live="polite" data-live></div>
+
+<script>
+/*GSAP*/
+</script>
+<script>
+/*DATA*/
+</script>
+<script>
+/*PAGE*/
+</script>
+<script>
+/*CLUB*/
+</script>
+</body>
+</html>
