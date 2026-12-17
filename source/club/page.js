@@ -181,8 +181,7 @@ function squashAll(f){
 var pinST=null;
 function initScroll(){
   if(!G||!ST){ return }
-  pinST=ST.create({trigger:hero,start:'top top',end:function(){return '+='+Math.round(hero.clientHeight*2.1)},pin:true,pinSpacing:true,anticipatePin:1,
-    onUpdate:function(s){P.t=root.classList.contains('is-intro')?0:s.progress}});
+  /* fără scroll forțat (17.12): burgerul se desface doar la „Ce are?” */
   G.ticker.add(function(t,dt){ var d=P.t-P.c, a=RM?1:1-Math.exp(-(dt||16)/95); P.c=Math.abs(d)<.0004?P.t:P.c+d*a; render() });
 }
 
@@ -240,7 +239,17 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){
   hero.addEventListener('pointerleave',function(){par.tx=0;par.ty=0});
 }
 /* „Ce are?”: duce scroll-ul la burgerul desfăcut */
-$('[data-see]').addEventListener('click',function(e){ e.preventDefault(); if(!pinST) return; var y=pinST.start+(pinST.end-pinST.start)*.48; window.scrollTo({top:y,behavior:RM?'auto':'smooth'}) });
+var xBtn=$('[data-unsee]');
+function see(on){
+  if(on===isOpen) return; isOpen=on; xBtn.hidden=!on; hero.classList.toggle('is-open',on);
+  if(G&&!RM) G.to(P,{t:on?.5:0,duration:on?1.1:.8,ease:'power2.inOut',overwrite:true}); else { P.t=on?.5:0; P.c=P.t; render(true) }
+  if(on) xBtn.focus({preventScroll:true});
+}
+var isOpen=false;
+$('[data-see]').addEventListener('click',function(e){ e.preventDefault(); see(true) });
+xBtn.addEventListener('click',function(){ see(false) });
+addEventListener('keydown',function(e){ if(e.key==='Escape'&&isOpen) see(false) });
+addEventListener('scroll',function(){ if(isOpen&&scrollY>60) see(false) },{passive:true});
 
 /* ================================================================ DESCHIDEREA: presa pe plită */
 var intro=null;
@@ -389,7 +398,7 @@ function paint(dir){
       var rest=MIN-t, pr=clamp(t/MIN,0,1);
       h+='<div class="prog"><p class="prog__t">'+(rest>0?'Mai adaugi <b>'+money(rest)+'</b> și îți livrăm noi.':'Îți putem livra noi comanda.')+' Ridicarea din locație merge oricând.</p><div class="prog__b"><i style="transform:scaleX('+pr+')"></i></div></div>';
       var ups=(CFG.upsell_ids||[]).filter(function(id){return byId[id]&&!tray.some(function(x){return x.id===id})});
-      if(ups.length) h+='<div class="ups"><p class="ups__t">Merge lângă</p><div class="ups__l">'+ups.map(function(id){var it=byId[id];return '<button type="button" class="up" data-up="'+id+'"><img class="up__i" src="img/cartofi.webp" alt="" width="64" height="36"><span>'+esc(it.name)+' <small>'+money(it.price)+'</small></span><span class="add add--sm" aria-hidden="true" style="width:36px;height:36px;flex:none">'+PLUS+'</span></button>'}).join('')+'</div></div>';
+      if(ups.length) h+='<div class="ups"><p class="ups__t">Merge lângă</p><div class="ups__l">'+ups.map(function(id){var it=byId[id];return '<button type="button" class="up" data-up="'+id+'"><img class="up__i" src="img/cartofi-alb.webp" alt="" width="64" height="36"><span>'+esc(it.name)+' <small>'+money(it.price)+'</small></span><span class="add add--sm" aria-hidden="true" style="width:36px;height:36px;flex:none">'+PLUS+'</span></button>'}).join('')+'</div></div>';
       h+='<div style="margin-top:16px"><button type="button" class="lnk" data-note aria-expanded="'+S.noteOpen+'">'+(S.f.note?'Mențiunea ta':'Adaugă o mențiune')+'</button>'+
         (S.noteOpen?'<label class="fld" style="margin-top:8px"><span class="sr-only">Mențiuni</span><textarea class="fld__i" data-f="note" rows="3" placeholder="Fără ceapă, sosul separat…">'+esc(S.f.note)+'</textarea></label>':'')+'</div>';
       f='<p class="tot"><span>Total</span><b>'+money(t)+'</b></p><button type="button" class="btn btn--y btn--block btn--xl" data-next>Continuă</button>';
@@ -457,7 +466,7 @@ var CAT_IMG={
   'Burgeri':{src:'../img/double-bacon/hero-600.webp',cut:1},
   'Double':{src:'../img/double-el-chapo/hero-600.webp',cut:1},
   'Rolls':{src:'../img/italian-beef-roll/hero-600.webp',cut:1},
-  'Cartofi':{src:'img/cartofi.webp'},'Salate':{src:'img/salate.webp'},'Sosuri':{src:'img/sosuri.webp'},'Baby':{src:'img/baby.webp'}
+  'Cartofi':{src:'img/cartofi-alb.webp'},'Salate':{src:'img/salate-alb.webp'},'Sosuri':{src:'img/sosuri-alb.webp'},'Baby':{src:'img/baby-alb.webp'}
 };
 function buildMenu(){
   $('[data-feat]').innerHTML=D.burgers.map(function(b){
@@ -509,12 +518,12 @@ B=D.burgers[0]; buildLayers(B); fillInfo(B); buildPicker(); buildMenu(); buildAp
 var ready=function(){
   var ld=$('[data-loader]'); if(ld){ ld.classList.add('is-gone'); setTimeout(function(){ld.remove()},600) }
   window.scrollTo(0,0); layout(); initScroll(); reveals(); syncTop();
-  if(RM||!G) endIntro(); else runIntro();
+  endIntro(); revealInfo();
 };
 var imgs=LY.map(function(o){return $("img",o.el)});
 var waitImgs=Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve()}));
 var waitFonts=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
 window.scrollTo(0,0);
-Promise.race([Promise.all([waitImgs,waitFonts]),new Promise(function(r){setTimeout(r,2500)})]).then(ready);
+Promise.race([Promise.all([waitImgs,waitFonts]),new Promise(function(r){setTimeout(r,1200)})]).then(ready);
 var rt=0; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ layout(); if(ST) ST.refresh() },120) });
 })();
