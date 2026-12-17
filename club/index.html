@@ -721,6 +721,18 @@ html.is-intro .hero__kick{visibility:hidden}
 .hero__x{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:5;transform:translateX(-50%);min-height:48px;padding:0 22px;border-radius:999px}
 .hero.is-open .hero__info,.hero.is-open .picker,.hero.is-open .hero__kick{pointer-events:none}
 
+/* burgerul întreg + apăsarea */
+.whole{position:absolute;z-index:2;pointer-events:auto;cursor:pointer;touch-action:pan-y;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.whole img{width:100%;height:100%;display:block;transform-origin:50% 80%;will-change:transform;-webkit-user-drag:none;pointer-events:none}
+.whole__ring{position:absolute;left:0;top:0;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:2px solid var(--y);box-shadow:0 0 0 6px rgba(248,176,24,.16);opacity:0;pointer-events:none}
+.hero.is-open .whole{pointer-events:none}
+.hint{position:absolute;left:50%;top:var(--hint-y,50%);z-index:4;display:flex;align-items:center;gap:8px;margin:0;padding:8px 14px 8px 10px;transform:translateX(-50%);border-radius:999px;background:var(--ink);color:var(--cream);font:700 .8125rem/1 var(--text);white-space:nowrap;pointer-events:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.hint i{width:10px;height:10px;border-radius:50%;background:var(--y)}
+@media (prefers-reduced-motion:no-preference){.hint i{animation:hintp 1.4s ease-out infinite}}
+@keyframes hintp{0%{box-shadow:0 0 0 0 rgba(248,176,24,.7)}100%{box-shadow:0 0 0 10px rgba(248,176,24,0)}}
+.whole::before{content:"";position:absolute;left:12%;right:12%;top:var(--sh-top,74%);height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,20,.34),rgba(60,40,20,.12) 55%,transparent);pointer-events:none}
+.hint{transform:translate(-50%,0)}
+
 </style>
 </head>
 <body>
@@ -746,6 +758,8 @@ html.is-intro .hero__kick{visibility:hidden}
       <span class="steam" data-steam><i></i><i></i><i></i><i></i></span>
       <span class="sparks" data-sparks></span>
     </div>
+    <div class="whole" data-whole><img alt="" draggable="false" decoding="async" fetchpriority="high"><i class="whole__ring" data-ring></i></div>
+    <p class="hint" data-hint hidden><i></i>Ține apăsat pe burger</p>
     <ol class="labels" data-labels></ol>
   </div>
   <p class="hero__kick">Smash burgers · Strada Jiului 5</p>
@@ -969,6 +983,7 @@ function toMenu(){ var m=$('#meniu'); if(m) m.scrollIntoView({behavior:RM?'auto'
 var live=$('[data-live]'); function say(t){ live.textContent=''; setTimeout(function(){live.textContent=t},40) }
 
 /* ================================================================ HERO: scena */
+var whole=$('[data-whole]'), wimg=$('img',whole), ring=$('[data-ring]'), hint=$('[data-hint]'), isOpen=false;
 var hero=$('#hero'), scene=$('.scene',hero), stage=$('[data-stage]'), labelsEl=$('[data-labels]'), info=$('[data-info]'), picker=$('[data-picker]');
 var grill=$('[data-grill]'), plate=$('.plate',stage), heat=$('.plate__heat',stage), press=$('[data-press]'), steam=$('[data-steam]'), sparks=$('[data-sparks]'), shadow=$('.shadow',stage);
 var kick=$('.hero__kick'), glow=$('.hero__glow'), cap=$('[data-caption]'), cue=$('[data-scrollcue]');
@@ -985,11 +1000,12 @@ function buildLayers(b){
     var d=document.createElement('div'); d.className='ly';
     d.style.cssText='left:'+((l.a.cx-l.a.w/2)*100)+'%;top:'+((l.a.cy-l.h/2)*100)+'%;width:'+(l.a.w*100)+'%;z-index:'+(20-i);
     d.innerHTML='<div class="ly__in"><img src="../img/'+b.slug+'/'+l.f+'.webp" alt="" draggable="false" decoding="async"'+(i<3?' fetchpriority="high"':'')+'></div>';
-    stage.insertBefore(d,press); return {el:d,inn:d.firstChild,l:l};
+    d.style.opacity=isOpen?1:0; stage.insertBefore(d,press); return {el:d,inn:d.firstChild,l:l};
   });
   labelsEl.innerHTML=b.layers.map(function(l){return '<li class="lab"><span class="lab__d"></span><span class="lab__l"></span><span class="lab__t">'+esc(l.label)+'</span></li>'}).join('');
   LAB=$$('.lab',labelsEl);
   hero.style.setProperty('--glow',b.glow);
+  wimg.src='../img/'+b.slug+'/hero-1000.webp';
 }
 function meatIndex(b){ for(var i=0;i<b.layers.length;i++) if(/carne|chiftel/i.test(b.layers[i].label)) return i; return Math.floor(b.layers.length/2) }
 
@@ -1001,17 +1017,19 @@ function layout(){
   var arB=maxw*asp/(b0-t0); /* lățime/înălțime burger asamblat */
   var hx,hy,bw;
   if(desk){
-    fitName(); bw=Math.min(vw*.42,(vh-190)*arB,640); hx=vw*.69; hy=vh*.52;
+    fitName(); var bx=BOX[b.slug]||BOX['double-bacon'], pr=(bx[2]-bx[0])/(bx[3]-bx[1]);
+    bw=Math.min(vw*.46,(vh-220)*pr,680); hx=vw*.69; hy=vh*.53;
   } else {
     fitName(); var hr=hero.getBoundingClientRect(), it=info.getBoundingClientRect().top-hr.top;
     var top=picker.getBoundingClientRect().bottom-hr.top+8, avail=it-top-10;
-    bw=Math.min(vw*.88,avail*arB,520); hx=vw/2; hy=top+avail/2+6;
+    var bx=BOX[b.slug]||BOX['double-bacon'], pr=(bx[2]-bx[0])/(bx[3]-bx[1]);
+    bw=Math.min(vw*.92,(avail-16)*pr,560); hx=vw/2; hy=top+avail/2;
   }
   var sw=bw/maxw, sh=sw/asp;
   stage.style.width=sw+'px'; stage.style.height=sh+'px';
   var H1=(b1-t1)*sh, ex,ey,s2;
   if(desk){ s2=Math.min(1,(vh-210)/H1); ex=vw/2; ey=vh*.55 }
-  else { var top2=Math.max(118,vh*.15); s2=Math.min(1,(vh-top2-26)/H1,(vw-150)/(maxw*sw)); ex=16+maxw*sw*s2/2+4; ey=top2+(vh-top2-26)/2 }
+  else { var top2=Math.max(146,vh*.17); s2=Math.min(1,(vh-top2-86)/H1,(vw-150)/(maxw*sw)); ex=16+maxw*sw*s2/2+4; ey=top2+(vh-top2-86)/2 }
   var mi=meatIndex(b), m=ls[mi];
   var sI=desk?Math.min(1.25,vh*.36/(m.h*sh*2.6)):Math.max(1.12,Math.min(1.45,vw*.8/(m.a.w*sw)));
   L={vw:vw,vh:vh,sw:sw,sh:sh,maxw:maxw,cy0:(t0+b0)/2*sh,cy1:(t1+b1)/2*sh,hx:hx,hy:hy,ex:ex,ey:ey,s2:s2,mi:mi,
@@ -1026,6 +1044,11 @@ function layout(){
   /* plita (fotografia), sub carnea din deschidere */
   var gh=Math.max(vh,vw*9/16), gw=gh*16/9, mbs=L.iy+(m.h/2*sh)*sI-6;
   css(grill,{width:gw,height:gh,top:mbs-gh*.74}); grill.style.marginLeft=(-gw/2)+'px';
+  /* burgerul întreg (fotografia), peste straturi când e strâns */
+  var bb=BOX[b.slug]||BOX['double-bacon'], W=bw*1000/(bb[2]-bb[0]), Hh=W*1.241, wt=hy-Hh*((bb[1]+bb[3])/2482);
+  css(whole,{width:W,height:Hh,left:hx-W*((bb[0]+bb[2])/2000),top:wt});
+  hero.style.setProperty('--hint-y',(wt+Hh*(bb[3]/1241)-34)+'px');
+  hero.style.setProperty('--sh-top',(bb[3]/1241*100-3.5)+'%');
   /* etichetele, la burgerul desfăcut */
   var tx1=ex-sw/2*s2, ty1=ey-L.cy1*s2;
   LAB.forEach(function(n,i){
@@ -1039,6 +1062,7 @@ function layout(){
   glow.style.setProperty('--gx',hx+'px'); glow.style.setProperty('--gy',hy+'px'); glow.style.setProperty('--gw',(bw*2.6)+'px');
   render(true);
 }
+var BOX={'double-bacon':[43,274,957,962],'double-el-chapo':[60,310,944,1020],'italian-beef-roll':[46,275,956,964]};
 function css(el,o){ for(var k in o) el.style[k]=o[k]+'px' }
 function fitName(){
   var n=$('[data-name]'), len=Math.max(6,n.textContent.length), w=info.clientWidth-(desk?0:2*parseFloat(getComputedStyle(info).paddingLeft));
@@ -1058,6 +1082,7 @@ function render(force){
   var key=[p.toFixed(4),cam.k.toFixed(4),par.x.toFixed(3),par.y.toFixed(3)].join();
   if(!force&&key===last.key) return; last.key=key;
   stage.style.transform='translate3d('+(cx-ax*s+par.x*10)+'px,'+(cy-ay*s+par.y*6)+'px,0) scale('+s+')';
+  whole.style.transform='translate3d('+(par.x*10)+'px,'+(par.y*6)+'px,0)';
   var n=LY.length, mid=(n-1)/2;
   LY.forEach(function(o,i){ var l=o.l, d=(i-mid)/n;
     o.el.style.transform='translate3d('+((l.e.cx-l.a.cx)*L.sw*k+par.x*d*-18)+'px,'+((l.e.cy-l.a.cy)*L.sh*k+par.y*d*-8)+'px,0)' });
@@ -1070,7 +1095,7 @@ function render(force){
   picker.style.opacity=iv; picker.style.pointerEvents=iv>.5?'':'none'; picker.style.visibility=iv<.01?'hidden':''; kick.style.opacity=iv;
   cue.style.opacity=io;
   var ca=seg(p,.18,.28)*(1-seg(p,.64,.7)); cap.style.opacity=ca; cap.style.transform='translate3d(0,'+((1-ca)*10)+'px,0)';
-  shadow.style.opacity=(1-k*.85)*.9;
+  shadow.style.opacity=isOpen?(1-k*.85)*.9:0;
   if(!glow._intro) glow.style.opacity=1-k*.4;
   /* strângerea: o mică presare când burgerul se reface */
   if(p>.9&&last.p<=.9&&!RM) squashAll(.5);
@@ -1108,13 +1133,16 @@ function choose(i,dir){
   if(RM||!G){ cur=i; B=nb; buildLayers(B); fillInfo(B); layout(); return }
   busy=true;
   var out=G.timeline();
-  out.to(LY.map(function(o){return o.inn}),{x:-dir*L.vw*1.1/ (L.sw?1:1),rotation:-dir*14,opacity:0,duration:.5,ease:'power3.in',stagger:{each:.035,from:dir>0?'start':'end'}},0)
+  out.to(wimg,{x:-dir*L.vw*.9,rotation:-dir*12,opacity:0,duration:.45,ease:'power3.in'},0)
      .to($('[data-name] span'),{yPercent:-110,duration:.35,ease:'power2.in'},0)
      .to(glow,{opacity:.2,duration:.4},0);
   out.add(function(){
     cur=i; B=nb; buildLayers(B); fillInfo(B); layout();
     var ns=$('[data-name] span'); G.set(ns,{yPercent:110});
-    var tl=dropIn(.05); tl.to(ns,{yPercent:0,duration:.6,ease:'power3.out'},.35).to(glow,{opacity:1,duration:.8},.3).add(function(){busy=false});
+    var tl=G.timeline();
+    tl.fromTo(wimg,{x:dir*L.vw*.9,rotation:dir*12,opacity:0,scaleX:1,scaleY:1},{x:0,rotation:0,opacity:1,duration:.6,ease:'power3.out'},.05)
+      .to(wimg,{scaleY:.93,scaleX:1.04,duration:.09,ease:'power1.out'},.6).to(wimg,{scaleY:1,scaleX:1,duration:.6,ease:'elastic.out(1,.4)'},.69)
+      .to(ns,{yPercent:0,duration:.6,ease:'power3.out'},.35).to(glow,{opacity:1,duration:.8},.3).add(function(){busy=false});
   });
 }
 /* straturile cad de sus, de jos în sus, cu o mică strivire la aterizare */
@@ -1144,13 +1172,72 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){
 }
 /* „Ce are?”: duce scroll-ul la burgerul desfăcut */
 var xBtn=$('[data-unsee]');
+/* Apăsarea pe burger: ții apăsat, burgerul se strivește sub deget, la prag se desface. „Ce are?” face același gest singur. */
+var HOLD=.7, hold=null, holdT=0, sx0=0, sy0=0, tDown=0, fired=false;
+function layersOn(v){ LY.forEach(function(o){o.el.style.opacity=v}) }
+function hideHint(){ if(!hint.hidden){ if(G) G.to(hint,{opacity:0,y:6,duration:.3,onComplete:function(){hint.hidden=true}}); else hint.hidden=true } try{localStorage.setItem('snaq.push.v1','1')}catch(e){} }
+function pushDown(x,y,dur){
+  if(!G||RM) return;
+  fired=false; if(hold) hold.kill();
+  var r=whole.getBoundingClientRect(); G.set(ring,{left:x-r.left,top:y-r.top});
+  hold=G.timeline()
+    .to(wimg,{scaleY:.84,scaleX:1.08,duration:dur,ease:'power2.in'},0)
+    .fromTo(ring,{scale:.25,opacity:0},{scale:1,opacity:1,duration:dur,ease:'power1.in'},0);
+  if(navigator.vibrate) try{navigator.vibrate(6)}catch(e){}
+  clearTimeout(holdT); holdT=setTimeout(fire,dur*1000);
+}
+function release(){
+  clearTimeout(holdT); if(fired||!G) return;
+  if(hold) hold.kill(); hold=null;
+  G.to(wimg,{scaleY:1,scaleX:1,duration:.7,ease:'elastic.out(1,.35)'});
+  G.to(ring,{opacity:0,scale:1.3,duration:.3});
+}
+function fire(){
+  if(fired||isOpen) return; fired=true; hideHint();
+  if(navigator.vibrate) try{navigator.vibrate(22)}catch(e){}
+  see(true);
+}
 function see(on){
   if(on===isOpen) return; isOpen=on; xBtn.hidden=!on; hero.classList.toggle('is-open',on);
-  if(G&&!RM) G.to(P,{t:on?.5:0,duration:on?1.1:.8,ease:'power2.inOut',overwrite:true}); else { P.t=on?.5:0; P.c=P.t; render(true) }
-  if(on) xBtn.focus({preventScroll:true});
+  if(!G||RM){ layersOn(on?1:0); whole.style.opacity=on?0:1; P.t=on?.5:0; P.c=P.t; render(true); return }
+  G.killTweensOf(P);
+  if(on){
+    layersOn(1);
+    LY.forEach(function(o){G.set(o.inn,{scaleY:.84,scaleX:1.07,x:0,y:0,rotation:0,opacity:1})});
+    G.to(ring,{opacity:0,scale:1.5,duration:.35});
+    G.to(whole,{opacity:0,duration:.14,onComplete:function(){G.set(wimg,{scaleX:1,scaleY:1})}});
+    shake();
+    G.to(P,{t:.5,duration:1.05,ease:'power3.out'});
+    LY.forEach(function(o,i){ G.to(o.inn,{scaleY:1,scaleX:1,duration:.8,delay:.08+i*.03,ease:'elastic.out(1,.45)'}) });
+    xBtn.focus({preventScroll:true});
+  } else {
+    G.to(P,{t:0,duration:.75,ease:'power3.inOut',onComplete:function(){
+      G.fromTo(whole,{opacity:0},{opacity:1,duration:.16,onComplete:function(){layersOn(0)}});
+      G.fromTo(wimg,{scaleY:.9,scaleX:1.05},{scaleY:1,scaleX:1,duration:.7,ease:'elastic.out(1,.4)'});
+      if(navigator.vibrate) try{navigator.vibrate(8)}catch(e){}
+    }});
+  }
 }
-var isOpen=false;
-$('[data-see]').addEventListener('click',function(e){ e.preventDefault(); see(true) });
+whole.addEventListener('contextmenu',function(e){e.preventDefault()});
+whole.addEventListener('pointerdown',function(e){
+  if(isOpen||busy||root.classList.contains('is-intro')) return;
+  sx0=e.clientX; sy0=e.clientY; tDown=Date.now();
+  if(RM||!G){ return }
+  pushDown(e.clientX,e.clientY,HOLD);
+});
+whole.addEventListener('pointermove',function(e){ if(hold&&!fired&&Math.hypot(e.clientX-sx0,e.clientY-sy0)>12) release() });
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){ whole.addEventListener(ev,function(e){
+  var quick=ev==='pointerup'&&Date.now()-tDown<220&&Math.hypot(e.clientX-sx0,e.clientY-sy0)<12;
+  release();
+  if(RM&&quick){ see(true); return }
+  if(quick&&!fired&&!isOpen&&hint.hidden){ /* atingere scurtă: îi arătăm că se ține apăsat */
+    hint.hidden=false; if(G) G.fromTo(hint,{opacity:0,y:6},{opacity:1,y:0,duration:.35,ease:'power2.out'}); setTimeout(hideHint,2600);
+  }
+}) });
+$('[data-see]').addEventListener('click',function(e){ e.preventDefault(); if(isOpen) return;
+  if(!G||RM){ see(true); return }
+  var r=whole.getBoundingClientRect(); pushDown(r.left+r.width/2,r.top+r.height*.45,.45);
+});
 xBtn.addEventListener('click',function(){ see(false) });
 addEventListener('keydown',function(e){ if(e.key==='Escape'&&isOpen) see(false) });
 addEventListener('scroll',function(){ if(isOpen&&scrollY>60) see(false) },{passive:true});
@@ -1239,7 +1326,7 @@ function revealInfo(){
 function endIntro(){
   cam.k=1; glow._intro=false; render(true);
   var s=$('.skipintro'); if(s) s.remove();
-  if(G){ var mi=L.mi; LY.forEach(function(o){G.set(o.inn,{y:0,x:0,scaleX:1,scaleY:1,opacity:1,rotation:0})}); G.set(press,{opacity:0}); G.set(plate,{opacity:0}); G.set(grill,{opacity:0}); G.set(shadow,{opacity:.9}); G.set(glow,{opacity:1}) }
+  if(G){ var mi=L.mi; LY.forEach(function(o){G.set(o.inn,{y:0,x:0,scaleX:1,scaleY:1,opacity:1,rotation:0})}); G.set(press,{opacity:0}); G.set(plate,{opacity:0}); G.set(grill,{opacity:0}); G.set(glow,{opacity:1}) }
   steam.classList.add('is-on');
   revealInfo(); intro=null;
   if(ST) ST.refresh();
@@ -1423,8 +1510,10 @@ var ready=function(){
   var ld=$('[data-loader]'); if(ld){ ld.classList.add('is-gone'); setTimeout(function(){ld.remove()},600) }
   window.scrollTo(0,0); layout(); initScroll(); reveals(); syncTop();
   endIntro(); revealInfo();
+  var seen=false; try{seen=!!localStorage.getItem('snaq.push.v1')}catch(e){}
+  if(!seen&&!RM) setTimeout(function(){ if(isOpen||!hint.hidden) return; hint.hidden=false; if(G) G.fromTo(hint,{opacity:0,y:6},{opacity:1,y:0,duration:.4,ease:'power2.out'}); setTimeout(hideHint,5200) },1400);
 };
-var imgs=LY.map(function(o){return $("img",o.el)});
+var imgs=[wimg];
 var waitImgs=Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):Promise.resolve()}));
 var waitFonts=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
 window.scrollTo(0,0);
