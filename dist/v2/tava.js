@@ -245,6 +245,7 @@ PANES.confirm=function(){
 function finishOrder(){
   var s=S.sent; if(!s) return;
   T.wr(T.LAST,{items:s.lines.map(function(l){return {id:l.id,qty:l.qty}}),total:s.total,ts:Date.now()});
+  try{document.dispatchEvent(new CustomEvent('snaq:order',{detail:{lines:s.lines,total:s.total,mode:s.mode}}))}catch(e){} /* club.js: ștampila + starea comenzii (demo) */
   S.stage='done';
   T.clear(); T.syncReorder();
   /* formularul trimis se resetează (datele de contact rămân doar dacă omul a bifat „Ține minte") */

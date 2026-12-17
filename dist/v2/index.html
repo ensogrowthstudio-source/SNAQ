@@ -1461,6 +1461,307 @@ a.tava__go{text-decoration:none}
 }
 @media(max-width:899px){#cum.cumx{padding-top:40px;padding-bottom:48px}.cumx__scene{width:min(82%,310px,calc(44vh * .817))}}
 
+/* v2 · club.css — Clubul SNAQ, contul, starea comenzii live, Anul tău SNAQ (demo UI). Doar transform + opacity în animații. */
+
+/* ---------- bara de sus: contul ---------- */
+.top__acc{position:relative;display:grid;place-items:center;width:44px;height:44px;margin-left:auto;border-radius:50%;border:1px solid var(--line-strong);background:transparent;color:var(--ink);cursor:pointer}
+.top__acc svg{width:20px;height:20px}
+.top__acc .top__av{display:none;font:700 .9375rem/1 var(--text)}
+.top__acc.is-in{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.top__acc.is-in svg{display:none}.top__acc.is-in .top__av{display:block}
+.top__acc + .top__order,.top__acc + .top__burger{margin-left:10px}
+@media (min-width:900px){.top__acc{margin-left:14px}.top__nav + .top__acc{margin-left:auto}}
+
+/* ---------- cartonașul ---------- */
+.sc{position:relative;width:100%;max-width:420px;margin:0 auto;padding:18px 18px 16px;border-radius:18px;background:
+  radial-gradient(120% 90% at 0% 0%,rgba(248,176,24,.16),transparent 60%),linear-gradient(160deg,#FFFDF9,#F5EEE2);
+  border:1px solid rgba(21,17,12,.10);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 24px 48px -28px rgba(21,17,12,.45),0 2px 6px rgba(21,17,12,.06);isolation:isolate}
+.sc::before{content:"";position:absolute;inset:7px;border-radius:12px;border:1px dashed rgba(21,17,12,.16);pointer-events:none}
+.sc__top{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.sc__brand{font:400 1.125rem/1 var(--display);letter-spacing:.08em}
+.sc__k{font:400 .8125rem/1.2 var(--text);color:var(--mute)}
+.sc__c{margin-left:auto;font:400 .875rem/1 var(--text);color:var(--mute);font-variant-numeric:tabular-nums}
+.sc__c b{font:400 1.375rem/1 var(--display);color:var(--ink)}
+.sc__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.sc__s{position:relative;aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(21,17,12,.24);display:grid;place-items:center}
+.sc__num{font:400 .875rem/1 var(--display);color:rgba(21,17,12,.28)}
+.sc__gift{width:74%;height:auto;opacity:.38;filter:grayscale(1);transition:opacity .4s ease,filter .4s ease}
+.sc__s--gift{border-style:solid;border-color:rgba(248,176,24,.7);background:rgba(248,176,24,.08)}
+.sc__ink{position:absolute;inset:-2px;border-radius:50%;display:grid;place-items:center;background:
+  radial-gradient(circle at 34% 30%,rgba(255,255,255,.25),transparent 42%),var(--y);
+  box-shadow:inset 0 0 0 3px rgba(21,17,12,.85),inset 0 0 0 6px var(--y),inset 0 0 0 7px rgba(21,17,12,.55);
+  transform:rotate(var(--r)) scale(1);opacity:0}
+.sc__ink img{width:62%;height:auto;border-radius:50%;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.6)}
+.sc__s.is-on .sc__ink{opacity:1}
+.sc__s.is-on .sc__num{opacity:0}
+.sc__s--gift.is-on .sc__ink{background:radial-gradient(circle at 34% 30%,rgba(255,255,255,.3),transparent 42%),var(--ink);box-shadow:inset 0 0 0 3px var(--y),inset 0 0 0 7px var(--ink),inset 0 0 0 8px rgba(248,176,24,.6)}
+.sc__s--gift.is-on .sc__ink img{display:none}
+.sc__s--gift.is-on .sc__ink::after{content:"";width:72%;aspect-ratio:1;background:url(../img/double-bacon/thumb-128.webp) center/contain no-repeat}
+.sc__foot{margin:14px 0 0;font:400 .8125rem/1.4 var(--text);color:var(--mute)}
+.sc.is-full .sc__foot{color:var(--ink);font-weight:700}
+.sc__press{position:absolute;left:50%;top:50%;z-index:5;width:76px;height:86px;opacity:0;pointer-events:none;transform:translate(-50%,-190%)}
+.sc__plate{position:absolute;left:0;right:0;bottom:0;height:22px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#9A9186,#4B453D 55%,#1E1A15);box-shadow:0 10px 16px -6px rgba(21,17,12,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+.sc__rod{position:absolute;left:50%;bottom:14px;width:10px;height:56px;margin-left:-5px;border-radius:4px;background:linear-gradient(90deg,#2A251F,#7A7166 45%,#2A251F)}
+.sc__knob{position:absolute;left:50%;top:0;width:30px;height:20px;margin-left:-15px;border-radius:10px;background:linear-gradient(180deg,#2B251E,#0E0B08);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.sc__crumbs{position:absolute;inset:0;pointer-events:none;z-index:4}
+.sc__crumbs i{position:absolute;width:6px;height:4px;border-radius:50%;background:#E9C77A;box-shadow:0 0 0 .5px rgba(21,17,12,.2)}
+.sc--sm{max-width:300px;padding:14px 14px 12px}
+.sc--sm .sc__grid{gap:8px}.sc--sm .sc__foot{display:none}.sc--sm .sc__top{margin-bottom:10px}
+.sc--ghost{opacity:.85}
+.sc--lg{max-width:460px}
+@media (min-width:900px){.sc--lg{padding:26px 26px 22px}.sc--lg .sc__grid{gap:16px}}
+
+/* ---------- secțiunea Clubul SNAQ ---------- */
+.club{padding:var(--pad-sec) var(--pad);background:var(--surface);border-top:1px solid var(--line);overflow:hidden}
+.club__in{max-width:1120px;margin:0 auto;display:grid;gap:28px}
+.club__head .eyebrow{display:inline-flex;align-items:center;gap:8px}
+.club__head .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 1px var(--ink)}
+.club__lead{margin:12px 0 0;max-width:40ch;font:400 1rem/1.5 var(--text);color:var(--mute)}
+.club__stage{position:relative;padding:8px 0}
+.club__stage::before{content:"";position:absolute;left:50%;top:46%;width:min(520px,110%);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(248,176,24,.22),transparent);pointer-events:none}
+.club__acts{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:18px}
+.club__try{min-height:44px;border-radius:12px;padding:0 18px;font-size:.9375rem}
+.club__hint{min-height:1.4em;font:400 .8125rem/1.4 var(--text);color:var(--mute);text-align:center}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
+.perk{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;height:100%;min-height:118px;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;cursor:pointer}
+.perk svg{width:22px;height:22px;color:var(--ink)}
+.perk b{font:700 .9375rem/1.25 var(--text)}
+.perk span{font:400 .8125rem/1.4 var(--text);color:var(--mute)}
+.perk:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (hover:hover){.perk:hover{border-color:var(--line-strong)}}
+@media (prefers-reduced-motion:no-preference){.perk{transition:border-color .2s,transform .2s cubic-bezier(.2,.8,.2,1)}.perk:active{transform:scale(.98)}}
+.club__go{display:flex;justify-content:center}
+.club__go .btn{min-height:52px;border-radius:12px;padding:0 28px;min-width:240px}
+.club__note{text-align:center;margin:0}
+@media (min-width:900px){
+  .club__in{grid-template-columns:1fr 1.05fr;grid-template-areas:"head stage" "perks stage" "go stage" "note note";column-gap:64px;row-gap:24px;align-items:start}
+  .club__head{grid-area:head}.club__stage{grid-area:stage;align-self:center}.perks{grid-area:perks;grid-template-columns:repeat(3,1fr)}.club__go{grid-area:go;justify-content:flex-start}.club__note{grid-area:note}
+}
+
+/* ---------- fereastra Contul ---------- */
+.acc{position:fixed;inset:0;z-index:110;display:grid;align-items:end}
+.acc__bg{position:absolute;inset:0;background:rgba(21,17,12,.42);opacity:0}
+.acc.is-open .acc__bg{opacity:1}
+.acc__panel{position:relative;display:flex;flex-direction:column;width:100%;max-width:560px;margin:0 auto;height:min(92dvh,860px);background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;transform:translateY(40px);opacity:0;overflow:hidden}
+.acc.is-open .acc__panel{transform:none;opacity:1}
+.acc__head{display:flex;align-items:center;gap:6px;min-height:60px;padding:6px 8px 6px 20px;border-bottom:1px solid var(--line)}
+.acc__head h2{flex:1;margin:0;font:400 1.25rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em}
+.acc__head h2:focus{outline:none}
+.acc__back{display:grid;place-items:center;width:44px;height:44px;margin-left:-12px;border:0;background:none;color:var(--ink);cursor:pointer}
+.acc__back svg,.acc__x svg{width:22px;height:22px}
+.acc__x{position:static;color:var(--ink);background:none;border:0;cursor:pointer}
+.acc__body{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.acc__stage{padding:20px 20px 28px}
+.acc__foot{padding:12px 20px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.acc__go{width:100%;min-height:52px;border-radius:12px;font-size:1rem}
+.acc__go[disabled]{opacity:.45;cursor:default}
+.acc__lead{margin:0 0 18px;font:400 1rem/1.5 var(--text);color:var(--ink)}
+.acc__fine{margin:6px 0 0;min-height:1.2em;font:400 .8125rem/1.45 var(--text);color:var(--mute)}
+.acc__demo{margin:18px 0 0;padding:10px 12px;border-radius:10px;background:var(--surface);font:400 .8125rem/1.45 var(--text);color:var(--mute)}
+.acc__demo .linkbtn{min-height:0;padding:0;display:inline}
+.acc__intro,.acc__save{display:grid;gap:14px;margin-bottom:22px}
+.acc__intro .acc__lead,.acc__save .acc__lead{margin:0;text-align:center}
+.acc .fld{display:block;margin-bottom:14px}
+.acc .fld__l{display:block;margin-bottom:6px;font:700 .8125rem/1.3 var(--text)}
+.acc .fld__i{width:100%;min-height:52px;padding:0 14px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font:400 1rem/1.2 var(--text)}
+.acc .fld__i:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(248,176,24,.6)}
+.acc .fld__i[aria-invalid="true"]{border-color:#A3321A}
+.acc .fld__e{display:block;margin-top:6px;font:400 .8125rem/1.4 var(--text);color:#A3321A}
+.fld2{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}
+.otp{position:relative;display:block;margin:8px 0 6px}
+.otp__i{position:absolute;inset:0;width:100%;opacity:0;font-size:16px;caret-color:transparent}
+.otp__boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;pointer-events:none}
+.otp__boxes i{display:grid;place-items:center;height:64px;border-radius:14px;border:1px solid var(--line-strong);background:var(--bg);font:400 1.75rem/1 var(--display);font-style:normal}
+.otp:focus-within .otp__boxes i.is-cur{border-color:var(--ink);box-shadow:0 0 0 3px rgba(248,176,24,.6)}
+@media (prefers-reduced-motion:no-preference){
+  .acc__bg{transition:opacity .25s ease}
+  .acc__panel{transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease-out}
+}
+@media (min-width:900px){
+  .acc{align-items:stretch;justify-items:end}
+  .acc__panel{width:460px;max-width:100vw;height:100dvh;margin:0;border-radius:0;border:0;border-left:1px solid var(--line);transform:translateX(32px)}
+  .acc.is-open .acc__panel{transform:none}
+}
+/* acasă */
+.ah{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ah__av{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--y);font:400 1.375rem/1 var(--display)}
+.ah__hi{margin:0;font:700 1.125rem/1.2 var(--text)}
+.ah__sub{margin:2px 0 0;font:400 .8125rem/1.3 var(--text);color:var(--mute)}
+.ah__left{margin:12px 0 0;text-align:center;font:400 .9375rem/1.4 var(--text);color:var(--mute)}
+.ah__left b{color:var(--ink)}
+.ah__h{margin:28px 0 10px;font:400 1rem/1.2 var(--display);text-transform:uppercase;letter-spacing:.05em}
+.ah__last{padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.ah__items{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ah__items li{display:flex;align-items:center;gap:10px;font:400 .9375rem/1.3 var(--text)}
+.ah__items img,.ah__ph{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--surface);flex:none}
+.ah__tot{margin:10px 0 0;font:700 .9375rem/1 var(--text);text-align:right}
+.ah__again{width:100%;min-height:48px;margin-top:12px;border-radius:12px}
+.ah__empty{margin:0;padding:14px;border-radius:14px;border:1px dashed var(--line-strong);font:400 .875rem/1.45 var(--text);color:var(--mute)}
+.ah__grid{display:grid;gap:8px;margin-top:22px}
+.tile{position:relative;display:grid;gap:3px;width:100%;min-height:64px;padding:12px 44px 12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:left;cursor:pointer}
+.tile__t{font:700 .9375rem/1.25 var(--text)}
+.tile__d{font:400 .8125rem/1.4 var(--text);color:var(--mute)}
+.tile__c{position:absolute;right:12px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mute)}
+.ah__out{display:flex;margin:18px auto 0}
+/* Burgerul tău */
+.bb{position:relative;width:min(300px,82%);margin:0 auto 6px;padding:8% 0}
+.bb__glow{position:absolute;left:50%;top:55%;width:130%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(248,176,24,.26),transparent);pointer-events:none}
+.bb__box{position:relative;width:100%;aspect-ratio:var(--ar)}
+.bb__l{position:absolute;height:auto;max-width:none;transform:translateY(var(--dy,0px));filter:drop-shadow(0 6px 8px rgba(21,17,12,.16))}
+.bb__l.is-off{opacity:0;transform:translate(115%,var(--dy,0px)) rotate(16deg)}
+.bb__all{width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){.bb__l{transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s ease}}
+.bb__sum{min-height:2.9em;margin:6px 0 10px;text-align:center;font:700 .9375rem/1.45 var(--text)}
+.tgs{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.tg{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:0 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:400 1rem/1.2 var(--text);cursor:pointer;text-align:left}
+.tg__s{position:relative;width:46px;height:28px;border-radius:14px;background:var(--line-strong)}
+.tg__s i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(21,17,12,.3)}
+.tg[aria-checked="true"] .tg__s{background:var(--ink)}
+.tg[aria-checked="true"] .tg__s i{transform:translateX(18px);background:var(--y)}
+.tg[aria-checked="false"] .tg__l{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.tg:focus-visible{outline:3px solid var(--y);outline-offset:-3px}
+@media (prefers-reduced-motion:no-preference){.tg__s i{transition:transform .22s cubic-bezier(.2,.8,.2,1)}}
+/* Ziua ta */
+.cake{position:relative;width:min(220px,62%);margin:0 auto 14px}
+.cake img{display:block;width:100%;height:auto}
+.cake__glow{position:absolute;left:50%;top:40%;width:160%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(248,176,24,.3),transparent);opacity:.4}
+.cake__candle{position:absolute;left:50%;top:-6%;width:9px;height:24%;margin-left:-4.5px;border-radius:3px;background:repeating-linear-gradient(135deg,#FFFDF9 0 5px,var(--y) 5px 10px);box-shadow:0 0 0 1px rgba(21,17,12,.25)}
+.cake__flame{position:absolute;left:50%;bottom:100%;width:12px;height:20px;margin-left:-6px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#FFF6D6,#F8B018 55%,rgba(248,120,24,.0) 72%);transform-origin:50% 100%;opacity:.25}
+.cake.is-lit .cake__flame{opacity:1}
+.cake.is-lit .cake__glow{opacity:1}
+@media (prefers-reduced-motion:no-preference){.cake__flame{animation:flick 1.6s ease-in-out infinite}.cake__flame,.cake__glow{transition:opacity .6s ease}}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}40%{transform:scale(1.08,.94) rotate(2deg)}70%{transform:scale(.95,1.06) rotate(-1deg)}}
+/* Adu un prieten */
+.tix{position:relative;padding:22px 20px 20px;border-radius:16px;background:var(--ink);color:var(--bg);text-align:center;overflow:hidden}
+.tix::before,.tix::after{content:"";position:absolute;top:58%;width:22px;height:22px;border-radius:50%;background:var(--card)}
+.tix::before{left:-11px}.tix::after{right:-11px}
+.tix__k{margin:0;font:400 .8125rem/1.2 var(--text);color:#CFC7B8}
+.tix__c{margin:10px 0 18px;font:400 2.25rem/1 var(--display);letter-spacing:.12em;color:var(--y)}
+.tix__d{margin:0;padding-top:16px;border-top:1px dashed rgba(251,248,242,.25);font:400 .875rem/1.45 var(--text);color:#E6DFD2}
+
+/* ---------- starea comenzii (live) ---------- */
+.live{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:58;max-width:440px;margin:0 auto}
+.live__pill{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 12px 8px 16px;border-radius:16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);text-align:left;cursor:pointer;box-shadow:0 18px 40px -18px rgba(21,17,12,.6);position:relative;overflow:hidden}
+.live__dot{position:relative;width:10px;height:10px;border-radius:50%;background:var(--y);flex:none}
+.live__dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--y);opacity:0}
+@media (prefers-reduced-motion:no-preference){.live__dot::after{animation:livePing 1.6s ease-out infinite}}
+@keyframes livePing{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+.live__txt{display:grid;gap:2px;flex:1}
+.live__k{font:400 .75rem/1.2 var(--text);color:#CFC7B8}
+.live__txt b{font:700 1rem/1.2 var(--text)}
+.live__bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(251,248,242,.14)}
+.live__bar i{position:absolute;inset:0;background:var(--y);transform-origin:0 50%;transform:scaleX(0)}
+.live__chev{width:20px;height:20px;transform:rotate(-90deg);color:#CFC7B8}
+.live.is-open .live__chev{transform:rotate(90deg)}
+@media (prefers-reduced-motion:no-preference){.live__chev{transition:transform .25s ease}.live__bar i{transition:transform .25s linear}}
+.live.is-done .live__pill{background:var(--y);border-color:var(--ink);color:var(--ink)}
+.live.is-done .live__k,.live.is-done .live__chev{color:var(--ink)}
+.live.is-done .live__dot{background:var(--ink)}.live.is-done .live__dot::after{border-color:var(--ink)}
+.live.is-done .live__bar{background:rgba(21,17,12,.12)}.live.is-done .live__bar i{background:var(--ink)}
+.live__card{margin-bottom:8px;padding:14px 16px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line-strong);box-shadow:0 24px 50px -24px rgba(21,17,12,.5)}
+.live__scene{position:relative;height:150px;margin:0 auto 8px;max-width:260px}
+.live__plate{position:absolute;left:4%;right:4%;bottom:14px;height:8px;border-radius:5px;background:linear-gradient(180deg,#4A4238,#1B1712);box-shadow:0 10px 18px -8px rgba(21,17,12,.5)}
+.live__heat{position:absolute;left:12%;right:12%;bottom:8px;height:30px;border-radius:50%;background:radial-gradient(closest-side,rgba(248,120,24,.45),transparent)}
+.live__steam{position:absolute;left:30%;right:30%;bottom:46px;height:70px}
+.live__steam i{position:absolute;bottom:0;width:16%;height:80%;border-radius:50%;background:linear-gradient(180deg,transparent,rgba(120,105,85,.3) 60%,transparent)}
+.live__steam i:nth-child(1){left:8%}.live__steam i:nth-child(2){left:42%;animation-delay:.7s}.live__steam i:nth-child(3){left:76%;animation-delay:1.3s}
+@media (prefers-reduced-motion:no-preference){.live__steam i{animation:cumxSteam 2.6s ease-in-out infinite}}
+.live__patty,.live__cheese,.live__bacon{position:absolute;left:50%;width:58%;height:auto;transform:translateX(-50%)}
+.live__patty{bottom:20px}
+.live__cheese{bottom:34px;opacity:0;transform:translate(-50%,-60px)}
+.live__bacon{bottom:40px;opacity:0;transform:translate(-50%,-80px)}
+.live__press{position:absolute;left:50%;top:0;width:62%;height:96px;opacity:0;transform:translate(-50%,-140%)}
+.live__press::before{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;border-radius:6px;background:linear-gradient(180deg,#8A8278,#4B453D 45%,#26211B);box-shadow:0 8px 14px -6px rgba(21,17,12,.55)}
+.live__press i{position:absolute;left:50%;bottom:14px;width:9px;height:70px;margin-left:-4.5px;border-radius:4px;background:linear-gradient(90deg,#2A251F,#6F675C 45%,#2A251F)}
+.live__final{position:absolute;left:50%;bottom:6px;width:62%;height:auto;opacity:0;transform:translateX(-50%) scale(.86);transform-origin:50% 90%}
+@media (prefers-reduced-motion:no-preference){.live__cheese,.live__bacon,.live__final,.live__patty,.live__plate,.live__heat,.live__steam{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .45s ease}}
+.live__scene[data-ls="1"] .live__patty,.live__scene[data-ls="2"] .live__patty{transform:translateX(-50%) scale(1.12,.82)}
+.live__scene[data-ls="2"] .live__cheese{opacity:1;transform:translate(-50%,0) scale(1.08,.92)}
+.live__scene[data-ls="2"] .live__bacon{opacity:1;transform:translate(-50%,0)}
+.live__scene[data-ls="3"] .live__patty,.live__scene[data-ls="3"] .live__cheese,.live__scene[data-ls="3"] .live__bacon,.live__scene[data-ls="3"] .live__plate,.live__scene[data-ls="3"] .live__heat{opacity:0}
+.live__scene[data-ls="3"] .live__final{opacity:1;transform:translateX(-50%) scale(1)}
+.live__scene[data-ls="3"] .live__steam{opacity:.6}
+.live__steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;padding:0;list-style:none}
+.live__steps li{display:grid;justify-items:center;gap:6px;text-align:center;font:400 .75rem/1.3 var(--text);color:var(--mute)}
+.live__steps li > span:last-child > span{display:none}
+.live__steps b{font-weight:700}
+.live__n{width:100%;height:4px;border-radius:2px;background:var(--line)}
+.live__steps li.is-done .live__n{background:var(--ink)}
+.live__steps li.is-on .live__n{background:var(--y);box-shadow:0 0 0 1px var(--ink)}
+.live__steps li.is-on,.live__steps li.is-done{color:var(--ink)}
+.live__steps li.is-on > span:last-child > span{display:none}
+.live__demo{margin:10px 0 0;text-align:center;font:400 .75rem/1.4 var(--text);color:var(--mute)}
+.has-live .dock{visibility:visible}
+@media (min-width:900px){.live{left:auto;right:var(--pad);bottom:96px;width:400px}}
+
+/* ---------- ceremonia ștampilei ---------- */
+.cer{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px}
+.cer__bg{position:absolute;inset:0;background:rgba(21,17,12,.62);opacity:0}
+.cer.is-open .cer__bg{opacity:1}
+.cer__panel{position:relative;width:100%;max-width:420px;padding:24px 20px 20px;border-radius:22px;background:var(--card);text-align:center;transform:translateY(24px) scale(.97);opacity:0;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.cer.is-open .cer__panel{transform:none;opacity:1}
+@media (prefers-reduced-motion:no-preference){.cer__bg{transition:opacity .3s ease}.cer__panel{transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease}}
+.cer__k{margin:0;font:400 .8125rem/1.3 var(--text);color:var(--mute)}
+.cer__t{margin:6px 0 18px;font:400 1.75rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.cer__t:focus{outline:none}
+.cer__d{margin:16px 0 18px;font:400 .9375rem/1.45 var(--text);color:var(--mute)}
+.cer__acts{display:grid;gap:8px}
+.cer__acts .btn{min-height:52px;border-radius:12px}
+.cer__fine{margin:10px 0 0;font:400 .75rem/1.4 var(--text);color:var(--mute)}
+
+/* ---------- Anul tău SNAQ ---------- */
+.wrap{position:fixed;inset:0;z-index:130;display:grid;place-items:center}
+.wrap__bg{position:absolute;inset:0;background:rgba(10,8,6,.86);opacity:0}
+.wrap.is-open .wrap__bg{opacity:1}
+.wrap__fr{position:relative;width:100vw;height:100dvh;overflow:hidden;background:#15110C;color:#FBF8F2;opacity:0;transform:scale(.97)}
+@media (min-width:600px){.wrap__fr{height:min(92dvh,820px);width:calc(min(92dvh,820px) * 9 / 16);border-radius:22px}}
+.wrap.is-open .wrap__fr{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){.wrap__bg{transition:opacity .3s}.wrap__fr{transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}}
+.wrap__bars{position:absolute;left:12px;right:12px;top:max(12px,env(safe-area-inset-top));z-index:5;display:flex;gap:4px}
+.wrap__bars i{flex:1;height:3px;border-radius:2px;background:rgba(251,248,242,.22);overflow:hidden}
+.wrap__bars b{display:block;height:100%;background:#FBF8F2;transform-origin:0 50%;transform:scaleX(0)}
+.wrap__x{top:calc(max(12px,env(safe-area-inset-top)) + 10px);right:6px;z-index:6;color:#FBF8F2;background:none;border:0;cursor:pointer}
+.wrap__x svg{width:24px;height:24px}
+.wrap__slides{position:absolute;inset:0}
+.wrap__s{position:absolute;inset:0;opacity:0;pointer-events:none}
+.wrap__s.is-on{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:no-preference){.wrap__s{transition:opacity .5s ease}}
+.wrap__nav{position:absolute;top:70px;bottom:120px;z-index:3;width:35%;background:none;border:0;cursor:pointer}
+.wrap__nav--p{left:0}.wrap__nav--n{right:0;width:65%}
+.wrap__nav:focus-visible{outline:2px solid var(--y);outline-offset:-6px}
+.wrap__demo{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));z-index:4;margin:0;text-align:center;font:400 .75rem/1 var(--text);color:rgba(251,248,242,.5)}
+.ws{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:80px 28px 64px;background:radial-gradient(90% 60% at 50% 100%,rgba(248,176,24,.22),transparent 70%)}
+.ws__k{margin:0;font:400 .875rem/1.3 var(--text);color:#CFC7B8}
+.ws__big{margin:8px 0 6px;font:400 clamp(4.5rem,26vw,7.5rem)/.95 var(--display);color:var(--y);letter-spacing:.01em}
+.ws__big--w{font-size:clamp(3rem,15vw,4.5rem);text-transform:uppercase}
+.ws__t{margin:0;max-width:22ch;font:400 1.125rem/1.4 var(--text);color:#FBF8F2}
+.ws__name{margin:14px 0 0;font:400 2.25rem/1 var(--display);text-transform:uppercase;letter-spacing:.03em;text-align:center}
+.ws__b{display:block;height:auto;max-width:none}
+.ws--1 .ws__b{position:absolute;right:-18%;bottom:-6%;width:88%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.ws--3{align-items:center;text-align:center;background:radial-gradient(70% 50% at 50% 52%,rgba(248,176,24,.35),transparent 72%)}
+.ws--3 .ws__b{width:92%;margin-top:10px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.ws__stack{position:relative;height:150px;margin-top:26px}
+.ws__stack img{position:absolute;left:calc(var(--k) * 15%);bottom:calc(var(--k) * 6px);width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 10px 24px -8px rgba(0,0,0,.6),0 0 0 3px #15110C}
+.ws--6{align-items:center;text-align:center}
+.ws__logo{width:96px;height:96px;border-radius:50%;margin-bottom:22px}
+.ws__t--end{font-size:1.375rem;max-width:18ch}
+.ws__acts{display:grid;gap:10px;width:100%;max-width:280px;margin-top:28px;position:relative;z-index:4}
+.ws__acts .btn{min-height:52px;border-radius:12px}
+.btn--g{background:transparent;border:1px solid rgba(251,248,242,.4);color:#FBF8F2}
+@media (prefers-reduced-motion:no-preference){
+  .wrap__s.is-on .ws__k,.wrap__s.is-on .ws__big,.wrap__s.is-on .ws__t,.wrap__s.is-on .ws__name{animation:wsUp .7s cubic-bezier(.2,.8,.2,1) both}
+  .wrap__s.is-on .ws__big{animation-delay:.08s}.wrap__s.is-on .ws__t{animation-delay:.18s}.wrap__s.is-on .ws__name{animation-delay:.3s}
+  .wrap__s.is-on .ws__b--float{animation:wsFloat 5s ease-in-out infinite,wsIn .9s cubic-bezier(.2,.8,.2,1) both}
+  .wrap__s.is-on .ws__b--hero{animation:wsDrop .9s cubic-bezier(.2,.8,.2,1) both}
+  .wrap__s.is-on .ws__stack img{animation:wsDrop .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.35s + var(--k) * .12s)}
+  .wrap__s.is-on .ws__logo{animation:wsSmash .8s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes wsUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wsIn{from{opacity:0;transform:translate(20%,10%) rotate(8deg)}to{opacity:1;transform:none}}
+@keyframes wsFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes wsDrop{0%{opacity:0;transform:translateY(-60px) scale(1.06)}60%{opacity:1;transform:translateY(4px) scale(1,.96)}100%{opacity:1;transform:none}}
+@keyframes wsSmash{0%{opacity:0;transform:scale(1.6)}55%{opacity:1;transform:scale(.92)}100%{transform:none}}
+
 </style>
 </head>
 <body>
@@ -1469,8 +1770,9 @@ a.tava__go{text-decoration:none}
 <header class="top" id="top">
   <a class="top__logo" href="#hero" aria-label="SNAQ, sus"><img src="data:image/webp;base64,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" width="108" height="108" alt=""><span class="top__word" aria-hidden="true">SNAQ</span></a>
   <nav class="top__nav" aria-label="Secțiuni">
-    <a href="#hero">Promoții</a><a href="#aplicatie">Aplicația</a><a href="#meniu">Meniu</a><a href="#cum">Cum facem</a><a href="#local">Localul</a>
+    <a href="#hero">Promoții</a><a href="#aplicatie">Aplicația</a><a href="#meniu">Meniu</a><a href="#cum">Cum facem</a><a href="#club">Clubul</a><a href="#local">Localul</a>
   </nav>
+  <button class="top__acc" type="button" data-acc-open aria-label="Intră în Clubul SNAQ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0 1 14.4 0"/></svg><span class="top__av" aria-hidden="true"></span></button>
   <a class="btn btn--y top__order" href="#meniu">Comandă</a>
   <button class="top__burger" type="button" id="burger" data-open="menu-panel" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-panel" aria-label="Meniu"><i></i></button>
 </header>
@@ -1663,6 +1965,15 @@ a.tava__go{text-decoration:none}
   </div>
 </section>
 
+<section class="club" id="club" aria-labelledby="club-h">
+  <div class="club__in">
+    <header class="club__head"><p class="eyebrow">Clubul SNAQ</p><h2 class="h2" id="club-h">Fiecare smash se strânge</h2><p class="club__lead">Comanzi direct de la noi și primești o ștampilă pe cartonaș. La a 8-a, burgerul e din partea noastră.</p></header>
+    <div class="club__stage" data-club-stage></div>
+    <ul class="perks"><li><button type="button" class="perk" data-acc-open="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg><b>Ca data trecută</b><span>Comanda ta preferată, dintr-o atingere.</span></button></li><li><button type="button" class="perk" data-acc-open="builder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 5 0 0 1 16 0z"/><path d="M3.5 13.5h17"/><path d="M4 17h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg><b>Burgerul tău</b><span>Fără ceapă, fără sos. Îl salvezi o dată.</span></button></li><li><button type="button" class="perk" data-acc-open="bday"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16v-7H4z"/><path d="M4 16c2 1.2 4 1.2 6 0s4-1.2 6 0 3 .6 4 0"/><path d="M12 13V9"/><path d="M12 6.5c-.8-.9-.8-1.8 0-3 .8 1.2.8 2.1 0 3z"/></svg><b>Ziua ta</b><span>Un cadou de la noi, în ziua ta.</span></button></li><li><button type="button" class="perk" data-acc-open="friend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M18 8v6M15 11h6"/></svg><b>Adu un prieten</b><span>Amândoi primiți ceva bun.</span></button></li><li><button type="button" class="perk" data-wrap-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-7-4-7 4z"/><path d="M9 9h6M9 12.5h4"/></svg><b>Anul tău SNAQ</b><span>Anul tău, strivit în câteva cifre.</span></button></li><li><button type="button" class="perk" data-go-app><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><b>Burgerul lunii</b><span>Îl afli primul, din notificare.</span></button></li></ul>
+    <div class="club__go"><button class="btn btn--y" type="button" data-acc-open data-club-cta>Intră în club</button></div>
+    <p class="fine club__note">Demo: contul, ștampilele și starea comenzii sunt simulate. Recompensele și numărul de ștampile se stabilesc cu SNAQ.</p>
+  </div>
+</section>
 <section class="sec menu" id="meniu" aria-labelledby="meniu-h">
   <div class="sec__in">
     <div class="menu__head">
@@ -1814,7 +2125,7 @@ a.tava__go{text-decoration:none}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
     <nav class="menu-panel__links" aria-label="Secțiuni">
-      <a href="#meniu" data-close-link><span>Meniul</span></a><a href="#aplicatie" data-close-link><span>Aplicația</span></a><a href="#cum" data-close-link><span>Cum facem</span></a><a href="#local" data-close-link><span>Localul</span></a><a href="#comanda" data-close-link><span>Comandă</span></a>
+      <a href="#meniu" data-close-link><span>Meniul</span></a><a href="#aplicatie" data-close-link><span>Aplicația</span></a><a href="#cum" data-close-link><span>Cum facem</span></a><a href="#club" data-close-link><span>Clubul SNAQ</span></a><a href="#local" data-close-link><span>Localul</span></a><a href="#comanda" data-close-link><span>Comandă</span></a>
     </nav>
     <a class="btn btn--y menu-panel__cta" href="#meniu" data-close-link>Comandă</a>
     <div class="menu-panel__foot">
@@ -3076,6 +3387,7 @@ sync(); syncCta(); syncApp();
   var MSG=[
     ['acum','Ofertă doar azi','O prinzi doar în locație, pe Strada Jiului 5.'],
     ['acum','Comanda ta e gata','Te așteptăm pe Strada Jiului 5.'],
+    ['acum','Burgerul lunii a intrat în meniu','Îl afli primul. Deschide să-l vezi.'],
     ['acum','Ofertă nouă la SNAQ','Valabilă în locație. Deschide să vezi ce am pregătit.']
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3147,6 +3459,502 @@ sync(); syncCta(); syncApp();
   show(0);
   new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.isIntersecting&&e.intersectionRatio>=.35; if(v===vis) return; vis=v; if(vis){ show(0); play() } else stop() }) },{threshold:[0,.35,.6]}).observe(sec.querySelector('.cumx__stage'));
   document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else if(vis) play() });
+})();
+
+</script>
+<script>
+/* v2 · club.js — demo de experiență (UI/UX) pentru întâlnirea cu SNAQ:
+   Clubul SNAQ (cartonaș cu ștampile puse de presă), contul (intrare cu telefonul), starea comenzii live,
+   „Ca data trecută", Burgerul tău, Ziua ta, Adu un prieten, Anul tău SNAQ.
+   TOTUL E SIMULAT pe telefonul omului (localStorage). Nu există server, SMS, conturi sau bucătărie conectată. */
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var KEY='snaq.club.v1', LASTK='snaq.last.v1', TOTAL=8;
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var mem={};
+function rd(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return mem[k]||null}}
+function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){mem[k]=v}}
+var st=rd(KEY)||{};
+['user','custom','live'].forEach(function(k){if(st[k]===undefined) st[k]=null});
+if(typeof st.stamps!=='number') st.stamps=0; if(!st.history) st.history=[]; if(!st.bday) st.bday=null; if(!st.since) st.since=null;
+function save(){wr(KEY,st)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function T(){return window.SNAQTava}
+function M(){return window.SNAQModal}
+var ASM=window.SNAQ_ASM||{};
+var LOGO=(function(){var i=$('.top__logo img');return i?i.src:'icons/icon-192.png'})();
+var LUNI=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+var ZILE=['duminica','lunea','marțea','miercurea','joia','vinerea','sâmbăta'];
+var NAMES={'double-bacon':'Double Bacon','double-el-chapo':'Double El Chapo','italian-beef-roll':'Italian Beef Roll'};
+function nameOf(id){var t=T();return (t&&t.byId&&t.byId[id]&&t.byId[id].name)||NAMES[id]||id}
+function thumbOf(id){var t=T(),it=t&&t.byId&&t.byId[id];return it&&it.thumb?it.thumb:null}
+function money(n){var t=T();return (t?t.fmt(n):String(n))+' lei'}
+function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+var ICO={
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+};
+
+/* ================================================================ cartonașul + presa */
+var ROT=[-8,5,-3,9,-6,4,-10,0];
+function cardHtml(n,cls){
+  var s='';
+  for(var i=0;i<TOTAL;i++){
+    var last=i===TOTAL-1;
+    s+='<li class="sc__s'+(i<n?' is-on':'')+(last?' sc__s--gift':'')+'" style="--r:'+ROT[i]+'deg">'+
+       (last?'<img class="sc__gift" src="../img/double-bacon/thumb-128.webp" alt="" width="64" height="64" decoding="async">':'<span class="sc__num">'+(i+1)+'</span>')+
+       '<span class="sc__ink"><img src="'+LOGO+'" alt="" decoding="async"></span></li>';
+  }
+  return '<div class="sc'+(cls?' '+cls:'')+'" data-sc><div class="sc__top"><span class="sc__brand">SNAQ</span><span class="sc__k">Cartonașul tău</span>'+
+    '<span class="sc__c"><b data-sc-n>'+n+'</b> / '+TOTAL+'</span></div>'+
+    '<ol class="sc__grid" aria-label="Ștampile: '+n+' din '+TOTAL+'">'+s+'</ol>'+
+    '<p class="sc__foot">La a '+TOTAL+'-a ștampilă, burgerul e din partea noastră.</p>'+
+    '<span class="sc__press" aria-hidden="true"><i class="sc__rod"></i><i class="sc__knob"></i><i class="sc__plate"></i></span>'+
+    '<span class="sc__crumbs" aria-hidden="true"></span></div>';
+}
+function setCount(sc,n){
+  var e=$('[data-sc-n]',sc); if(e) e.textContent=n;
+  var g=$('.sc__grid',sc); if(g) g.setAttribute('aria-label','Ștampile: '+n+' din '+TOTAL);
+}
+function resetCard(sc,n){ $$('.sc__s',sc).forEach(function(s,i){s.classList.toggle('is-on',i<n)}); setCount(sc,n); sc.classList.remove('is-full') }
+/* presa coboară peste locul ștampilei, strivește, se ridică. Doar transform + opacity. */
+function stamp(sc,idx){
+  var slots=$$('.sc__s',sc), slot=slots[idx]; if(!slot) return Promise.resolve();
+  var press=$('.sc__press',sc);
+  function hit(){
+    slot.classList.add('is-on'); setCount(sc,idx+1);
+    if(idx===TOTAL-1) sc.classList.add('is-full');
+    if(reduce||!slot.animate) return;
+    var ink=$('.sc__ink',slot);
+    ink.animate([{transform:'rotate(var(--r)) scale(1.5)',opacity:0},{transform:'rotate(var(--r)) scale(.9)',opacity:1,offset:.45},{transform:'rotate(var(--r)) scale(1)',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'});
+    sc.animate([{transform:'translateY(0)'},{transform:'translateY(3px)'},{transform:'translateY(-1px)'},{transform:'translateY(0)'}],{duration:260,easing:'ease-out'});
+    crumbs(sc,slot);
+  }
+  if(reduce||!press||!press.animate){hit();return Promise.resolve()}
+  var sr=sc.getBoundingClientRect(), r=slot.getBoundingClientRect();
+  press.style.left=(r.left-sr.left+r.width/2)+'px'; press.style.top=(r.top-sr.top+r.height/2)+'px';
+  var a=press.animate([
+    {transform:'translate(-50%,-190%) scale(1.08)',opacity:0,easing:'cubic-bezier(.2,.8,.2,1)'},
+    {transform:'translate(-50%,-125%) scale(1.04)',opacity:1,offset:.34,easing:'ease-in-out'},
+    {transform:'translate(-50%,-135%) scale(1.04)',opacity:1,offset:.5,easing:'cubic-bezier(.6,0,.9,.4)'},
+    {transform:'translate(-50%,-50%) scale(1,.92)',opacity:1,offset:.6,easing:'ease-out'},
+    {transform:'translate(-50%,-56%) scale(1)',opacity:1,offset:.7,easing:'cubic-bezier(.3,0,.2,1)'},
+    {transform:'translate(-50%,-190%) scale(1.06)',opacity:0}
+  ],{duration:1250,fill:'none'});
+  setTimeout(hit,1250*.6);
+  return new Promise(function(res){a.onfinish=res;a.oncancel=res});
+}
+function crumbs(sc,slot){
+  var box=$('.sc__crumbs',sc); if(!box||!box.animate) return;
+  var sr=sc.getBoundingClientRect(), r=slot.getBoundingClientRect(), cx=r.left-sr.left+r.width/2, cy=r.top-sr.top+r.height/2;
+  for(var i=0;i<7;i++){
+    var c=document.createElement('i'); c.style.left=cx+'px'; c.style.top=cy+'px'; box.appendChild(c);
+    var ang=(i/7)*Math.PI*2+Math.random()*.6, d=26+Math.random()*22;
+    var an=c.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:.9},{transform:'translate(calc(-50% + '+(Math.cos(ang)*d).toFixed(1)+'px),calc(-50% + '+(Math.sin(ang)*d).toFixed(1)+'px)) scale(.4)',opacity:0}],{duration:520+Math.random()*200,easing:'cubic-bezier(.2,.8,.2,1)'});
+    an.onfinish=(function(el){return function(){el.remove()}})(c);
+  }
+}
+
+/* ================================================================ secțiunea Clubul SNAQ */
+var club=$('#club'), clubSc=null, showN=0, busy=false;
+function clubCount(){return st.user?st.stamps:showN}
+function mountClub(){
+  if(!club) return;
+  var stage=$('[data-club-stage]',club);
+  stage.innerHTML=cardHtml(st.user?st.stamps:0,'sc--lg')+
+    '<div class="club__acts"><button type="button" class="btn btn--o club__try" data-club-stamp>Pune o ștampilă</button><span class="club__hint" role="status" aria-live="polite" data-club-hint></span></div>';
+  clubSc=$('[data-sc]',stage); showN=st.user?st.stamps:0;
+  $('[data-club-stamp]',stage).onclick=function(){ demoStamp() };
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting&&!club._played){ club._played=true; io.disconnect(); intro() } });
+  },{threshold:.45}):null;
+  if(io) io.observe(clubSc); else intro();
+  syncClubTiles();
+}
+function intro(){
+  if(st.user||reduce) return;
+  busy=true;
+  var seq=[0,1,2];
+  (function next(k){
+    if(k>=seq.length){busy=false;showN=3;return}
+    stamp(clubSc,seq[k]).then(function(){return wait(240)}).then(function(){next(k+1)});
+  })(0);
+}
+function demoStamp(){
+  if(busy||!clubSc) return; busy=true;
+  var hint=$('[data-club-hint]',club), n=clubCount();
+  if(n>=TOTAL){ resetCard(clubSc,0); n=0; if(st.user){st.stamps=0;save()} else showN=0 }
+  stamp(clubSc,n).then(function(){
+    n++; if(st.user){st.stamps=n;save()} else showN=n;
+    busy=false;
+    if(hint) hint.textContent=n>=TOTAL?'Cartonaș plin. Burgerul e din partea noastră.':'Mai ai '+(TOTAL-n)+(TOTAL-n===1?' ștampilă':' ștampile')+' până la burgerul din partea noastră.';
+  });
+}
+function syncClubTiles(){
+  if(!club) return;
+  var b=$('[data-club-cta]',club); if(b) b.textContent=st.user?'Contul tău':'Intră în club';
+}
+
+/* ================================================================ contul (fereastră) */
+var acc=document.createElement('div');
+acc.className='acc'; acc.id='cont'; acc.hidden=true;
+acc.setAttribute('role','dialog'); acc.setAttribute('aria-modal','true'); acc.setAttribute('aria-labelledby','acc-title');
+acc.innerHTML='<div class="acc__bg" data-close></div><div class="acc__panel">'+
+  '<div class="acc__head"><button class="acc__back" type="button" hidden aria-label="Înapoi">'+ICO.back+'</button><h2 id="acc-title" tabindex="-1" data-autofocus>Clubul SNAQ</h2><button class="x acc__x" type="button" data-close aria-label="Închide">'+ICO.x+'</button></div>'+
+  '<div class="acc__body"><div class="acc__stage"></div></div><div class="acc__foot"></div></div>';
+document.body.appendChild(acc);
+var accTitle=$('#acc-title',acc), accStage=$('.acc__stage',acc), accFoot=$('.acc__foot',acc), accBack=$('.acc__back',acc), accBody=$('.acc__body',acc);
+var screen='home', backTo=null, form={name:'',tel:''};
+var SCREENS={};
+function openAcc(to,opener){
+  screen=to||(st.user?'home':'login');
+  render(0);
+  var m=M(); if(m) m.open(acc,opener||document.activeElement);
+  setTimeout(function(){try{accTitle.focus({preventScroll:true})}catch(e){}},30);
+}
+function go(to,dir){screen=to;render(dir||1)}
+function render(dir){
+  var sc=SCREENS[screen](); accTitle.textContent=sc.title; accBack.hidden=!sc.back; backTo=sc.back||null;
+  accStage.innerHTML=sc.html; accFoot.innerHTML=sc.foot||''; accFoot.hidden=!sc.foot;
+  accBody.scrollTop=0;
+  if(dir&&!reduce&&accStage.animate) accStage.animate([{transform:'translateX('+(dir>0?24:-24)+'px)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
+  if(sc.bind) sc.bind(accStage,accFoot);
+}
+accBack.onclick=function(){ if(backTo) go(backTo,-1) };
+function telOk(v){return /^(\+?40|0)7\d{8}$/.test(String(v).replace(/[\s.-]/g,''))}
+function initials(n){return (n||'').trim().charAt(0).toUpperCase()||'S'}
+
+SCREENS.login=function(){
+  var pend=st.stamps>0&&!st.user;
+  return {title:'Intră în club',back:null,
+    html:(pend?'<div class="acc__save">'+cardHtml(st.stamps,'sc--sm')+'<p class="acc__lead"><b>Ai deja '+(st.stamps===1?'o ștampilă':st.stamps+' ștampile')+'.</b> Intră ca să le păstrezi.</p></div>'
+               :'<div class="acc__intro">'+cardHtml(0,'sc--sm sc--ghost')+'<p class="acc__lead">O ștampilă la fiecare comandă directă. La a '+TOTAL+'-a, burgerul e din partea noastră.</p></div>')+
+      '<form class="acc__form" novalidate data-f>'+
+      '<label class="fld"><span class="fld__l">Prenume</span><input class="fld__i" name="name" autocomplete="given-name" value="'+esc(form.name)+'" required></label>'+
+      '<label class="fld"><span class="fld__l">Telefon</span><input class="fld__i" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="07xx xxx xxx" value="'+esc(form.tel)+'" required><span class="fld__e" data-e></span></label>'+
+      '<p class="acc__fine">Fără parolă: îți trimitem un cod prin SMS.</p></form>',
+    foot:'<button type="button" class="btn btn--y acc__go" data-go>Trimite codul</button>',
+    bind:function(p,f){
+      var fm=$('[data-f]',p);
+      function sub(){
+        var n=fm.name.value.trim(), t=fm.tel.value.trim(), e=$('[data-e]',p); form.name=n; form.tel=t;
+        if(!n){fm.name.setAttribute('aria-invalid','true');fm.name.focus();return}
+        fm.name.removeAttribute('aria-invalid');
+        if(!telOk(t)){fm.tel.setAttribute('aria-invalid','true');e.textContent='Scrie un număr de mobil, de forma 07xx xxx xxx.';fm.tel.focus();return}
+        go('code');
+      }
+      fm.onsubmit=function(ev){ev.preventDefault();sub()};
+      $('[data-go]',f).onclick=sub;
+    }};
+};
+SCREENS.code=function(){
+  return {title:'Codul din SMS',back:'login',
+    html:'<p class="acc__lead">Am trimis un cod de 4 cifre la <b>'+esc(form.tel)+'</b>.</p>'+
+      '<label class="otp"><span class="sr-only">Codul de 4 cifre</span><input class="otp__i" data-otp inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]*">'+
+      '<span class="otp__boxes" aria-hidden="true"><i></i><i></i><i></i><i></i></span></label>'+
+      '<p class="acc__demo">Demo: nu pleacă niciun SMS. Scrie orice 4 cifre sau <button type="button" class="linkbtn" data-auto>completează automat</button>.</p>',
+    foot:'<button type="button" class="btn btn--y acc__go" data-go disabled>Intră</button>',
+    bind:function(p,f){
+      var i=$('[data-otp]',p), boxes=$$('.otp__boxes i',p), btn=$('[data-go]',f);
+      function paint(){ var v=i.value.replace(/\D/g,'').slice(0,4); i.value=v; boxes.forEach(function(b,k){b.textContent=v[k]||'';b.classList.toggle('is-cur',k===v.length)}); btn.disabled=v.length<4; if(v.length===4) setTimeout(login,260) }
+      i.oninput=paint; paint(); setTimeout(function(){try{i.focus({preventScroll:true})}catch(e){}},300);
+      $('[data-auto]',p).onclick=function(){ var d='2468', k=0; (function t(){ if(k<4){ i.value+=d[k++]; paint(); setTimeout(t,140) } })() };
+      btn.onclick=login;
+    }};
+};
+var logged=false;
+function login(){
+  if(logged||screen!=='code') return; logged=true;
+  st.user={name:form.name||'prietene',tel:form.tel}; if(!st.since) st.since=Date.now(); save();
+  syncTop(); syncClubTiles();
+  if(club&&clubSc){ resetCard(clubSc,st.stamps) }
+  go('home'); logged=false;
+  var newSc=$('[data-sc]',accStage);
+  if(newSc&&st.stamps>0&&!reduce){ /* bun venit: ștampilele aduse „cad" pe cartonaș */
+    resetCard(newSc,0); var n=st.stamps;
+    (function seq(k){ if(k<n) stamp(newSc,k).then(function(){seq(k+1)}) })(0);
+  }
+}
+SCREENS.home=function(){
+  var u=st.user||{name:''}, n=st.stamps, left=TOTAL-n, since=st.since?new Date(st.since):new Date();
+  var last=rd(LASTK), lastHtml;
+  if(last&&last.items&&last.items.length){
+    lastHtml='<div class="ah__last"><ul class="ah__items">'+last.items.map(function(x){var th=thumbOf(x.id);return '<li>'+(th?'<img src="'+th+'" alt="" width="40" height="40">':'<span class="ah__ph" aria-hidden="true"></span>')+'<span>'+x.qty+' × '+esc(nameOf(x.id))+'</span></li>'}).join('')+'</ul>'+
+      (last.total?'<p class="ah__tot">'+money(last.total)+'</p>':'')+'<button type="button" class="btn btn--y ah__again" data-again>Pune în tavă</button></div>';
+  } else lastHtml='<p class="ah__empty">Prima comandă directă îți aduce prima ștampilă. Data viitoare o refaci de aici, dintr-o atingere.</p>';
+  var cu=st.custom&&st.custom.off&&st.custom.off.length?'Double Bacon, '+st.custom.off.map(function(i){return 'fără '+LBL[i].toLowerCase()}).join(', '):'Fără ceapă, fără sos. Îl salvezi o dată.';
+  var bd=st.bday?'Pe '+st.bday.d+' '+LUNI[st.bday.m]+'. Te așteaptă un cadou.':'Adaugă data și primești un cadou.';
+  return {title:'Contul tău',back:null,
+    html:'<div class="ah"><span class="ah__av" aria-hidden="true">'+esc(initials(u.name))+'</span><div><p class="ah__hi">Salut, '+esc(u.name)+'</p><p class="ah__sub">În club din '+LUNI[since.getMonth()]+' '+since.getFullYear()+'</p></div></div>'+
+      cardHtml(n)+
+      '<p class="ah__left">'+(n>=TOTAL?'<b>Cartonaș plin.</b> Următorul burger e din partea noastră.':'Mai ai <b>'+left+(left===1?' ștampilă':' ștampile')+'</b> până la burgerul din partea noastră.')+'</p>'+
+      '<h3 class="ah__h">Ca data trecută</h3>'+lastHtml+
+      '<div class="ah__grid">'+
+      tile('builder','Burgerul tău',cu)+tile('bday','Ziua ta',bd)+tile('friend','Adu un prieten','Amândoi primiți ceva bun.')+tile('wrap','Anul tău SNAQ','Anul tău, strivit în câteva cifre.')+
+      '</div><button type="button" class="linkbtn ah__out" data-out>Ieși din cont</button>'+
+      '<p class="acc__demo">Demo: contul, ștampilele și istoricul sunt simulate pe acest telefon. Recompensele se stabilesc cu SNAQ.</p>',
+    bind:function(p){
+      var a=$('[data-again]',p); if(a) a.onclick=function(){ var l=rd(LASTK); if(!l||!T()) return; T().addMany(l.items,a); closeThen(function(){ var o=$('[data-tava-open]'); if(o) o.click() }) };
+      $$('[data-tile]',p).forEach(function(b){ b.onclick=function(){ var k=b.getAttribute('data-tile'); if(k==='wrap') openWrap(b); else go(k) } });
+      $('[data-out]',p).onclick=function(){ st.user=null; save(); syncTop(); syncClubTiles(); go('login',-1) };
+    }};
+};
+function tile(k,t,d){return '<button type="button" class="tile" data-tile="'+k+'"><span class="tile__t">'+t+'</span><span class="tile__d">'+esc(d)+'</span><span class="tile__c" aria-hidden="true">'+ICO.chev+'</span></button>'}
+function closeThen(fn){ var m=M(); if(m&&m.current) m.close(m.current,{restore:false}); setTimeout(fn,320) }
+
+/* ---------------------------------------------------------------- Burgerul tău */
+var LBL=['Chiflă cu unt','Sos Dijon și Spicy','Castraveți murați','Ceapă prăjită','Bacon','Cheddar','Carne Black Angus','Chiflă jos'];
+var OPT=[1,2,3,4,5];
+SCREENS.builder=function(){
+  var A=ASM['double-bacon'], off=(st.custom&&st.custom.off)||[];
+  var layers=A?A.layers.map(function(l,i){return '<img class="bb__l" data-i="'+i+'" src="../img/double-bacon/'+l.f+'" alt="" style="left:'+l.l+'%;top:'+l.t+'%;width:'+l.w+'%;z-index:'+(20-i)+'" decoding="async">'}).join(''):'<img class="bb__all" src="../img/double-bacon/hero-600.webp" alt="">';
+  var opts=OPT.map(function(i){var on=off.indexOf(i)<0;return '<li><button type="button" class="tg" role="switch" aria-checked="'+on+'" data-o="'+i+'"><span class="tg__l">'+LBL[i]+'</span><span class="tg__s" aria-hidden="true"><i></i></span></button></li>'}).join('');
+  return {title:'Burgerul tău',back:'home',
+    html:'<p class="acc__lead">Pornești de la <b>Double Bacon</b> și scoți ce nu-ți place. Îl salvezi o dată și apare la fiecare comandă.</p>'+
+      '<div class="bb" style="--ar:'+(A?A.ar:1)+'"><span class="bb__glow" aria-hidden="true"></span><div class="bb__box" aria-hidden="true">'+layers+'</div></div>'+
+      '<p class="bb__sum" role="status" aria-live="polite" data-sum></p><ul class="tgs">'+opts+'</ul>'+
+      '<p class="acc__demo">Doar scoatem ingrediente, fără cost. Extra-urile cu preț se adaugă când avem prețurile SNAQ.</p>',
+    foot:'<button type="button" class="btn btn--y acc__go" data-save>Salvează și pune în tavă</button>',
+    bind:function(p,f){
+      var cur=off.slice();
+      function paint(anim){
+        var ls=$$('.bb__l',p), h={};
+        ls.forEach(function(l){h[l.getAttribute('data-i')]=l.offsetHeight});
+        ls.forEach(function(l){
+          var i=+l.getAttribute('data-i'), gone=cur.indexOf(i)>=0, dy=0;
+          cur.forEach(function(r){ if(r>i) dy+=(h[r]||0)*.42 });
+          l.classList.toggle('is-off',gone); l.style.setProperty('--dy',dy.toFixed(1)+'px');
+        });
+        $('[data-sum]',p).textContent=cur.length?'Double Bacon fără '+cur.slice().sort().map(function(i){return LBL[i].toLowerCase()}).join(', fără '):'Double Bacon, așa cum îl facem noi.';
+      }
+      $$('.tg',p).forEach(function(b){ b.onclick=function(){
+        var i=+b.getAttribute('data-o'), k=cur.indexOf(i); if(k<0) cur.push(i); else cur.splice(k,1);
+        b.setAttribute('aria-checked',String(k>=0)); paint(true);
+      }});
+      var imgs=$$('.bb__l',p), left=imgs.length; if(!left) paint(); imgs.forEach(function(im){ if(im.complete){if(--left===0) paint()} else im.onload=im.onerror=function(){ if(--left===0) paint() } });
+      $('[data-save]',f).onclick=function(e){
+        st.custom={slug:'double-bacon',off:cur.slice()}; save();
+        var note=cur.length?'Burgerul meu: Double Bacon fără '+cur.slice().sort().map(function(i){return LBL[i].toLowerCase()}).join(', fără ')+'.':'';
+        setNote(note);
+        if(T()) T().add('double-bacon',1,e.currentTarget);
+        closeThen(function(){ var o=$('[data-tava-open]'); if(o) o.click() });
+      };
+    }};
+};
+/* nota ajunge în mesajul comenzii (câmpul „Mențiuni" din tavă) */
+var pendingNote=null;
+function setNote(n){ pendingNote=n; applyNote() }
+function applyNote(){ var C=window.SNAQCheckout; if(pendingNote==null||!C||!C.state) return; C.state.f.note=pendingNote; C.state.noteOpen=!!pendingNote; pendingNote=null }
+document.addEventListener('modal:open',function(e){ if(e.detail&&e.detail.id==='tava') applyNote() });
+
+/* ---------------------------------------------------------------- Ziua ta */
+SCREENS.bday=function(){
+  var b=st.bday||{d:'',m:''};
+  var dd='<option value="">Ziua</option>'; for(var i=1;i<=31;i++) dd+='<option'+(+b.d===i?' selected':'')+'>'+i+'</option>';
+  var mm='<option value="">Luna</option>'; LUNI.forEach(function(l,k){mm+='<option value="'+k+'"'+(b.m===k?' selected':'')+'>'+l+'</option>'});
+  return {title:'Ziua ta',back:'home',
+    html:'<div class="cake" aria-hidden="true"><span class="cake__glow"></span><img src="../img/double-bacon/hero-600.webp" alt="" width="600" height="745"><span class="cake__candle"><i class="cake__flame"></i></span></div>'+
+      '<p class="acc__lead">În ziua ta îți trimitem un cadou de la SNAQ. Fără an, doar ziua și luna.</p>'+
+      '<div class="fld2"><label class="fld"><span class="fld__l">Ziua</span><select class="fld__i" data-d>'+dd+'</select></label><label class="fld"><span class="fld__l">Luna</span><select class="fld__i" data-m>'+mm+'</select></label></div>'+
+      '<p class="acc__fine" role="status" aria-live="polite" data-msg></p>'+
+      '<p class="acc__demo">Cadoul se stabilește cu SNAQ.</p>',
+    foot:'<button type="button" class="btn btn--y acc__go" data-save>Salvează</button>',
+    bind:function(p,f){
+      $('[data-save]',f).onclick=function(){
+        var d=$('[data-d]',p).value, m=$('[data-m]',p).value, msg=$('[data-msg]',p);
+        if(!d||m===''){msg.textContent='Alege ziua și luna.';return}
+        st.bday={d:+d,m:+m}; save(); msg.textContent='Gata. Ne vedem pe '+d+' '+LUNI[+m]+'.';
+        var c=$('.cake',p); if(c) c.classList.add('is-lit');
+      };
+    }};
+};
+
+/* ---------------------------------------------------------------- Adu un prieten */
+function code(){ var n=((st.user&&st.user.name)||'SNAQ').normalize('NFD').replace(/[^A-Za-z]/g,'').toUpperCase().slice(0,6)||'SNAQ'; var t=((st.user&&st.user.tel)||'00').replace(/\D/g,''); return n+t.slice(-2) }
+SCREENS.friend=function(){
+  return {title:'Adu un prieten',back:'home',
+    html:'<div class="tix"><p class="tix__k">Invitație SNAQ</p><p class="tix__c">'+esc(code())+'</p><p class="tix__d">Prietenul tău primește ceva bun la prima comandă. Tu primești o ștampilă în plus.</p><span class="tix__cut" aria-hidden="true"></span></div>'+
+      '<p class="acc__fine" role="status" aria-live="polite" data-msg></p><p class="acc__demo">Ce primește prietenul se stabilește cu SNAQ.</p>',
+    foot:'<button type="button" class="btn btn--y acc__go" data-share>Trimite invitația</button>',
+    bind:function(p,f){
+      $('[data-share]',f).onclick=function(){
+        var txt='Hai la SNAQ, smash burgers pe Strada Jiului 5. Codul meu: '+code(), msg=$('[data-msg]',p);
+        if(navigator.share){ navigator.share({title:'SNAQ',text:txt,url:location.href.split('#')[0]}).catch(function(){}) }
+        else { try{ navigator.clipboard.writeText(txt+' '+location.href.split('#')[0]).then(function(){msg.textContent='Invitația e copiată. O lipești unde vrei.'},function(){msg.textContent=txt}) }catch(e){msg.textContent=txt} }
+      };
+    }};
+};
+
+/* ================================================================ Anul tău SNAQ (story-uri) */
+var wrap=null, wrapT=null, wrapI=0, wrapN=0, wrapStart=0, DUR=4800, paused=false, pausedAt=0;
+function wrapData(){
+  var h=st.history, n=0, fav={}, day=[0,0,0,0,0,0,0];
+  h.forEach(function(o){ (o.items||[]).forEach(function(x){ n+=x.qty; fav[x.id]=(fav[x.id]||0)+x.qty }); day[new Date(o.ts).getDay()]++ });
+  if(h.length<3) return {demo:true,n:23,fav:'double-bacon',day:'vinerea',stamps:2,free:2};
+  var f=Object.keys(fav).sort(function(a,b){return fav[b]-fav[a]})[0], d=day.indexOf(Math.max.apply(null,day));
+  return {demo:false,n:n,fav:(ASM[f]?f:'double-bacon'),favName:nameOf(f),day:ZILE[d],stamps:st.stamps,free:Math.floor(h.length/TOTAL)};
+}
+function openWrap(opener){
+  var D=wrapData(), yr=new Date().getFullYear(), nm=st.user?st.user.name:'';
+  if(!wrap){ wrap=document.createElement('div'); wrap.className='wrap'; wrap.id='anul'; wrap.hidden=true; wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-modal','true'); wrap.setAttribute('aria-label','Anul tău SNAQ'); document.body.appendChild(wrap) }
+  var favN=D.favName||NAMES[D.fav];
+  var S=[
+    '<div class="ws ws--1"><p class="ws__k">Anul tău SNAQ</p><p class="ws__big">'+yr+'</p><p class="ws__t">'+(nm?esc(nm)+', a':'A')+'nul tău, strivit în câteva cifre.</p><img class="ws__b ws__b--float" src="../img/double-bacon/hero-600.webp" alt=""></div>',
+    '<div class="ws ws--2"><p class="ws__k">Ai mâncat</p><p class="ws__big"><span data-count="'+D.n+'">0</span></p><p class="ws__t">smash-uri la noi anul ăsta.</p><div class="ws__stack" aria-hidden="true">'+Array.apply(null,Array(6)).map(function(_,i){return '<img src="../img/'+D.fav+'/thumb-128.webp" alt="" style="--k:'+i+'">'}).join('')+'</div></div>',
+    '<div class="ws ws--3"><p class="ws__k">Preferatul tău</p><img class="ws__b ws__b--hero" src="../img/'+D.fav+'/hero-600.webp" alt=""><p class="ws__name">'+esc(favN)+'</p></div>',
+    '<div class="ws ws--4"><p class="ws__k">Ziua ta de SNAQ</p><p class="ws__big ws__big--w">'+esc(D.day)+'</p><p class="ws__t">Atunci ți-e cel mai foame.</p></div>',
+    '<div class="ws ws--5"><p class="ws__k">Cartonașul</p><p class="ws__big"><span data-count="'+D.free+'">0</span></p><p class="ws__t">'+(D.free===1?'burger din partea noastră.':'burgeri din partea noastră.')+'</p></div>',
+    '<div class="ws ws--6"><img class="ws__logo" src="'+LOGO+'" alt=""><p class="ws__t ws__t--end">Ne vedem în '+(yr+1)+' pe Strada Jiului 5.</p><div class="ws__acts"><button type="button" class="btn btn--y" data-wshare>Distribuie</button><button type="button" class="btn btn--g" data-close>Închide</button></div></div>'
+  ];
+  wrapN=S.length;
+  wrap.innerHTML='<div class="wrap__bg" data-close></div><div class="wrap__fr"><div class="wrap__bars">'+S.map(function(){return '<i><b></b></i>'}).join('')+'</div>'+
+    '<button type="button" class="x wrap__x" data-close aria-label="Închide">'+ICO.x+'</button>'+
+    '<div class="wrap__slides">'+S.map(function(s,i){return '<section class="wrap__s" data-k="'+i+'" aria-hidden="true">'+s+'</section>'}).join('')+'</div>'+
+    '<button type="button" class="wrap__nav wrap__nav--p" aria-label="Înapoi" data-wp></button><button type="button" class="wrap__nav wrap__nav--n" aria-label="Înainte" data-wn></button>'+
+    (D.demo?'<p class="wrap__demo">Exemplu cu date demo</p>':'')+'</div>';
+  $('[data-wp]',wrap).onclick=function(){showSlide(wrapI-1)};
+  $('[data-wn]',wrap).onclick=function(){ if(wrapI>=wrapN-1) return; showSlide(wrapI+1)};
+  var fr=$('.wrap__fr',wrap);
+  fr.addEventListener('pointerdown',function(e){ if(e.target.closest('button')) return; paused=true; pausedAt=Date.now() });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){fr.addEventListener(ev,function(){ if(paused){ paused=false; wrapStart+=Date.now()-pausedAt } })});
+  $('[data-wshare]',wrap).onclick=function(){
+    var txt='Anul meu la SNAQ: '+D.n+' smash-uri, preferatul '+favN+'.';
+    if(navigator.share) navigator.share({title:'Anul meu SNAQ',text:txt,url:location.href.split('#')[0]}).catch(function(){});
+    else try{navigator.clipboard.writeText(txt)}catch(e){}
+  };
+  var m=M(); if(m) m.open(wrap,opener);
+  showSlide(0); tick();
+}
+function showSlide(i){
+  i=Math.max(0,Math.min(wrapN-1,i)); wrapI=i; wrapStart=Date.now();
+  $$('.wrap__s',wrap).forEach(function(s,k){ var on=k===i; s.classList.toggle('is-on',on); s.setAttribute('aria-hidden',String(!on)) });
+  $$('.wrap__bars i',wrap).forEach(function(b,k){ b.classList.toggle('is-done',k<i); var f=b.firstChild; f.style.transform='scaleX('+(k<i?1:0)+')' });
+  var s=$$('.wrap__s',wrap)[i];
+  $$('[data-count]',s).forEach(function(c){ var to=+c.getAttribute('data-count'); if(reduce){c.textContent=to;return} var t0=performance.now(); (function f(t){ var k=Math.min(1,(t-t0)/1100), e=1-Math.pow(1-k,3); c.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(f) })(t0) });
+}
+function tick(){
+  cancelAnimationFrame(wrapT);
+  (function f(){
+    if(!wrap||wrap.hidden) return;
+    if(!paused){
+      var k=(Date.now()-wrapStart)/DUR, bar=$$('.wrap__bars i b',wrap)[wrapI];
+      if(bar) bar.style.transform='scaleX('+Math.min(1,k).toFixed(3)+')';
+      if(k>=1&&wrapI<wrapN-1) showSlide(wrapI+1);
+    }
+    wrapT=requestAnimationFrame(f);
+  })();
+}
+
+/* ================================================================ starea comenzii (live) */
+var LSTEPS=[['plita','Pe plită','Carnea ta e pe plita încinsă.'],['strivit','Strivit','Presa o face subțire. Așa prinde crustă.'],['chifla','În chiflă','Cheddar, bacon, sosuri, chiflă unsă cu unt.'],['gata','Gata','Te așteptăm pe Strada Jiului 5.']];
+var STEP_MS=7000;
+var live=document.createElement('div'); live.className='live'; live.id='live'; live.hidden=true;
+live.innerHTML='<div class="live__card" id="live-card" hidden><div class="live__scene" data-ls="0" aria-hidden="true"><span class="live__heat"></span><span class="live__steam"><i></i><i></i><i></i></span>'+
+  '<img class="live__patty" src="../img/double-bacon/layer_06-s.webp" alt=""><img class="live__cheese" src="../img/double-bacon/layer_05-s.webp" alt=""><img class="live__bacon" src="../img/double-bacon/layer_04-s.webp" alt="">'+
+  '<span class="live__press"><i></i></span><img class="live__final" src="../img/double-bacon/hero-600.webp" alt=""><span class="live__plate"></span></div>'+
+  '<ol class="live__steps">'+LSTEPS.map(function(s){return '<li><span class="live__n"></span><span><b>'+s[1]+'</b><span>'+s[2]+'</span></span></li>'}).join('')+'</ol>'+
+  '<p class="live__demo">Demo: la lansare, stările vin din bucătărie.</p></div>'+
+  '<button type="button" class="live__pill" aria-expanded="false" aria-controls="live-card"><span class="live__dot" aria-hidden="true"></span><span class="live__txt"><span class="live__k">Comanda ta</span><b data-lt>Pe plită</b></span><span class="live__bar" aria-hidden="true"><i data-lb></i></span><span class="live__chev" aria-hidden="true">'+ICO.chev+'</span></button>';
+document.body.appendChild(live);
+var pill=$('.live__pill',live), lcard=$('.live__card',live), lscene=$('.live__scene',live), liveTimer=null, liveStep=-1, pendingLive=false;
+pill.onclick=function(){
+  if(live.classList.contains('is-done')&&!st.live.cer){ ceremony(); return }
+  var open=lcard.hidden; lcard.hidden=!open; pill.setAttribute('aria-expanded',String(open)); live.classList.toggle('is-open',open);
+};
+function liveSync(){
+  if(!st.live){ live.hidden=true; document.documentElement.classList.remove('has-live'); return }
+  var el=Date.now()-st.live.ts, step=Math.min(LSTEPS.length-1,Math.floor(el/STEP_MS)), del=st.live.mode==='delivery';
+  live.hidden=false; document.documentElement.classList.add('has-live');
+  if(step!==liveStep){
+    var prev=liveStep; liveStep=step;
+    lscene.setAttribute('data-ls',step);
+    var lbl=LSTEPS[step][1]; if(step===LSTEPS.length-1&&del) lbl='Pe drum spre tine';
+    $('[data-lt]',live).textContent=lbl;
+    $$('.live__steps li',live).forEach(function(li,k){ li.classList.toggle('is-done',k<step); li.classList.toggle('is-on',k===step) });
+    if(del){ var last=$$('.live__steps li',live)[3]; $('b',last).textContent='Pe drum'; $('span span',last).textContent='Curierul a plecat spre tine.' }
+    if(step===1&&prev!==-1&&!reduce) pressSlam();
+    if(step===LSTEPS.length-1){
+      live.classList.add('is-done');
+      if(prev!==-1&&prev<step){ notifyReady(del); if(!reduce&&pill.animate) pill.animate([{transform:'scale(1)'},{transform:'scale(1.05)'},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}) }
+      if(!st.live.cer) setTimeout(function(){ if(st.live&&!st.live.cer) ceremony() },prev===-1?400:1400);
+    }
+  }
+  var k=(el%STEP_MS)/STEP_MS; var tot=step>=LSTEPS.length-1?1:(step+k)/(LSTEPS.length-1);
+  $('[data-lb]',live).style.transform='scaleX('+tot.toFixed(3)+')';
+  if(step<LSTEPS.length-1){ clearTimeout(liveTimer); liveTimer=setTimeout(liveSync,250) }
+}
+function pressSlam(){
+  var p=$('.live__press',live); if(!p||!p.animate) return;
+  p.animate([{transform:'translate(-50%,-140%)',opacity:0},{transform:'translate(-50%,-90%)',opacity:1,offset:.4},{transform:'translate(-50%,-8%) scaleY(.96)',opacity:1,offset:.58},{transform:'translate(-50%,-14%)',opacity:1,offset:.72},{transform:'translate(-50%,-140%)',opacity:0}],{duration:1300,easing:'cubic-bezier(.5,0,.2,1)'});
+}
+function notifyReady(del){
+  try{
+    if(!('Notification' in window)||Notification.permission!=='granted') return;
+    var title=del?'SNAQ · Comanda ta e pe drum':'SNAQ · Comanda ta e gata', o={body:del?'Curierul a plecat spre tine.':'Te așteptăm pe Strada Jiului 5.',icon:new URL('icons/icon-192.png',location.href).href,tag:'snaq-ready'};
+    if(navigator.serviceWorker&&navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function(r){r.showNotification(title,o)}).catch(function(){});
+  }catch(e){}
+}
+document.addEventListener('snaq:order',function(e){
+  var d=e.detail||{};
+  st.history.push({ts:Date.now(),items:(d.lines||[]).map(function(l){return {id:l.id,qty:l.qty}}),total:d.total||0});
+  if(st.stamps>=TOTAL) st.stamps=0; /* cartonaș plin: burgerul gratuit intră la comanda asta, cartonașul nou începe */
+  st.stamps=Math.min(TOTAL,st.stamps+1);
+  st.live={ts:Date.now(),mode:d.mode||'pickup',cer:false};
+  save(); pendingLive=true; liveStep=-1;
+});
+document.addEventListener('modal:close',function(e){
+  if(e.detail&&e.detail.id==='tava'&&pendingLive){
+    pendingLive=false; st.live.ts=Date.now(); save(); liveStep=-1;
+    setTimeout(function(){ liveSync(); lcard.hidden=false; pill.setAttribute('aria-expanded','true'); live.classList.add('is-open');
+      if(!reduce&&live.animate) live.animate([{transform:'translateY(24px)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.8,.2,1)'}) },380);
+  }
+  if(e.detail&&e.detail.id==='cer'&&st.live&&st.live.cer){ /* după ceremonie, pastila mai stă puțin, apoi pleacă */
+    setTimeout(function(){ if(st.live&&st.live.cer){ st.live=null; save(); live.classList.remove('is-done','is-open'); lcard.hidden=true; liveSync() } },6000);
+  }
+});
+
+/* ---------------------------------------------------------------- ceremonia ștampilei (la „Gata") */
+var cer=document.createElement('div'); cer.className='cer'; cer.id='cer'; cer.hidden=true;
+cer.setAttribute('role','dialog'); cer.setAttribute('aria-modal','true'); cer.setAttribute('aria-labelledby','cer-t');
+document.body.appendChild(cer);
+function ceremony(){
+  if(!st.live) return; st.live.cer=true; save();
+  var n=st.stamps, idx=n-1, full=n>=TOTAL, del=st.live.mode==='delivery';
+  cer.innerHTML='<div class="cer__bg" data-close></div><div class="cer__panel"><p class="cer__k">'+(del?'Comanda ta e pe drum':'Comanda ta e gata')+'</p>'+
+    '<h2 class="cer__t" id="cer-t" tabindex="-1" data-autofocus>'+(full?'Cartonaș plin':'Ai primit o ștampilă')+'</h2>'+
+    cardHtml(Math.max(0,idx),'sc--cer')+
+    '<p class="cer__d">'+(full?'Următorul burger e din partea noastră.':'Mai ai '+(TOTAL-n)+(TOTAL-n===1?' ștampilă':' ștampile')+' până la burgerul din partea noastră.')+'</p>'+
+    '<div class="cer__acts">'+(st.user?'<button type="button" class="btn btn--y" data-cer-acc>Vezi cartonașul</button><button type="button" class="btn btn--o" data-close>Gata</button>'
+                                    :'<button type="button" class="btn btn--y" data-cer-acc>Salvează-ți cartonașul</button><button type="button" class="btn btn--o" data-close>Mai târziu</button>')+'</div>'+
+    (st.user?'':'<p class="cer__fine">Fără cont, ștampila rămâne doar pe acest telefon.</p>')+'</div>';
+  var m=M(); if(m) m.open(cer,pill);
+  var sc=$('[data-sc]',cer);
+  setTimeout(function(){ stamp(sc,idx).then(function(){ if(full&&!reduce&&sc.animate) sc.animate([{transform:'rotate(0)'},{transform:'rotate(-2deg) scale(1.03)'},{transform:'rotate(0)'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'}) }) },reduce?0:520);
+  $('[data-cer-acc]',cer).onclick=function(){ closeThen(function(){ openAcc(st.user?'home':'login') }) };
+}
+
+/* ================================================================ bara de sus + legături */
+function syncTop(){
+  $$('[data-acc-open]').forEach(function(b){
+    var av=$('.top__av',b); if(av){ av.textContent=st.user?initials(st.user.name):''; b.classList.toggle('is-in',!!st.user) }
+    if(b.classList.contains('top__acc')) b.setAttribute('aria-label',st.user?'Contul tău, '+st.user.name:'Intră în Clubul SNAQ');
+  });
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-acc-open]'); if(b){ e.preventDefault(); var m=M(); var go_=function(){openAcc(b.getAttribute('data-acc-open')||null,b)}; if(m&&m.current){ m.close(m.current,{restore:false}); setTimeout(go_,300) } else go_(); return }
+  var w=e.target.closest('[data-wrap-open]'); if(w){ e.preventDefault(); openWrap(w); return }
+  var g=e.target.closest('[data-go-app]'); if(g){ e.preventDefault(); var a=document.getElementById('aplicatie'); if(a) a.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}); return }
+});
+document.addEventListener('keydown',function(e){
+  if(!wrap||wrap.hidden) return;
+  if(e.key==='ArrowRight') showSlide(wrapI+1); else if(e.key==='ArrowLeft') showSlide(wrapI-1);
+});
+
+mountClub(); syncTop();
+if(st.live){ if(Date.now()-st.live.ts>LSTEPS.length*STEP_MS*3){ st.live=null; save() } else liveSync() }
+window.SNAQClub={open:openAcc,wrap:openWrap,state:st,reset:function(){st={user:null,stamps:0,history:[],custom:null,bday:null,live:null,since:null};save();location.reload()}};
 })();
 
 </script>
